@@ -1,0 +1,1730 @@
+{
+  "artifact_id": "A41",
+  "local_time_basis": "Host-configured local timezone; ISO 8601 numeric UTC offset is included.",
+  "collection_started_at_utc": "2026-11-29T07:44:16.268704Z",
+  "collection_started_at_local": "2026-11-29T12:44:16.268704+05:00",
+  "collection_ended_at_utc": "2026-11-29T07:44:16.776035Z",
+  "collection_ended_at_local": "2026-11-29T12:44:16.776035+05:00",
+  "scope": {
+    "target": "local computer only",
+    "computer_name": "AYAN-LAPY",
+    "computer_role": {
+      "status": "success",
+      "product_type": "WinNT",
+      "classification": "workstation",
+      "error": null
+    },
+    "account_database": "local SAM; domain-controller group databases are out of scope"
+  },
+  "status": "success",
+  "providers": [
+    {
+      "name": "pywin32 win32net.NetLocalGroupEnum",
+      "role": "primary local-group enumeration",
+      "information_levels_tried": [
+        1
+      ],
+      "selected_information_level": 1,
+      "pages": [
+        {
+          "information_level": 1,
+          "entries_read": 23,
+          "invalid_entries": 0,
+          "total_entries_hint": 23,
+          "resume_handle": 0,
+          "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+          "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+        }
+      ],
+      "status": "success",
+      "complete": true,
+      "total_entries_hint": 23,
+      "resume_handle": 0
+    },
+
+    {
+      "name": "pywin32 win32net.NetLocalGroupGetInfo",
+      "role": "group comment query",
+      "information_level": 1
+    },
+
+    {
+      "name": "pywin32 win32net.NetLocalGroupGetMembers",
+      "role": "direct local-group member enumeration",
+      "information_levels_preferred": [
+        2,
+        1,
+        0
+      ],
+      "sid_resolution": "no account-name/SID lookup; provider-returned names and SIDs are preserved"
+    },
+
+    {
+      "name": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+      "role": "independent group metadata/SID validation; not merged into NetAPI records",
+      "status": "success",
+      "group_count": 23,
+      "error": null
+    }
+  ],
+  "group_enumeration_complete": true,
+  "group_count": 23,
+  "observed_group_count": 23,
+  "complete_group_count": 23,
+  "groups": [
+    {
+      "group_name": "Access Control Assistance Operators",
+      "description": "Members of this group can remotely query authorization attributes and permissions for resources on this computer.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Administrators",
+      "description": "Administrators have complete and unrestricted access to the computer/domain",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 2,
+      "observed_member_count": 2,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 2,
+            "total_entries_hint": 2,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 2,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-500",
+          "original_provider_name": "AYAN-LAPY\\Administrator",
+          "resolved_account_name": "Administrator",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\Administrator",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+          "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+          "errors": []
+        },
+
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+          "original_provider_name": "AYAN-LAPY\\Ayan Shahid",
+          "resolved_account_name": "Ayan Shahid",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\Ayan Shahid",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+          "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "Agent Users",
+      "description": "Members of this group are non-human agentic users.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Backup Operators",
+      "description": "Backup Operators can override security restrictions for the sole purpose of backing up or restoring files",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Cryptographic Operators",
+      "description": "Members are authorized to perform cryptographic operations.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Device Owners",
+      "description": "Members of this group can change system-wide settings.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Distributed COM Users",
+      "description": "Members are allowed to launch, activate and use Distributed COM objects on this machine.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Event Log Readers",
+      "description": "Members of this group can read event logs from local machine",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Guests",
+      "description": "Guests have the same access as members of the Users group by default, except for the Guest account which is further restricted",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 1,
+      "observed_member_count": 1,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 1,
+            "total_entries_hint": 1,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 1,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-501",
+          "original_provider_name": "AYAN-LAPY\\Guest",
+          "resolved_account_name": "Guest",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\Guest",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+          "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "Hyper-V Administrators",
+      "description": "Members of this group have complete and unrestricted access to all features of Hyper-V.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+            "observed_at_local": "2026-11-29T12:44:16.285112+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "IIS_IUSRS",
+      "description": "Built-in group used by Internet Information Services.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 1,
+      "observed_member_count": 1,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 1,
+            "total_entries_hint": 1,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 1,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-17",
+          "original_provider_name": "NT AUTHORITY\\IUSR",
+          "resolved_account_name": "IUSR",
+          "domain_or_computer": "NT AUTHORITY",
+          "qualified_name": "NT AUTHORITY\\IUSR",
+          "sid_type_value": 5,
+          "sid_type_label": "well_known_group",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "Network Configuration Operators",
+      "description": "Members in this group can have some administrative privileges to manage configuration of networking features",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "OpenSSH Users",
+      "description": "Members of this group may connect to this computer using SSH.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Performance Log Users",
+      "description": "Members of this group may schedule logging of performance counters, enable trace providers, and collect event traces both locally and via remote access to this computer",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Performance Monitor Users",
+      "description": "Members of this group can access performance counter data locally and remotely",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Power Users",
+      "description": "Power Users are included for backwards compatibility and possess limited administrative powers",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 1,
+      "observed_member_count": 1,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 1,
+            "total_entries_hint": 1,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 1,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+          "original_provider_name": "AYAN-LAPY\\Ayan Shahid",
+          "resolved_account_name": "Ayan Shahid",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\Ayan Shahid",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "Remote Desktop Users",
+      "description": "Members in this group are granted the right to logon remotely",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Remote Management Users",
+      "description": "Members of this group can access WMI resources over management protocols (such as WS-Management via the Windows Remote Management service). This applies only to WMI namespaces that grant access to the user.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Replicator",
+      "description": "Supports file replication in a domain",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "System Managed Accounts Group",
+      "description": "Members of this group are managed by the system.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 1,
+      "observed_member_count": 1,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 1,
+            "total_entries_hint": 1,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 1,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-503",
+          "original_provider_name": "AYAN-LAPY\\DefaultAccount",
+          "resolved_account_name": "DefaultAccount",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\DefaultAccount",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "User Mode Hardware Operators",
+      "description": "Members of this group may operate hardware from user mode.",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    },
+
+    {
+      "group_name": "Users",
+      "description": "Users are prevented from making accidental or intentional system-wide changes and can run most applications",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 4,
+      "observed_member_count": 4,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 4,
+            "total_entries_hint": 4,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 4,
+        "resume_handle": 0
+      },
+      "members": [
+        {
+          "sid": "S-1-5-4",
+          "original_provider_name": "NT AUTHORITY\\INTERACTIVE",
+          "resolved_account_name": "INTERACTIVE",
+          "domain_or_computer": "NT AUTHORITY",
+          "qualified_name": "NT AUTHORITY\\INTERACTIVE",
+          "sid_type_value": 5,
+          "sid_type_label": "well_known_group",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        },
+
+        {
+          "sid": "S-1-5-11",
+          "original_provider_name": "NT AUTHORITY\\Authenticated Users",
+          "resolved_account_name": "Authenticated Users",
+          "domain_or_computer": "NT AUTHORITY",
+          "qualified_name": "NT AUTHORITY\\Authenticated Users",
+          "sid_type_value": 5,
+          "sid_type_label": "well_known_group",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        },
+
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+          "original_provider_name": "AYAN-LAPY\\Ayan Shahid",
+          "resolved_account_name": "Ayan Shahid",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\Ayan Shahid",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        },
+
+        {
+          "sid": "S-1-5-21-3340028459-326566061-2678611993-1005",
+          "original_provider_name": "AYAN-LAPY\\WsiAccount",
+          "resolved_account_name": "WsiAccount",
+          "domain_or_computer": "AYAN-LAPY",
+          "qualified_name": "AYAN-LAPY\\WsiAccount",
+          "sid_type_value": 1,
+          "sid_type_label": "user",
+          "resolution_status": "provider_name_available_no_additional_lookup",
+          "provider": "pywin32 win32net.NetLocalGroupGetMembers",
+          "information_level": 2,
+          "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+          "observed_at_local": "2026-11-29T12:44:16.300784+05:00",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+
+    {
+      "group_name": "CodexSandboxUsers",
+      "description": "Codex sandbox internal group (managed)",
+      "group_sid": null,
+      "group_sid_source": null,
+      "group_sid_type": null,
+      "builtin_classification": {
+        "status": "not_available",
+        "reason": "NetAPI group enumeration and information levels do not return a group SID."
+      },
+      "provider": "pywin32 win32net.NetLocalGroupEnum",
+      "enumeration_information_level": 1,
+      "metadata_information_level": 1,
+      "observed_at_utc": "2026-11-29T07:44:16.285112Z",
+      "observed_at_local": "2026-11-29T12:44:16.285112+05:00",
+      "metadata_status": "available",
+      "membership_status": "success",
+      "membership_complete": true,
+      "direct_member_count": 0,
+      "observed_member_count": 0,
+      "member_enumeration": {
+        "information_levels_tried": [
+          2
+        ],
+        "selected_level": 2,
+        "pages": [
+          {
+            "information_level": 2,
+            "entries_read": 0,
+            "total_entries_hint": 0,
+            "resume_handle": 0,
+            "observed_at_utc": "2026-11-29T07:44:16.300784Z",
+            "observed_at_local": "2026-11-29T12:44:16.300784+05:00"
+          }
+        ],
+        "status": "success",
+        "complete": true,
+        "total_entries_hint": 0,
+        "resume_handle": 0
+      },
+      "members": [],
+      "errors": []
+    }
+  ],
+  "supplemental_group_validation": {
+    "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+    "status": "success",
+    "groups": [
+      {
+        "group_name": "CodexSandboxUsers",
+        "description": "Codex sandbox internal group (managed)",
+        "group_sid": "S-1-5-21-3340028459-326566061-2678611993-1006",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "not_classified",
+          "classification": null,
+          "rid": null
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Access Control Assistance Operators",
+        "description": "Members of this group can remotely query authorization attributes and permissions for resources on this computer.",
+        "group_sid": "S-1-5-32-579",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 579
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Administrators",
+        "description": "Administrators have complete and unrestricted access to the computer/domain",
+        "group_sid": "S-1-5-32-544",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 544
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Agent Users",
+        "description": "Members of this group are non-human agentic users.",
+        "group_sid": "S-1-5-32-586",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 586
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Backup Operators",
+        "description": "Backup Operators can override security restrictions for the sole purpose of backing up or restoring files",
+        "group_sid": "S-1-5-32-551",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 551
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Cryptographic Operators",
+        "description": "Members are authorized to perform cryptographic operations.",
+        "group_sid": "S-1-5-32-569",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 569
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Device Owners",
+        "description": "Members of this group can change system-wide settings.",
+        "group_sid": "S-1-5-32-583",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 583
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Distributed COM Users",
+        "description": "Members are allowed to launch, activate and use Distributed COM objects on this machine.",
+        "group_sid": "S-1-5-32-562",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 562
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Event Log Readers",
+        "description": "Members of this group can read event logs from local machine",
+        "group_sid": "S-1-5-32-573",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 573
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Guests",
+        "description": "Guests have the same access as members of the Users group by default, except for the Guest account which is further restricted",
+        "group_sid": "S-1-5-32-546",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 546
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Hyper-V Administrators",
+        "description": "Members of this group have complete and unrestricted access to all features of Hyper-V.",
+        "group_sid": "S-1-5-32-578",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 578
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "IIS_IUSRS",
+        "description": "Built-in group used by Internet Information Services.",
+        "group_sid": "S-1-5-32-568",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 568
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Network Configuration Operators",
+        "description": "Members in this group can have some administrative privileges to manage configuration of networking features",
+        "group_sid": "S-1-5-32-556",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 556
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "OpenSSH Users",
+        "description": "Members of this group may connect to this computer using SSH.",
+        "group_sid": "S-1-5-32-585",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 585
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Performance Log Users",
+        "description": "Members of this group may schedule logging of performance counters, enable trace providers, and collect event traces both locally and via remote access to this computer",
+        "group_sid": "S-1-5-32-559",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 559
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Performance Monitor Users",
+        "description": "Members of this group can access performance counter data locally and remotely",
+        "group_sid": "S-1-5-32-558",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 558
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Power Users",
+        "description": "Power Users are included for backwards compatibility and possess limited administrative powers",
+        "group_sid": "S-1-5-32-547",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 547
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Remote Desktop Users",
+        "description": "Members in this group are granted the right to logon remotely",
+        "group_sid": "S-1-5-32-555",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 555
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Remote Management Users",
+        "description": "Members of this group can access WMI resources over management protocols (such as WS-Management via the Windows Remote Management service). This applies only to WMI namespaces that grant access to the user.",
+        "group_sid": "S-1-5-32-580",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 580
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Replicator",
+        "description": "Supports file replication in a domain",
+        "group_sid": "S-1-5-32-552",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 552
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "System Managed Accounts Group",
+        "description": "Members of this group are managed by the system.",
+        "group_sid": "S-1-5-32-581",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 581
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "User Mode Hardware Operators",
+        "description": "Members of this group may operate hardware from user mode.",
+        "group_sid": "S-1-5-32-584",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 584
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      },
+
+      {
+        "group_name": "Users",
+        "description": "Users are prevented from making accidental or intentional system-wide changes and can run most applications",
+        "group_sid": "S-1-5-32-545",
+        "group_sid_source": "Get-LocalGroup.SID",
+        "group_sid_type": {
+          "value": null,
+          "label": "local_security_group_provider_object"
+        },
+        "builtin_classification": {
+          "status": "classified",
+          "classification": "built_in_alias",
+          "rid": 545
+        },
+        "provider": "PowerShell Microsoft.PowerShell.LocalAccounts Get-LocalGroup",
+        "information_level": "selected properties: Name, Description, SID",
+        "observed_at_utc": "2026-11-29T07:44:16.776035Z",
+        "observed_at_local": "2026-11-29T12:44:16.776035+05:00"
+      }
+    ],
+    "error": null
+  },
+  "group_set_comparison": {
+    "status": "match",
+    "comparison_method": "case-insensitive group-name set comparison only; records are not merged or deduplicated",
+    "matching_name_count": 23,
+    "netapi_only_names": [],
+    "get_local_group_only_names": []
+  },
+  "errors": [],
+  "warnings": [],
+  "limitations": [
+    "Only direct membership returned by NetLocalGroupGetMembers is collected; nested groups are not expanded.",
+    "No LookupAccountName, LookupAccountSid, domain controller, trusted-domain, or external name-resolution query is performed.",
+    "NetAPI local-group information does not expose a group SID; Get-LocalGroup SID records are preserved separately and are not joined by display name.",
+    "Provider name-resolution may be incomplete; member SIDs and SID-use values are retained when available.",
+    "Group membership can change during collection; this is an observation, not an atomic snapshot."
+  ],
+  "output_path": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A41 - Local Groups\\Local Groups_Output\\Local Groups-20261129T074416_268704Z.json"
+}
