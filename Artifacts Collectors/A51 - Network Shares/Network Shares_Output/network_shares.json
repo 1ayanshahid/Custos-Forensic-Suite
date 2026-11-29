@@ -1,0 +1,735 @@
+{
+  "artifact_id": "A51",
+  "collection_started_at_utc": "2026-11-29T08:57:48.061845Z",
+  "collection_started_at_local": "2026-11-29T13:57:48.061845+05:00",
+  "collection_ended_at_utc": "2026-11-29T08:57:53.201595Z",
+  "collection_ended_at_local": "2026-11-29T13:57:53.201595+05:00",
+  "machine_identity": {
+    "computer_name": "AYAN-LAPY",
+    "hostname": "Ayan-Lapy",
+    "identity_source": "Windows COMPUTERNAME environment variable / socket.gethostname"
+  },
+  "execution_context": {
+    "account_name": "Ayan Shahid",
+    "account_domain": "AYAN-LAPY",
+    "account_source": "Windows GetUserNameW",
+    "is_elevated": true,
+    "process_id": 20176,
+    "session_id": 1,
+    "logon_scope_note": "Connected and remembered resources reflect this process execution context; other users and logon sessions are not queried."
+  },
+  "status": "success",
+  "enumeration_complete": true,
+  "providers_attempted": [
+    {
+      "provider": "Windows NetAPI / pywin32",
+      "api": "NetShareEnum(level=502) + NetShareGetInfo(level=502)",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 7,
+      "pages": 1,
+      "reported_total_entries": 7,
+      "errors": []
+    },
+
+    {
+      "provider": "Windows Network Provider / WNet",
+      "api": "WNetOpenEnum(RESOURCE_CONNECTED) + WNetEnumResource",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": 0,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "Windows Network Provider / WNet",
+      "api": "WNetOpenEnum(RESOURCE_REMEMBERED) + WNetEnumResource",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": 0,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "cim_local_shares",
+      "api": "CIM Win32_Share",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 7,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "net_use",
+      "api": "net use",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "smb_connections",
+      "api": "Get-SmbConnection",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "smb_share_access",
+      "api": "Get-SmbShare / Get-SmbShareAccess",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 18,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "smb_sessions",
+      "api": "Get-SmbSession",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    },
+
+    {
+      "provider": "smb_open_files",
+      "api": "Get-SmbOpenFile",
+      "status": "success",
+      "enumeration_complete": true,
+      "records_returned": 0,
+      "pages": null,
+      "reported_total_entries": null,
+      "errors": []
+    }
+  ],
+  "counts": {
+    "hosted_shares": 7,
+    "connected_resources": 0,
+    "remembered_mappings": 0,
+    "cim_local_shares": 7,
+    "net_use": 0,
+    "smb_connections": 0,
+    "smb_share_access": 18,
+    "smb_sessions": 0,
+    "smb_open_files": 0,
+    "total_records": 32
+  },
+  "categories": {
+    "hosted_shares": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 7,
+      "records": [
+        {
+          "share_name": "ADMIN$",
+          "share_type_flags_raw": 2147483648,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [
+            "special"
+          ],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": true,
+          "special_share": true,
+          "administrative_share": true,
+          "administrative_share_basis": "documented STYPE_SPECIAL flag plus conventional administrative-share name",
+          "local_path": "C:\\WINDOWS",
+          "remark": "Remote Admin",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 0,
+          "security_descriptor": {
+            "status": "not_returned_by_provider",
+            "sddl": null,
+            "owner_sid": null,
+            "group_sid": null,
+            "dacl_present": null,
+            "dacl_is_null": null,
+            "dacl_ace_count": null,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "not_returned_by_provider",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "C$",
+          "share_type_flags_raw": 2147483648,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [
+            "special"
+          ],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": true,
+          "special_share": true,
+          "administrative_share": true,
+          "administrative_share_basis": "documented STYPE_SPECIAL flag plus conventional administrative-share name",
+          "local_path": "C:\\",
+          "remark": "Default share",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 0,
+          "security_descriptor": {
+            "status": "not_returned_by_provider",
+            "sddl": null,
+            "owner_sid": null,
+            "group_sid": null,
+            "dacl_present": null,
+            "dacl_is_null": null,
+            "dacl_ace_count": null,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "not_returned_by_provider",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "D$",
+          "share_type_flags_raw": 2147483648,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [
+            "special"
+          ],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": true,
+          "special_share": true,
+          "administrative_share": true,
+          "administrative_share_basis": "documented STYPE_SPECIAL flag plus conventional administrative-share name",
+          "local_path": "D:\\",
+          "remark": "Default share",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 0,
+          "security_descriptor": {
+            "status": "not_returned_by_provider",
+            "sddl": null,
+            "owner_sid": null,
+            "group_sid": null,
+            "dacl_present": null,
+            "dacl_is_null": null,
+            "dacl_ace_count": null,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "not_returned_by_provider",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "E$",
+          "share_type_flags_raw": 2147483648,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [
+            "special"
+          ],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": true,
+          "special_share": true,
+          "administrative_share": true,
+          "administrative_share_basis": "documented STYPE_SPECIAL flag plus conventional administrative-share name",
+          "local_path": "E:\\",
+          "remark": "Default share",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 0,
+          "security_descriptor": {
+            "status": "not_returned_by_provider",
+            "sddl": null,
+            "owner_sid": null,
+            "group_sid": null,
+            "dacl_present": null,
+            "dacl_is_null": null,
+            "dacl_ace_count": null,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "not_returned_by_provider",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "IPC$",
+          "share_type_flags_raw": 2147483651,
+          "share_type_base_value": 3,
+          "share_type": "interprocess_communication",
+          "share_type_flags": [
+            "special"
+          ],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": true,
+          "special_share": true,
+          "administrative_share": false,
+          "administrative_share_basis": "not identified from the returned type flag and conventional name",
+          "local_path": "",
+          "remark": "Remote IPC",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 0,
+          "security_descriptor": {
+            "status": "not_returned_by_provider",
+            "sddl": null,
+            "owner_sid": null,
+            "group_sid": null,
+            "dacl_present": null,
+            "dacl_is_null": null,
+            "dacl_ace_count": null,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "not_applicable",
+            "security_descriptor": "not_returned_by_provider",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "Transfer",
+          "share_type_flags_raw": 0,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": false,
+          "special_share": false,
+          "administrative_share": false,
+          "administrative_share_basis": "not identified from the returned type flag and conventional name",
+          "local_path": "C:\\Transfer",
+          "remark": "",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 92,
+          "security_descriptor": {
+            "status": "available",
+            "sddl": "O:BAG:S-1-5-21-3340028459-326566061-2678611993-1000D:(A;;0x1200a9;;;WD)",
+            "owner_sid": "S-1-5-32-544",
+            "group_sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+            "dacl_present": true,
+            "dacl_is_null": false,
+            "dacl_ace_count": 1,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "available",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        },
+
+        {
+          "share_name": "Users",
+          "share_type_flags_raw": 0,
+          "share_type_base_value": 0,
+          "share_type": "disk_tree",
+          "share_type_flags": [],
+          "unknown_share_type_bits_hex": "0x00000000",
+          "hidden_share_name_indicator": false,
+          "special_share": false,
+          "administrative_share": false,
+          "administrative_share_basis": "not identified from the returned type flag and conventional name",
+          "local_path": "C:\\Users",
+          "remark": "",
+          "current_uses": 0,
+          "maximum_uses_raw": 4294967295,
+          "maximum_uses": null,
+          "maximum_uses_is_unlimited": true,
+          "legacy_permissions_value": 0,
+          "reserved_value": 116,
+          "security_descriptor": {
+            "status": "available",
+            "sddl": "O:BAG:S-1-5-21-3340028459-326566061-2678611993-1000D:(A;OICI;FA;;;BA)(A;OICI;FA;;;WD)",
+            "owner_sid": "S-1-5-32-544",
+            "group_sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+            "dacl_present": true,
+            "dacl_is_null": false,
+            "dacl_ace_count": 2,
+            "interpretation_errors": []
+          },
+          "information_level": 502,
+          "provider": "pywin32 win32net.NetShareEnum / NetShareGetInfo",
+          "observed_at_utc": "2026-11-29T08:57:48.093236Z",
+          "observed_at_local": "2026-11-29T13:57:48.093236+05:00",
+          "execution_account": "Ayan Shahid",
+          "field_statuses": {
+            "local_path": "available",
+            "security_descriptor": "available",
+            "smb_extended_configuration": "not_queried",
+            "password_member": "intentionally_not_serialized"
+          },
+          "errors": []
+        }
+      ],
+      "reported_total_entries": 7,
+      "pages": 1,
+      "errors": []
+    },
+    "connected_resources": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "pages": 0,
+      "errors": []
+    },
+    "remembered_mappings": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "pages": 0,
+      "errors": []
+    },
+    "cim_local_shares": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 7,
+      "records": [
+        {
+          "Name": "ADMIN$",
+          "Path": "C:\\WINDOWS",
+          "Description": "Remote Admin",
+          "Type": 2147483648,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "C$",
+          "Path": "C:\\",
+          "Description": "Default share",
+          "Type": 2147483648,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "D$",
+          "Path": "D:\\",
+          "Description": "Default share",
+          "Type": 2147483648,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "E$",
+          "Path": "E:\\",
+          "Description": "Default share",
+          "Type": 2147483648,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "IPC$",
+          "Path": "",
+          "Description": "Remote IPC",
+          "Type": 2147483651,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "Transfer",
+          "Path": "C:\\Transfer",
+          "Description": "",
+          "Type": 0,
+          "AllowMaximum": true
+        },
+
+        {
+          "Name": "Users",
+          "Path": "C:\\Users",
+          "Description": "",
+          "Type": 0,
+          "AllowMaximum": true
+        }
+      ],
+      "errors": [],
+      "raw_output": "[\n    {\n        \"Name\":  \"ADMIN$\",\n        \"Path\":  \"C:\\\\WINDOWS\",\n        \"Description\":  \"Remote Admin\",\n        \"Type\":  2147483648,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"C$\",\n        \"Path\":  \"C:\\\\\",\n        \"Description\":  \"Default share\",\n        \"Type\":  2147483648,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"D$\",\n        \"Path\":  \"D:\\\\\",\n        \"Description\":  \"Default share\",\n        \"Type\":  2147483648,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"E$\",\n        \"Path\":  \"E:\\\\\",\n        \"Description\":  \"Default share\",\n        \"Type\":  2147483648,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"IPC$\",\n        \"Path\":  \"\",\n        \"Description\":  \"Remote IPC\",\n        \"Type\":  2147483651,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"Transfer\",\n        \"Path\":  \"C:\\\\Transfer\",\n        \"Description\":  \"\",\n        \"Type\":  0,\n        \"AllowMaximum\":  true\n    },\n    {\n        \"Name\":  \"Users\",\n        \"Path\":  \"C:\\\\Users\",\n        \"Description\":  \"\",\n        \"Type\":  0,\n        \"AllowMaximum\":  true\n    }\n]"
+    },
+    "net_use": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "errors": [],
+      "raw_output": "New connections will be remembered.\n\nThere are no entries in the list."
+    },
+    "smb_connections": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "errors": [],
+      "raw_output": ""
+    },
+    "smb_share_access": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 18,
+      "records": [
+        {
+          "share_name": "ADMIN$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "ADMIN$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Backup Operators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "ADMIN$",
+          "scope_name": "*",
+          "account_name": "NT AUTHORITY\\INTERACTIVE",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "C$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "C$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Backup Operators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "C$",
+          "scope_name": "*",
+          "account_name": "NT AUTHORITY\\INTERACTIVE",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "D$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "D$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Backup Operators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "D$",
+          "scope_name": "*",
+          "account_name": "NT AUTHORITY\\INTERACTIVE",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "E$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "E$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Backup Operators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "E$",
+          "scope_name": "*",
+          "account_name": "NT AUTHORITY\\INTERACTIVE",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "IPC$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "IPC$",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Backup Operators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "IPC$",
+          "scope_name": "*",
+          "account_name": "NT AUTHORITY\\INTERACTIVE",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "Transfer",
+          "scope_name": "*",
+          "account_name": "Everyone",
+          "access_control_type": "Allow",
+          "access_right": "Read"
+        },
+
+        {
+          "share_name": "Users",
+          "scope_name": "*",
+          "account_name": "BUILTIN\\Administrators",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        },
+
+        {
+          "share_name": "Users",
+          "scope_name": "*",
+          "account_name": "Everyone",
+          "access_control_type": "Allow",
+          "access_right": "Full"
+        }
+      ],
+      "errors": [],
+      "raw_output": "{\"status\":\"success\",\"enumeration_complete\":true,\"count\":18,\"records\":[{\"share_name\":\"ADMIN$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"ADMIN$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Backup Operators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"ADMIN$\",\"scope_name\":\"*\",\"account_name\":\"NT AUTHORITY\\\\INTERACTIVE\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"C$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"C$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Backup Operators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"C$\",\"scope_name\":\"*\",\"account_name\":\"NT AUTHORITY\\\\INTERACTIVE\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"D$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"D$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Backup Operators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"D$\",\"scope_name\":\"*\",\"account_name\":\"NT AUTHORITY\\\\INTERACTIVE\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"E$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"E$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Backup Operators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"E$\",\"scope_name\":\"*\",\"account_name\":\"NT AUTHORITY\\\\INTERACTIVE\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"IPC$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"IPC$\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Backup Operators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"IPC$\",\"scope_name\":\"*\",\"account_name\":\"NT AUTHORITY\\\\INTERACTIVE\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"Transfer\",\"scope_name\":\"*\",\"account_name\":\"Everyone\",\"access_control_type\":\"Allow\",\"access_right\":\"Read\"},{\"share_name\":\"Users\",\"scope_name\":\"*\",\"account_name\":\"BUILTIN\\\\Administrators\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"},{\"share_name\":\"Users\",\"scope_name\":\"*\",\"account_name\":\"Everyone\",\"access_control_type\":\"Allow\",\"access_right\":\"Full\"}],\"errors\":[]}"
+    },
+    "smb_sessions": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "errors": [],
+      "raw_output": "{\"status\":\"success\",\"enumeration_complete\":true,\"count\":0,\"records\":[],\"errors\":[]}"
+    },
+    "smb_open_files": {
+      "status": "success",
+      "enumeration_complete": true,
+      "count": 0,
+      "records": [],
+      "errors": [],
+      "raw_output": "{\"status\":\"success\",\"enumeration_complete\":true,\"count\":0,\"records\":[],\"errors\":[]}"
+    }
+  },
+  "limitations": [
+    "Hosted shares are enumerated only from the local computer. Remote-server share discovery is not performed.",
+    "Connected and remembered mappings are limited to network resources visible to this process and its logon context.",
+    "Elevated and non-elevated processes can see different drive mappings. No mappings returned does not prove that no user has mappings.",
+    "The report is a live, non-atomic observation; shares and mappings may change during collection.",
+    "No remote connection or reachability test is initiated, and no shared-directory contents are enumerated.",
+    "Share security descriptors, when exposed, describe share-level security only and do not establish effective access without filesystem permissions and other policy.",
+    "SMB share access entries describe share-level permissions only and are separate from NTFS filesystem permissions.",
+    "Server-side SMB sessions and open files are limited to records visible to Get-SmbSession and Get-SmbOpenFile in this execution context.",
+    "No credentials, passwords, hashes, or shared-file contents are collected.",
+    "Get-SmbConnection records client server/share names, user names and negotiated dialects; it is separate from the server-side session/open-file inventory.",
+    "CIM and net use observations remain separate from NetAPI/WNet; total_records counts observations, not unique shares. net use raw output is localized."
+  ],
+  "output_path": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A51 - Network Shares\\Network Shares_Output\\network_shares.json"
+}
