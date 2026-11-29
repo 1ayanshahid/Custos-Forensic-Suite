@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "artifact_name": "Windows Defender Logs",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A26 - Windows Defender Logs\\Windows Defender Logs_Output",
+  "outputs": [
+    {
+      "path": "Windows Defender Logs.json",
+      "size_bytes": 20975021,
+      "sha256": "1853b479f3dc71c83b4eddfb69cc6058c84a2a3417c53a368714a127547ba670",
+      "verification_sha256": "1853b479f3dc71c83b4eddfb69cc6058c84a2a3417c53a368714a127547ba670",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Defender Logs_Files/WindowsDefender_Operational.evtx",
+      "size_bytes": 16846848,
+      "sha256": "8903f0dc5013eaa2bc8d3c0eee9bac81023452ced6f4cee21e71943fa923bdd3",
+      "verification_sha256": "8903f0dc5013eaa2bc8d3c0eee9bac81023452ced6f4cee21e71943fa923bdd3",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-11-29T04:19:30.251984+00:00"
+}
