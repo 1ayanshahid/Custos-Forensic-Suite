@@ -1,0 +1,425 @@
+{
+  "artifact_id": "A52",
+  "collection_started_at_utc": "2026-11-29T08:58:10.617095Z",
+  "collection_started_at_local": "2026-11-29T13:58:10.617095+05:00",
+  "collection_ended_at_utc": "2026-11-29T08:58:10.639515Z",
+  "collection_ended_at_local": "2026-11-29T13:58:10.639515+05:00",
+  "status": "success",
+  "acquisition_status": "success",
+  "parsing_status": "success",
+  "source_path": "C:\\WINDOWS\\System32\\drivers\\etc\\hosts",
+  "canonical_source_path": "C:\\WINDOWS\\System32\\drivers\\etc\\hosts",
+  "source_resolution": {
+    "source_path": "C:\\WINDOWS\\System32\\drivers\\etc\\hosts",
+    "canonical_source_path": "C:\\WINDOWS\\System32\\drivers\\etc\\hosts",
+    "source_resolution_method": "GetWindowsDirectoryW + GetSystemDirectoryW + IsWow64Process; System32 path derived from the returned Windows directory",
+    "windows_directory": "C:\\WINDOWS",
+    "reported_system_directory": "C:\\WINDOWS\\system32",
+    "canonical_system_directory": "C:\\WINDOWS\\System32",
+    "access_system_directory": "C:\\WINDOWS\\System32",
+    "wow64_process": false,
+    "wow64_detection_method": "IsWow64Process",
+    "configuration_discrepancy": null,
+    "configuration_check": "not_needed; no TCP/IP DatabasePath override was consulted"
+  },
+  "hosts_output_path": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A52 - Hosts File\\Hosts File_Output\\hosts",
+  "metadata_output_path": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A52 - Hosts File\\Hosts File_Output\\hosts_metadata.json",
+  "filesystem_metadata": {
+    "before_acquisition": {
+      "size_bytes": 824,
+      "creation_time_utc": "2019-12-07T09:14:57.439855Z",
+      "last_write_time_utc": "2019-12-07T09:12:44.107074Z",
+      "last_access_time_utc": "2026-11-29T07:44:29.255027Z",
+      "file_attributes_raw": 32,
+      "file_attribute_labels": [
+        "archive"
+      ],
+      "reparse_point": false,
+      "file_id": "0x000100000000C3F2",
+      "volume_id": "0x54272CB4",
+      "metadata_source": "GetFileInformationByHandle",
+      "number_of_links": 1
+    },
+    "after_acquisition": {
+      "size_bytes": 824,
+      "creation_time_utc": "2019-12-07T09:14:57.439855Z",
+      "last_write_time_utc": "2019-12-07T09:12:44.107074Z",
+      "last_access_time_utc": "2026-11-29T08:58:10.617095Z",
+      "file_attributes_raw": 32,
+      "file_attribute_labels": [
+        "archive"
+      ],
+      "reparse_point": false,
+      "file_id": "0x000100000000C3F2",
+      "volume_id": "0x54272CB4",
+      "metadata_source": "GetFileInformationByHandle",
+      "number_of_links": 1
+    },
+    "path_before_open": {
+      "size_bytes": 824,
+      "creation_time_utc": "2019-12-07T09:14:57.439855Z",
+      "last_write_time_utc": "2019-12-07T09:12:44.107074Z",
+      "last_access_time_utc": "2026-11-29T07:44:29.255027Z",
+      "file_attributes_raw": 32,
+      "file_attribute_labels": [
+        "archive"
+      ],
+      "reparse_point": false,
+      "file_id": "0x000100000000C3F2",
+      "volume_id": "0xF454276854272CB4",
+      "metadata_source": "Python os.lstat"
+    },
+    "path_after_acquisition": {
+      "size_bytes": 824,
+      "creation_time_utc": "2019-12-07T09:14:57.439855Z",
+      "last_write_time_utc": "2019-12-07T09:12:44.107074Z",
+      "last_access_time_utc": "2026-11-29T08:58:10.617095Z",
+      "file_attributes_raw": 32,
+      "file_attribute_labels": [
+        "archive"
+      ],
+      "reparse_point": false,
+      "file_id": "0x000100000000C3F2",
+      "volume_id": "0xF454276854272CB4",
+      "metadata_source": "Python os.lstat"
+    },
+    "source_is_reparse_point": false
+  },
+  "bytes_acquired": 824,
+  "source_change_observations": {
+    "source_changed": false,
+    "reasons": [],
+    "unchanged_observations_do_not_prove_atomicity": true
+  },
+  "saved_copy_verification": {
+    "verified": true,
+    "bytes_compared": 824,
+    "reason": null
+  },
+  "content_interpretation": {
+    "status": "success",
+    "encoding": {
+      "encoding": "utf-8",
+      "bom": null,
+      "bom_bytes_hex": null,
+      "bom_length_bytes": 0,
+      "detection_method": "conservative UTF-8 strict attempt for unmarked bytes",
+      "certainty": "not conclusively identified; successful decoding is not proof"
+    },
+    "line_ending_counts": {
+      "CRLF": 21
+    },
+    "physical_line_count": 21,
+    "classification_counts": {
+      "comment_only": 20,
+      "blank": 1
+    },
+    "records": [
+      {
+        "line_number": 1,
+        "line_text": "# Copyright (c) 1993-2009 Microsoft Corp.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# Copyright (c) 1993-2009 Microsoft Corp.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 2,
+        "line_text": "#",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 3,
+        "line_text": "# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 4,
+        "line_text": "#",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 5,
+        "line_text": "# This file contains the mappings of IP addresses to host names. Each",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# This file contains the mappings of IP addresses to host names. Each",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 6,
+        "line_text": "# entry should be kept on an individual line. The IP address should",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# entry should be kept on an individual line. The IP address should",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 7,
+        "line_text": "# be placed in the first column followed by the corresponding host name.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# be placed in the first column followed by the corresponding host name.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 8,
+        "line_text": "# The IP address and the host name should be separated by at least one",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# The IP address and the host name should be separated by at least one",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 9,
+        "line_text": "# space.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# space.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 10,
+        "line_text": "#",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 11,
+        "line_text": "# Additionally, comments (such as these) may be inserted on individual",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# Additionally, comments (such as these) may be inserted on individual",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 12,
+        "line_text": "# lines or following the machine name denoted by a '#' symbol.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# lines or following the machine name denoted by a '#' symbol.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 13,
+        "line_text": "#",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 14,
+        "line_text": "# For example:",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# For example:",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 15,
+        "line_text": "#",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 16,
+        "line_text": "#      102.54.94.97     rhino.acme.com          # source server",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#      102.54.94.97     rhino.acme.com          # source server",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 17,
+        "line_text": "#       38.25.63.10     x.acme.com              # x client host",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#       38.25.63.10     x.acme.com              # x client host",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 18,
+        "line_text": "",
+        "line_ending": "CRLF",
+        "classification": "blank",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": null,
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 19,
+        "line_text": "# localhost name resolution is handled within DNS itself.",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "# localhost name resolution is handled within DNS itself.",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 20,
+        "line_text": "#\t127.0.0.1       localhost",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#\t127.0.0.1       localhost",
+        "syntax_warnings": []
+      },
+
+      {
+        "line_number": 21,
+        "line_text": "#\t::1             localhost",
+        "line_ending": "CRLF",
+        "classification": "comment_only",
+        "address_token": null,
+        "address_valid": null,
+        "address_family": null,
+        "normalized_address": null,
+        "hostname_tokens": [],
+        "inline_comment": "#\t::1             localhost",
+        "syntax_warnings": []
+      }
+    ],
+    "duplicate_mappings": [],
+    "conflicting_name_mappings": [],
+    "warnings": [],
+    "errors": []
+  },
+  "errors": [],
+  "limitations": [
+    "The Hosts file is one input to name-resolution behavior, not its complete source.",
+    "No DNS lookup, reachability test, cache query, or resolver outcome is performed.",
+    "Parsing describes syntax observations only; it does not prove Windows currently uses an entry.",
+    "Unchanged size, timestamps, and file identifiers do not prove an atomic or unchanged source.",
+    "Reading may update last-access time depending on Windows and volume policy."
+  ]
+}
