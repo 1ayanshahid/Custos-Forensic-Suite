@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A25",
+  "artifact_name": "BitLocker",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-11-29T07:43:54.736638Z",
+  "collection_ended_at_utc": "2026-11-29T07:43:56.434483Z",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A25 - BitLocker\\BitLocker_Output",
+  "outputs": [
+    {
+      "path": "BitLocker-C-01-20261129T074356_418657Z.json",
+      "size_bytes": 6623,
+      "sha256": "c3da89a6442cd4f96854ae864eb98977e47c34f1d4510f54484c9969b00a54ef",
+      "verification_sha256": "c3da89a6442cd4f96854ae864eb98977e47c34f1d4510f54484c9969b00a54ef",
+      "last_modified_utc": "2026-11-29T07:43:56.418658+00:00",
+      "hash_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "BitLocker-D-02-20261129T074356_418657Z.json",
+      "size_bytes": 6625,
+      "sha256": "5a099bfe1733866c94ca0f889a504d7c81495b590f8e8a63ed4628a910db4562",
+      "verification_sha256": "5a099bfe1733866c94ca0f889a504d7c81495b590f8e8a63ed4628a910db4562",
+      "last_modified_utc": "2026-11-29T07:43:56.418658+00:00",
+      "hash_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "BitLocker-E-03-20261129T074356_418657Z.json",
+      "size_bytes": 6625,
+      "sha256": "af10974410c0927068bd521ca931550d936d207e7f81bc3ced349dbfb8acec83",
+      "verification_sha256": "af10974410c0927068bd521ca931550d936d207e7f81bc3ced349dbfb8acec83",
+      "last_modified_utc": "2026-11-29T07:43:56.434484+00:00",
+      "hash_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_timestamp_utc": "2026-11-29T07:43:56.466383+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-11-29T07:43:56.466383+00:00",
+  "generated_at_local": "2026-11-29T12:43:56.466383+05:00"
+}
