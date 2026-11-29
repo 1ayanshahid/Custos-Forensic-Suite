@@ -1,0 +1,204 @@
+{
+  "artifact_id": "A25",
+  "collection_started_at_utc": "2026-11-29T07:43:54.752474Z",
+  "collection_ended_at_utc": "2026-11-29T07:43:56.418657Z",
+  "collection_started_at_local": "2026-11-29T12:43:54.752474+05:00",
+  "collection_ended_at_local": "2026-11-29T12:43:56.418657+05:00",
+  "collection_time_zone_id": "Pakistan Standard Time",
+  "collection_time_zone_id_source": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation\\TimeZoneKeyName",
+  "collection_time_zone_id_error": null,
+  "collection_clock_adjusted": false,
+  "selected_volume_scope": {
+    "mode": "all_local_volumes",
+    "requested_volumes": []
+  },
+  "status": "success",
+  "runtime": {
+    "os_caption": "Microsoft Windows 11 Pro",
+    "os_version": "10.0.26300",
+    "os_build": "26300",
+    "operating_system_sku": 48,
+    "product_type": 1,
+    "os_drive": "C:"
+  },
+  "providers": {
+    "volume_inventory": {
+      "status": "success",
+      "error_category": null,
+      "records_returned": 11
+    },
+    "get_bitlocker_volume": {
+      "status": "unavailable",
+      "error_category": "unsupported",
+      "records_returned": 0
+    },
+    "win32_encryptable_volume": {
+      "status": "success",
+      "error_category": null,
+      "records_returned": 3
+    }
+  },
+  "limitations": [
+    "Collection is a live observation; BitLocker state may change during the run.",
+    "A missing Win32_EncryptableVolume record is not proof that a volume is unencrypted.",
+    "Encryption percentage is rounded status and does not prove every physical sector is encrypted or plaintext unrecoverable.",
+    "Conversion status, protection status, lock status, percentage, and auto-unlock are separate observations.",
+    "No secret-bearing key-protector object, recovery password, external key, PIN, password, raw key, key package, or recovery file is collected.",
+    "No BitLocker state-changing method is invoked; provider errors may limit visibility."
+  ],
+  "volumes": [
+    {
+      "scope_token": "ALL",
+      "observation_time_utc": "2026-11-29T07:43:56.3243344Z",
+      "identity": {
+        "drive_letter": "E:",
+        "mount_point": "E:\\",
+        "volume_guid": "\\\\?\\Volume{51370f40-4b88-40a3-b7e5-efa90d1a9c2a}\\",
+        "persistent_volume_id": "",
+        "file_system": "NTFS",
+        "capacity_bytes": 161637986304,
+        "drive_type_code": 3,
+        "drive_type_label": "LocalDisk",
+        "volume_type": "FixedDataOrOther",
+        "boot_volume": false,
+        "system_volume": false
+      },
+      "volume_status": "metadata_collected",
+      "providers": {
+        "volume_inventory": "Win32_Volume",
+        "win32_encryptable_volume": "success",
+        "get_bitlocker_volume": "unavailable"
+      },
+      "status": {
+        "conversion_status": {
+          "field": "conversion_status",
+          "value": 0,
+          "label": "FullyDecrypted",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "encryption_percentage": {
+          "field": "encryption_percentage",
+          "value": 0,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "encryption_flags": {
+          "field": "encryption_flags",
+          "value": 0,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "wiping_status": {
+          "field": "wiping_status",
+          "value": 4294967295,
+          "label": "UNKNOWN_4294967295",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "wiping_percentage": {
+          "field": "wiping_percentage",
+          "value": 0,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "protection_status": {
+          "field": "protection_status",
+          "value": 0,
+          "label": "Unprotected",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "lock_status": {
+          "field": "lock_status",
+          "value": 0,
+          "label": "Unlocked",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "encryption_method": {
+          "field": "encryption_method",
+          "value": 0,
+          "label": "None",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "self_encryption_drive_method": {
+          "field": "self_encryption_drive_method",
+          "value": "",
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "metadata_version": {
+          "field": "metadata_version",
+          "value": 0,
+          "label": "Unknown",
+          "provider": "Win32_EncryptableVolume",
+          "status": "available",
+          "return_code": 0
+        },
+        "auto_unlock_enabled": {
+          "field": "auto_unlock_enabled",
+          "value": null,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "not_applicable",
+          "return_code": 2150694920
+        },
+        "auto_unlock_key_stored": {
+          "field": "auto_unlock_key_stored",
+          "value": null,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "not_applicable",
+          "return_code": 2150694920
+        },
+        "auto_unlock_protector_id": {
+          "field": "auto_unlock_protector_id",
+          "value": null,
+          "label": null,
+          "provider": "Win32_EncryptableVolume",
+          "status": "not_applicable",
+          "return_code": 2150694920
+        }
+      },
+      "key_protectors": {
+        "status": "available",
+        "count": 0,
+        "items": [],
+        "provider": "Win32_EncryptableVolume.GetKeyProtectors/GetKeyProtectorType",
+        "return_code": 0,
+        "error_category": null
+      },
+      "bitlocker_cmdlet": null,
+      "errors": []
+    }
+  ],
+  "unmatched_scope": [],
+  "counts": {
+    "selected": 1,
+    "metadata_collected": 1,
+    "not_managed_by_bitlocker": 0,
+    "provider_record_missing": 0,
+    "inaccessible": 0,
+    "query_failed": 0,
+    "volume_disappeared": 0,
+    "volume_not_present": 0,
+    "volumes_with_errors": 0,
+    "protectors_reported": 0
+  },
+  "errors": []
+}
