@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact_name": "PowerShell History",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A27 - PowerShell History\\PowerShell History_Output",
+  "outputs": [
+    {
+      "path": "PowerShell History.json",
+      "size_bytes": 252239,
+      "sha256": "f5dc54d5951043a408da9cafcd2e88ba758041eb3929accf61879249cec6e12e",
+      "verification_sha256": "f5dc54d5951043a408da9cafcd2e88ba758041eb3929accf61879249cec6e12e",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "PowerShell History_Files/ConsoleHost_history.txt",
+      "size_bytes": 75360,
+      "sha256": "9ecf15b22c8719511c748f9a77ee4552c65afdf37017c570ea55f5f4f5b02b87",
+      "verification_sha256": "9ecf15b22c8719511c748f9a77ee4552c65afdf37017c570ea55f5f4f5b02b87",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "PowerShell History_Files/Microsoft-Windows-PowerShell-DesiredStateConfiguration-FileDownloadManager_Operational.evtx",
+      "size_bytes": 69632,
+      "sha256": "aac6ef0f41088f69f5f547d0339b677536902770407d6b7df215b4a81dee93f0",
+      "verification_sha256": "aac6ef0f41088f69f5f547d0339b677536902770407d6b7df215b4a81dee93f0",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "PowerShell History_Files/Microsoft-Windows-PowerShell_Admin.evtx",
+      "size_bytes": 69632,
+      "sha256": "aac6ef0f41088f69f5f547d0339b677536902770407d6b7df215b4a81dee93f0",
+      "verification_sha256": "aac6ef0f41088f69f5f547d0339b677536902770407d6b7df215b4a81dee93f0",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "PowerShell History_Files/Microsoft-Windows-PowerShell_Operational.evtx",
+      "size_bytes": 15798272,
+      "sha256": "6f1d58cefd757fa516436afc550b333fe5ff161e3593d7728c17151362dc8c78",
+      "verification_sha256": "6f1d58cefd757fa516436afc550b333fe5ff161e3593d7728c17151362dc8c78",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "PowerShell History_Files/Windows_PowerShell.evtx",
+      "size_bytes": 15798272,
+      "sha256": "eba869e45914e4da30bf441d9a6663585d114a541fd51721b75d10548db4a511",
+      "verification_sha256": "eba869e45914e4da30bf441d9a6663585d114a541fd51721b75d10548db4a511",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-11-12T09:18:33.062533+00:00"
+}
