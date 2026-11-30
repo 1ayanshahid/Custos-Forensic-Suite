@@ -1,0 +1,44 @@
+[18:46:44.631 INF] SBECmd version 2026.10.3
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman
+[18:46:44.646 INF] Command line: -d C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t --csv D:\11\Artifacts Collectors\A33 - ShellBags\ShellBags_Output --nl
+[18:46:44.647 INF] Directory to process: C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t
+[18:46:44.647 INF] Deduplication: False
+[18:46:44.648 INF] Console log: D:\11\Artifacts Collectors\A33 - ShellBags\ShellBags_Output\20261122134644_SBECmd_2026.10.3_ConsoleLog.txt
+[18:46:44.653 INF] Processing C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\NTUSER.DAT
+[18:46:45.015 INF] Parse time: 0.31 seconds
+[18:46:45.016 INF] Total ShellBags found: 0
+[18:46:45.016 INF] Totals by bag type
+[18:46:45.016 INF] Finished processing C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\NTUSER.DAT
+[18:46:45.016 INF] Exported to: D:\11\Artifacts Collectors\A33 - ShellBags\ShellBags_Output\xmfpq_NTUSER.csv
+[18:46:45.016 INF] ---------------------------------------------------------------------
+[18:46:45.016 INF] Processing C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\UsrClass.dat
+[18:46:45.443 WRN] Message: Unmapped GUID in C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\UsrClass.dat! Type: Warning Detail: A ShellBag with an unmapped GUID was found Unmapped GUID: bbca1019-35b7-4ff6-a4bf-be1af620b4fa. Please send the hive to saericzimmerman@gmail.com so support can be added.: BagPath: BagMRU, Slot #: 24, Raw bytes: 3A-00-1F-47-19-10-CA-BB-B7-35-F6-4F-A4-BF-BE-1A-F6-20-B4-FA-26-00-01-00-26-00-EF-BE-30-04-00-00-C7-DE-6A-ED-8E-63-DC-01-44-B3-AD-DE-0C-64-DC-01-68-50-9A-1A-34-64-DC-01-14-00-00-00, Error message: A ShellBag with an unmapped GUID Unmapped GUID: bbca1019-35b7-4ff6-a4bf-be1af620b4fa was found in Bagpath Local Settings\Software\Microsoft\Windows\Shell\BagMRU, slot 24. Registry: C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\UsrClass.dat, Stacktrace: 
+[18:46:45.486 INF] Parse time: 0.44 seconds
+[18:46:45.487 INF] Total ShellBags found: 1,309
+[18:46:45.487 INF] Totals by bag type
+[18:46:45.487 INF] Directory: 831
+[18:46:45.487 INF] Users property view: 23
+[18:46:45.488 INF] Root folder: GUID: 20
+[18:46:45.488 INF] Users property view: Drive letter: 4
+[18:46:45.488 INF] File: 86
+[18:46:45.488 INF] Archive contents: 5
+[18:46:45.488 INF] Zip file contents: 28
+[18:46:45.488 INF] Drive letter: 6
+[18:46:45.488 INF] MTP folder: 272
+[18:46:45.488 INF] MTP storage: 7
+[18:46:45.488 INF] MTP device: 6
+[18:46:45.488 INF] GUID: Control panel: 5
+[18:46:45.488 INF] Control Panel Category: 5
+[18:46:45.488 INF] Variable: Users property view: 6
+[18:46:45.488 INF] Users Files Folder: 2
+[18:46:45.488 INF] Variable: HTTP URI: 3
+[18:46:45.488 INF] Finished processing C:\Users\xmfpq\AppData\Local\Temp\custos-a33-hives-6csftt1t\xmfpq\UsrClass.dat
+[18:46:45.488 INF] Exported to: D:\11\Artifacts Collectors\A33 - ShellBags\ShellBags_Output\xmfpq_UsrClass.csv
+[18:46:45.488 INF] ---------------------------------------------------------------------
+[18:46:45.488 INF] Processing complete!
+[18:46:45.488 INF] Processed 2 files in 0.75 seconds!
+[18:46:45.488 INF] Total ShellBags found: 1,309
+
+
