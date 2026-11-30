@@ -1,0 +1,7 @@
+﻿LnkName,BatchKeyPath,Executable,BatchValueName,PinType
+User Pinned,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,(unknown),Favorites,(unknown)
+TaskBar,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,(Directory),Favorites,(Directory)
+Microsoft Edge.lnk,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,MSEdge,Favorites,UserPinned
+User Pinned,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,(unknown),Favorites,(unknown)
+TaskBar,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,(Directory),Favorites,(Directory)
+File Explorer.lnk,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,Microsoft.Windows.Explorer,Favorites,UserPinned
