@@ -1,0 +1,32 @@
+[18:45:50.201 INF] RECmd version 2026.10.3
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/RECmd
+
+Note: Enclose all strings containing spaces (and all RegEx) with double quotes
+[18:45:50.216 INF] Command line: -d C:\Users\xmfpq\AppData\Local\Temp\custos-a32-hives-sqabk3le --bn D:\11\_tools\RECmd\RECmd\BatchExamples\UserActivity.reb --csv D:\11\Artifacts Collectors\A32 - UserAssist\UserAssist_Output --nl
+[18:45:50.216 INF] Console log: D:\11\Artifacts Collectors\A32 - UserAssist\UserAssist_Output\20261122134549_RECmd_2026.10.3_ConsoleLog.txt
+[18:45:50.735 INF] Total hives found: 1
+[18:45:54.721 INF] Processing hive C:\Users\xmfpq\AppData\Local\Temp\custos-a32-hives-sqabk3le\xmfpq\NTUSER.DAT
+[18:45:55.221 INF] Found key Software\Microsoft\Microsoft Management Console\Recent File List!
+[18:45:55.249 INF] Found key Software\Microsoft\Microsoft Management Console\Recent File List!
+[18:45:55.374 INF] Found key Software\Microsoft\Office\16.0\Excel\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\File MRU!
+[18:45:55.389 INF] Found key Software\Microsoft\Office\16.0\OneNote\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\File MRU!
+[18:45:55.399 INF] Found key Software\Microsoft\Office\16.0\PowerPoint\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\File MRU!
+[18:45:55.408 INF] Found key Software\Microsoft\Office\16.0\Word\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\File MRU!
+[18:45:55.446 INF] Found key Software\Microsoft\Office\16.0\Excel\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\Place MRU!
+[18:45:55.456 INF] Found key Software\Microsoft\Office\16.0\OneNote\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\Place MRU!
+[18:45:55.464 INF] Found key Software\Microsoft\Office\16.0\PowerPoint\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\Place MRU!
+[18:45:55.473 INF] Found key Software\Microsoft\Office\16.0\Word\User MRU\LiveId_6D51A8A073C73D12F684AD050EF3B773A762F4D039AA975F7E47F2C4138671DF\Place MRU!
+[18:45:56.526 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{9E04CAB2-CC14-11DF-BB8C-A2F1DED72085}\Count!
+[18:45:56.538 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{A3D53349-6E61-4557-8FC7-0028EDCEEBF6}\Count!
+[18:45:56.544 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{B267E3AD-A825-4A09-82B9-EEC22AA3B847}\Count!
+[18:45:56.545 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{BCB48336-4DDD-48FF-BB0B-D3190DACB3E2}\Count!
+[18:45:56.550 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CAA59E3C-4792-41A5-9909-6A6A8D32490E}\Count!
+[18:45:56.556 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count!
+[18:45:56.569 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F2A1CB5A-E3CC-4A2E-AF9D-505A7009D442}\Count!
+[18:45:56.574 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-2036-45F0-A9AB-443BCFE33D9F}\Count!
+[18:45:56.580 INF] Found key Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{FA99DFC7-6AC2-453A-A5E2-5E2AFF4507BD}\Count!
+[18:45:56.632 INF] Found 3,242 key/value pairs across 1 file
+[18:45:56.632 INF] Total search time: 1.910 seconds
+[18:45:56.637 INF] Saving batch mode CSV file to D:\11\Artifacts Collectors\A32 - UserAssist\UserAssist_Output\20261122134549_RECmd_Batch_UserActivity_Output.csv
