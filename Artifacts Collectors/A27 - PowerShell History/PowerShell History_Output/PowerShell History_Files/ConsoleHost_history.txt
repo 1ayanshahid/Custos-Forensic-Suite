@@ -1,0 +1,2364 @@
+pip install flask pytube`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/VS/app.py
+python --version
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/VS/app.py
+pip install flask pytube`
+
+python --version
+pip --version
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/VS/app.py
+pip --version
+pip install flask pytube`
+
+python app.py
+python download.py
+python app.py
+pip install pytube --upgrade`
+
+python app.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/VS/app.py
+pip uninstall pytube`
+pip install git+https://github.com/pytube/pytube`
+
+python.exe -m pip install --upgrade pip
+python app.py
+Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?Cannot find command 'git' - do you have 'git' installed and in your PATH?
+python --version
+python app.py
+pip install pytube
+python app.py
+pip install yt-dlp`
+
+python app.py
+./configure
+make
+git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
+
+pip install streamlink`
+
+python app.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/VS/app.py
+streamlink "https://www.youtube.com/watch?v=VIDEO_ID" best -o video.mp4`
+
+pip install pygame`
+
+PYTHON MAIN.PY
+python main.py
+cd Traffic Light
+Traffic Light
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/main.py"
+pip install opencv-python torch torchvision torchaudio`
+
+git clone https://github.com/ultralytics/yolov5`
+cd yolov5`
+pip install -r requirements.txt`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/check"
+ffmpeg -i traffic.mp4 traffic.avi`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/check"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/time.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+pip install ultralytics`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/CHECK.PY"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+pip install traci`
+
+netgenerate -c network_config.netccfg`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:/Users/masab/Downloads/Traffic_Light_Simulator/main.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/OS/7.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/check.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/client.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/New folder/server.py"
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/VS/Traffic Light/traffic_light.py"
+systeminfo
+ipconfig /all
+net users
+net localgroup administrators
+wmic product get name,version
+Swmic service get name,displayname,pathname,startmode | findstr /i "auto" | findstr /i /v
+wmic service get name,displayname,pathname,startmode | findstr /i "auto" | findstr /i /v
+d
+c:\windows\\\
+wmic service get name,displayname,pathname,startmode | findstr /i "auto" | findstr /i /v
+cd Downloads
+cd AccessChk
+accesschk -uwcqv
+accesschk.exe -uwcqv
+ -uwcqv
+accesschk.exe -uwcqv Authenticated Users
+accesschk.exe -uwcqv "Authenticated Users"
+systeminfo > systeminfo.txt`
+
+python windows-exploit-suggester.py --update`
+
+except IOError as e:`
+
+python
+python windows-exploit-suggester.py --update
+python windows-exploit-suggester.py --update`
+
+python windows-exploit-suggester.py --update
+python windows-exploit-suggester.py
+icacls C:\path\to\file
+icacls C:\Users\masab\Desktop\notes.txt
+icacls "C:\Users\masab\Desktop\notes.txt"
+icacls "\masab\Desktop\notes.txt"
+cls
+python windows-exploit-suggester.py
+cls
+python windows-exploit-suggester.py
+pip install SpeechRecognition pyttsx3 pyaudio`
+
+python jarvis.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe d:/Jarvis/jarvis.py
+pip install playsound;
+pip install opencv-python playsound imutils`
+
+pip install google-generativeai`
+
+pip install --upgrade pip
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/New folder/GEMINI.PY"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/New folder/ok.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "d:/New folder/GEMINI.PY"
+pip install impacket
+volatility -f memdump.mem --profile=Win10x64_18362 pslist`
+
+pip install setuptools
+pip installdistutils.core
+pip install distutils.core
+pip install py2exe
+python vol.py -f memdump.mem imageinfo
+python vol.py -f memdump.mem windows.info
+./
+../
+cd Users
+python.exe
+python vol.py -f memdump.mem windows.info
+cd volatility
+python vol.py -f memdump.mem windows.info
+python vol.py 
+python.exe vol.py 
+cd \
+python vol.py -f memdump.mem windows.info
+ls
+cd volatility
+python vol.py -f memdump.mem windows.info
+python vol.py --info
+cd.\
+.\
+./
+cd ./
+cd .\
+cd \
+cd volatility
+python2 vol.py
+C:\Python27\python.exe vol.py
+C:\Python27\python.exe vol.py -f memedump.mem windows.info
+@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" `
+  -NoProfile -InputFormat None -ExecutionPolicy Bypass ``
+  -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" ``
+  && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
+@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" ``
+  -NoProfile -InputFormat None -ExecutionPolicy Bypass ``
+  -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" ``
+  && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"`
+
+pip install fastapi uvicorn
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/api.py"
+uvicorn main:app --reload`
+r
+uvicorn main:app --reload`
+uvicorn main:app --reload`
+/
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+pip install fastapi uvicorn python-multipart`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+python main.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe
+python new_backend.py
+uvicorn new_backend:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+pip install pymongo dnspython`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+python new_backend.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+pip install bcrypt`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+pthon new_backedn.py
+python new_backend.py
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+uvicorn new_backend:app --reload`
+
+hashed_pw = bcrypt.hashpw("faizan123".encode(), bcrypt.gensalt())
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new.py"
+python new.py
+pip install pipmongo
+pip install MongoClient
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/new_backend.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+pip install motor
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+python --version
+uvicorn main:app --reload
+pip install fastapi uvicorn
+uvicorn main:app --reload
+uvicorn new_backend:app --reload
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+python main.py
+uvicorn main:app --reload
+uvicorn new_backend:app --reload
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --reload
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --reload
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+pip install cryptography`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+ngrok http 8000`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 127.0.0.0 --port 8000 --reload`
+
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+pip install httpx
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+uvicorn main:app --host 127.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 127.0.0.0 --port 8000 --reload`
+
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+cls
+uvicorn main:app --reload 
+npmi -i
+npm i
+cd gui
+npm i
+uvicorn main:app --reload 
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+cd /
+cd Users
+cd masab
+cd documents
+cd vs code
+cd VS Code
+cd VS CODE
+LS
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/main.py"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+uvicorn main:app --reload`
+
+npm run dev
+uvicorn main:app --reload`
+
+python -m venv venv`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd latest-nexus-file-system-main (2)
+cd '.\latest-nexus-file-system-main (2)\'
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm i
+npm run dev
+Set-ExecutionPolicy RemoteSigned`
+
+uvicorn main:app --reload`
+
+cd '.\latest-nexus-file-system-main (2)\'
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+cd .\nexus-file-system-main\
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd '.\latest-nexus-file-system-main (2)\'
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+uvicorn main:app --reload`
+
+cd '.\latest-nexus-file-system-main (2)\'
+cd furan
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+uvicorn main:app --reload`
+
+cd '.\latest-nexus-file-system-main (2)\'
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+cd .\nexus-file-system-main\
+cd latest
+cd furan
+cd ./
+cd /
+cd '.\latest-nexus-file-system-main (2)\'
+cd furan
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+cd '.\latest-nexus-file-system-main (2)\'
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd '.\latest-nexus-file-system-main (2)\'
+cd .\furqannexus-file-system-main\
+cd .\nexus-file-system-main\npm run dev
+npm run dev
+uvicorn main:app --reload`
+
+npm run dev
+cd .\nexus-file-system-main\
+npm run dev
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd frontend
+npm run dev
+pip install pytz
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+cd .\Frontend\
+npm run dev
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+cd .\Frontend\
+npm run dev
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+git clone https://github.com/sqlmapproject/sqlmap.git`
+cd sqlmap`
+
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/venv/Scripts/python.exe"
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+pip install pytz
+ python.exe -m pip install --upgrade pip
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\printEnvVariablesToFile.py c:\Users\masab\.vscode\extensions\ms-python.python-2025.10.0-win32-x64\python_files\deactivate\powershell\envVars.txt
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+uvicorn main:app --reload`
+
+cd Backend
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+uvicorn main:app --reload`
+
+cd .\Frontend\
+uvicorn main:app --reload`
+
+cd Ba
+cd Backend
+cd ./
+cd Backedn
+cd ./
+cd ../
+cd .\Backend\
+uvicorn main:app --reload`
+
+cd Frontedn
+cd .\Frontend\
+npm run dev
+cd .\Backend\
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='192.168.98.129' WAZUH_AGENT_NAME='Kalya' WAZUH_REGISTRATION_SERVER='192.168.98.129' 
+NET START WazuhSvc
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile $env:TEMP\wazuh-agent.msi; msiexec.exe /i $env:TEMP\wazuh-agent.msi /qn WAZUH_MANAGER='192.168.98.129' WAZUH_AGENT_NAME='Kalya' WAZUH_REGISTRATION_SERVER='192.168.98.129'`
+
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='192.168.98.129' WAZUH_AGENT_NAME='Kalya' WAZUH_REGISTRATION_SERVER='192.168.98.129' 
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='192.168.98.129' WAZUH_AGENT_NAME='Website' WAZUH_REGISTRATION_SERVER='192.168.98.129' 
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='192.168.98.129' WAZUH_AGENT_GROUP='default' WAZUH_AGENT_NAME='PC' WAZUH_REGISTRATION_SERVER='192.168.98.129' 
+cd Backend
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+cd Backend
+npm run dev
+cd .\Frontend\
+uvicorn main:app --reload`
+
+pip install -r requirements.txt
+cd Backend
+npm run dev
+uvicorn main:app --reload`
+
+cd frontend
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+cd Frontedn
+cd Frontend
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd .\Backend\
+npm run dev
+cd Frontend
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd backend
+cd frontend
+uvicorn main:app --reload
+npm run dev
+npm i
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+cd .\Backend\
+uvicorn main:app --reload`
+
+cd Frontend
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Downloads/project/New folder/trans.py"
+xcxczxcxzcxzzczxc
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/templates/app.py"
+pip install fastapi uvicorn jinja2 python-multipart`
+
+uvicorn app:app --reload --host 0.0.0.0 --port 8000`
+
+pin.py
+uvicorn app:app --reload --host 0.0.0.0 --port 8000`
+
+python app.py
+pip install qrcode
+python app.py
+pip install geopip2
+python app.py
+cd .\brief-transfer-main\
+npm run dev
+npm install
+npm run dev
+npm install
+npm run dev
+cd backend
+python app.py
+cd .\frontend\
+npm run dev
+python check.py
+cd check.py
+cd src
+python check.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/Project/backend/check.py"
+pip install flask-restx`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/Project/backend/check.py"
+python ok.py
+pip install flask_socketio
+python ok.py
+npm run dev
+export SENDER_EMAIL="yourmail@gmail.com"
+export SMTP_HOST="smtp.gmail.com"
+export SMTP_PORT=587
+python mail.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python313/python.exe "c:/Users/masab/Documents/VS Code/Project/backend/ok.py"
+pip install qrcode[pil]`
+
+python ok.py
+npm run dev
+python ok.py
+npm install gattacker
+pip install pynput`
+
+pip install fastapi uvicorn jinja2 sqlalchemy face_recognition python-multipart`
+pip install opencv-python pillow`
+
+pip install sqlalchemy`
+
+pip install cmake`
+pip install dlib`
+pip install face_recognition`
+
+pip install dlib`
+
+pip install dlib-19.22.99-cp37-cp37m-win_amd64.whl
+pip install dlib-19.22.99-cp38-cp38-win_amd64.whl
+pip install dlib-19.22.99-cp39-cp39-win_amd64.whl
+pip dlib-19.22.99-cp310-cp310-win_amd64.whl
+pip install dlib-19.22.99-cp310-cp310-win_amd64.whl
+pip install dlib-19.24.1-cp311-cp311-win_amd64.whl
+pip install dlib-19.24.99-cp312-cp312-win_amd64.whl
+python -c "import platform; print(platform.architecture())"`
+
+python --version
+pip install dlib`
+pip install face_recognition`
+
+pip install dlib-19.24.1-cp311-cp311-win_amd64.whl
+pip install fastapi uvicorn jinja2 sqlalchemy face_recognition python-multipart`
+pip install opencv-python pillow`
+
+uvicorn main:app --reload`
+
+pip install fastapi uvicorn jinja2 python-multipart`
+
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe
+uvicorn main:app --reload`
+
+pip install fastapi uvicorn python-multipart cryptography aiofiles qrcode[pil]`
+
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Secure/main.py"
+uvicorn main:app --reload`
+
+pip install fastapi uvicorn python-multipart cryptography qrcode[pil] aiofiles`
+
+uvicorn main:app --reload`
+
+pip install fastapi uvicorn cryptography qrcode`
+
+uvicorn main:app --reload`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Secure/main.py"
+uvicorn main:app --reload`
+
+npm install
+npm run dev
+npm install -g vite`
+
+npm run dev
+npm install vite --save-dev`
+
+npm list vite
+node -v`
+
+npm run dev
+cd  secure
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+pip install flask`
+
+uvicorn main:app --reload`
+
+python main.py
+uvicorn main:app --reload`
+
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+pip install fastapi uvicorn motor python-dotenv`
+
+cd .\Secure\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+CD .\Secure\
+uvicorn main:app --reload`
+
+CD .\sharespark-ui-main\
+npm run dev
+CD .\Secure\
+uvicorn main:app --reload`
+
+CD .\sharespark-ui-main\
+npm run dev
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+npm install axios qrcode.react`
+
+cd .\sharespark-ui-main\
+npm install axios qrcode.react`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+uvicorn main:app --reload`
+
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\sharespark-ui-main\
+npm run build`
+
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\Secure\
+cd main
+cd uploads
+ls
+cd ./
+cd ../
+cd main.py
+main.py
+;s
+ls
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\sharespark-ui-main\
+npm run dev
+cd .\Secure\
+uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\Secure\
+uvicorn main:app --reload`
+
+cd .\sharespark-ui-main\
+npm run dev
+python database.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/SSD/database.py"
+python -m venv venv`
+source venv/bin/activate   # or venv\Scripts\activate on Windows`
+pip install -r requirements.txt`
+
+pip install bson
+python -m venv venv`
+source venv/bin/activate   # or venv\Scripts\activate on Windows`
+pip install -r requirements.txt`
+
+pip install -r requirements.txt
+pip install pydantic
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+python test.py
+cd utils
+ls
+python test.py
+pip install -r requirements.txt
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+python test.py
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+uvicorn main:app --reload`
+
+& "C:/Users/masab/Documents/VS Code/SSD/venv/Scripts/Activate.ps1"
+pip uninstall bcrypt -y`
+pip install "bcrypt==4.0.1"`
+
+uvicorn main:app --reload`
+
+cd Frontend
+npm i
+npm audit fix
+npm audit fix --force
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+cd Backend
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+cd .\Frontend\
+npm run dev
+cd Backend
+uvicorn main:app --reload`
+
+python fefo.py
+cd Backend
+python fefo.py
+cd utils
+python fefo.py
+cd .\Backend\
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+uvicorn main:app --reload`
+
+cd .\idc-health-hub-main\
+npm i
+npm audit
+npm audit fix
+ npm audit fix --force
+npm run dev
+cd .\Backend\
+python fefo.py
+uvicorn main:app --reload`
+
+cd .\Backend\
+uvicorn main:app --reload`
+
+cd .\Frontend\
+npm run dev
+cd Backend
+uvicorn app.main:app --reload`
+
+cd Backend
+uvicorn main:app --reload`
+
+uvicorn app.main:app --reload
+cd .\Backend\
+uvicorn app.main:app --reload
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd .\Backend\
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+run `pip install 'pydantic[email]'
+run `pip install pydantic[email]
+pip install pydantic[email]
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd Backend
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd Backend
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd Backend
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd Backend
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd .\Frontend\
+npm i
+npm run dev
+cd .\pharmacy-hub-main\
+npm i
+npm audit
+npm audit fix
+  npm audit fix --force
+npm run dev
+cd .\Backend\
+set PYTHONPATH=%CD%`
+uvicorn app.main:app --reload`
+
+cd .\Backend\
+uvicorn app.main:app --reload
+cd .\Backend\
+creation.py
+python creation.py
+cd app
+python creation.py
+cd .\Backend\
+cd app
+python creation.py
+cd app
+cd Backend
+cd app
+uvicorn app.main:app --reload
+cd Backend
+cd app
+uvicorn app.main:app --reload
+uvicorn main:app --reload`
+
+cd Backend
+cd app
+uvicorn main:app --reload`
+
+cd Backend
+cd app
+uvicorn main:app --reload`
+
+cd Backend
+cd app
+uvicorn main:app --reload`
+
+cd Backend
+cd ../
+uvicorn main:app --reload`
+
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+cd Backend
+uvicorn app.main:app 
+pip install passlib[bcrypt]`
+
+uvicorn app.main:app 
+pip install fastapi uvicorn motor pydantic python-dotenv`
+
+uvicorn app.main:app --reload`
+
+cd app
+python in.py
+ls
+python in.py
+cd ../
+python in.py
+ls
+python in.py
+pip install sqlalchemy aiosqlite databases`
+
+python in.py
+uvicorn app.main:app --reload`
+
+cd app
+uvicorn app.main:app --reload`
+
+cd../
+cd ../
+uvicorn app.main:app --reload`
+
+npm i
+cd .\mediflow-dashboard-main\
+npm i
+cd .\mediflow-dashboard-main\
+npm i
+npm audit fix
+ npm audit fix --force
+npm run dev
+ls
+python Backend.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Backend.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Server.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Client.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Server.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Client.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Backend.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Assignment No 04/Client.py"
+git clone https://github.com/Faizan8232403/Network-Security-Project
+ls
+cd .\Network-Security-Project\
+ls
+npm run dev
+cd .\mediflow-dashboard-main\
+npm run dev
+cd .\mediflow-dashboard-main\
+npm run dev
+cd  ../
+cd ..../
+cd ../
+ls
+cd Backend
+ls
+cd app
+ls
+python -m venv venv`
+source venv/bin/activate  # on Windows: venv\Scripts\activate`
+pip install -r requirements.txt`
+
+pip install -r requirements.txt
+python.exe -m pip install --upgrade pip
+pip install -r requirements.txt
+cd ../
+ls
+cd Backend
+ls
+cd app
+python see.py
+python seed.py
+ls
+cd Back
+cd Bac
+cd Backend
+ls
+cd app
+ls
+python seed.py
+python -m venv venv`
+source venv/bin/activate  # on Windows: venv\Scripts\activate`
+pip install -r requirements.txt`
+
+pip install -r requirements.txt
+ls
+pip install -r requirements.txt
+pip install passlib
+python seed.py
+ls
+& "C:/Users/masab/Documents/VS Code/SSD/Backend/app/venv/Scripts/Activate.ps1"
+& "C:/Users/masab/Documents/VS Code/SSD/Backend/app/venv/Scripts/python.exe" "c:/Users/masab/Documents/VS Code/SSD/Backend/app/seed.py"
+cd Backend
+python seed.py
+ls
+cd app
+ls
+python seed.py
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
+
+& "C:/Users/masab/Documents/VS Code/SSD/Backend/app/venv/Scripts/Activate.ps1"
+cd Backend
+ls
+cd app
+ls
+python seed.py
+pip install pydantic
+pip install fastapi
+pip install jose
+pip install dotenv
+pip install jwt
+pip install bson
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
+
+cd  ../
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
+
+pip install pymongo`
+
+pip install motor`
+
+cd app
+uvicorn app.main:app --reload`
+
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
+pip install -r requirements.txt`
+
+pip install -r requirements.txt`
+
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
+pip install -r requirements.txt`
+
+python main.py
+cd ../
+uvicorn app.main:app --reload`
+
+ls
+cd Frontend
+ls
+cd .\mediflow-dashboard-main\
+npm run dev
+git clone https://github.com/ikmuhammadfaizanali54378/mediflow-dashboard
+npm i
+cd Frontend
+ls
+cd .\mediflow-dashboard-main\
+npm i
+npm run dev
+cd Frontedn
+cd frontend
+npm i
+cd .\mediflow-dashboard-main\
+npm i
+npm audit fix
+npm audit fix --force
+npm i
+npm run dev
+cd Frontend
+npm run dev
+cd .\mediflow-dashboard-main\
+npm run dev
+cd Frontend
+cd .\mediflow-dashboard-main\
+npm run dev
+cd Frontend
+cd .\mediflow-dashboard-main\
+npm i
+cd .\mediflow-dashboard-main\
+npm i
+npm audit fix
+npm audit fix --force
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/banner.py"
+pip install dnspython`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/dns_enum.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/rafee.py"
+pip install matplotlib`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/rafee.py"
+pip install scipy
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/rafee.py"
+cd .\RapidRecon-main\
+ls
+cd .\RapidRecon-main\
+ls
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/RapidRecon-main/RapidRecon-main/RapidRecon/main.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/rafee.py"
+pip install scipy
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/rafee.py"
+gem install bundler
+bundle install
+rails server
+bundle exec rails server
+cd .\arachni-ui-web-master
+bundle exec rails server
+gem install bundler
+bundle install
+rails server
+bundle install --gemfile
+rails server
+ruby -v
+ls
+bundle insatall
+bundle install
+rake db:setup
+cd .\arachni-master\
+ls
+gem install bundler
+cd bin
+ls
+arachni
+python arachni
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC/labtask01.py"
+git clone https://github.com/sqlmapproject/sqlmap
+git clone https://github.com/opsdisk/metagoofil
+cd metagoofil
+pip install -r requirements.txt
+python metagoofil.py -h
+python metagoofil.py -d example.com -t pdf -l 10 -n 5 -o output -f report.html
+python metagoofil.py -d file-examples.com -t pdf -l 10 -n 5 -o output -f report.html
+python metagoofil.py -d file-examples.com -t pdf -l 1 -n 5 -o output -f report.html
+python metagoofil.py -d file-examples.com -t docx -l 1 -n 5 -o output -f report.html
+python metagoofil.py -d file-examples.com -t pdf,doc,docx,xls,ppt -l 1 -n 5 -o output -f report.html
+python metagoofil.py -d file-examples.com -t pdf,doc,docx,xls,ppt -l 10 -n 5 -o output -f report.html
+git clone https://github.com/aboul3la/Sublist3r.git
+c:\python27\python.exe -m pip install -r requirements.txt
+ pip install -r requirements.txt
+-m pip install requests
+pip install requests
+pip install dnspython
+sudo pip install argparse`
+
+pip install argparse`
+
+python sublist3r.py -h`
+`
+
+cd sublist3r
+python sublist3r.py -h`
+`
+
+python sublist3r.py -d google.com
+python sublist3r.py -d youtube.com
+ls
+sudo pip install argparse`
+git clone https://github.com/aboul3la/Sublist3r
+git clone https://github.com/aboul3la/Sublist3r
+cd .\Sublist3r\
+pip install -r requirements.txt
+python sublist3r.py -d example.com
+ls
+cd .\Sublist3r\
+python sublist3r.py -d navttc.gov.pk
+python sublist3r.py -d google.com
+python sublist3r.py -d google.com -o results.txt
+python sublist3r.py -d google.com -b
+python subbrute.py -d google.com -b
+cd subbrute
+python subbrute.py -d google.com -b
+python subbrute.py  google.com -b
+python subbrute.py  google.com 
+cd ../
+python sublist3r.py -d example.com -p 80,443,8080
+python sublist3r.py -d google.com -p 80,443,8080
+python sublist3r.py -d google.com -v
+python sublist3r.py -d google.com -t 50
+git clone https://github.com/yourusername/seclearnz
+lz
+ls
+cd .\SecLearnz-main\
+ls
+pip install requirements.txt
+python3 seclearnz.py --module xss
+python --version
+seclearnz.py
+python --version
+python seclearnz.py --module xss
+python seclearnz.py --module sqli
+python seclearnz.py --module cmdi
+python seclearnz.py --module sqli --db mysql
+python seclearnz.py --module xss --export txt
+cd .\SecLearnz-main\
+python3 seclearnz.py --module xss
+python seclearnz.py --module xss
+python seclearnz.py --module xss --export txt
+python seclearnz.py --module sqli.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC lab/pdc.py"
+cd .\SecLearnz-main\
+python3 seclearnz.py --module xss
+python seclearnz.py --module xss
+python seclearnz.py --module sqli --db mysql
+python seclearnz.py --module cmdi
+python seclearnz.py --module xss --encode url
+python3 seclearnz.py --module sqli --export txt
+python seclearnz.py --module sqli --export txt
+python seclearnz.py --module sqli.py --export txt
+cd .\SecLearnz-main\
+python seclearnz.py --module sqli.py --export txt
+python seclearnz.py --module sqli --export txt
+cd .\SecLearnz-main\
+python seclearnz.py --module sqli --db mysql
+python seclearnz.py --module cmdi
+python seclearnz.py --module xss --export txt
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/ai.py"
+pip install mediapipe
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/ai.py"
+pip show mediapipe
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/m.py"
+pip uninstall mediapipe`
+pip install mediapipe
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/m.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/ai.py"
+ultralytics
+pip install ultralytics
+pip list
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Ai/ai.py"
+python setup.py build
+cd .\orcus-1.0.3\
+python setup.py build
+cd ./
+cd ../
+cd .\Orcus\
+cd .\glib-2.88.0\
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Orcus/glib-2.88.0/uj.py"
+wsl --install
+sudo apt update`
+sudo apt install mpich
+cl mpi
+cl hello_mpi.c
+mpicc
+mpiexex
+mpiexec
+mpicc
+mpiexec
+certutil -hashfile memory_dump.mem MD5
+certutil -hashfile 20260404.mem MD5
+certutil -hashfile 20260404.mem SHA256
+pip3 install -r requirements.txt
+python vol.py 20260404.mem windows.info
+python3 vol.py 20260404.mem windows.info
+python vol.py 20260404.mem windows.info
+python vol.py -f 2026404 windows.netscan
+python vol.py -f 2026404.mem strings
+python vol.py -f 2026404.mem --strings-file
+python vol.py -f 20260404.mem windows.registry.hivelist
+python vol.py -f 20260404.mem strings
+python vol.py -f 2026404.mem --strings-file
+python vol.py 20260404.mem windows.info > output.txt
+python vol.py -f 20260404.mem windows.pslist > ProcessOutput.txt
+python vol.py -f 20260404.mem windows.pslist > ProcessOutput.txtpython vol.py -f 20260404.mem windows.netscan > network.txt
+python vol.py -f memoryfile.mem windows.netscan > netwrok.txt
+python vol.py -f 20260404.mem windows.netstat > network.txt
+python vol.py -f 20260404.mem windows.sockscan.Sockscan --output-file network.txt
+python vol.py -f 20260404.mem strings | findstr "http"`
+python vol.py -f 20260404.mem strings | findstr ".exe"
+python vol.py -f 20260404.mem windows.strings.Strings --strings-file allstrings.txt
+volatility -f 20260404.mem --profile=Win10x64_18362 netscan
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe e:/volatility3-develop/volatility3-develop/test/test_volatility.py
+tree
+ls
+cd ../
+cd Prefetch
+ls
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC lab/pdc.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+npm install requiremnets
+npm install requirements
+npm audit fix --force
+npm fund
+npm run dev
+pip install flask flask-cors`
+
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/digital-forensics-hub-main/Backend/App.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC Project/main.py"
+pip install flask pymongo bcrypt`
+python app.py
+python app.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC Project/app.py"
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+g++ 
+g++ --verson
+g++ version
+python server.py
+python load_balancer.py
+python client.py
+python load_balancer.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/PDC lab/load_balancer.py"
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python server.py
+python client.py
+python server.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+netstat -an | findstr 4000
+python server.py
+python load_balancer.py
+netstat -an | findstr 4000
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+load_test.py
+python load_test.py
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python client.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+pip install colorama
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+python server.py
+python load_balancer.py
+python client.py
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+cd .\forensic-vision-main\
+npm run dev
+npm install requiremnets
+npm install
+npm audit fix --force
+npm run dev
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+.\adb devices
+adb devices
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=1102} -ErrorAction SilentlyContinue
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+1
+& C:/Users/masab/AppData/Local/Programs/Python/Python311/python.exe "c:/Users/masab/Documents/VS Code/Forensic/main.py"
+wsl --update
+python --version
+mkdir laptop_guard`
+cd laptop_guard
+python -m venv venv
+mkdir laptop_guard`
+cd laptop_guard
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install opencv-python
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\masab\laptop_guard\venv\Scripts\Activate.ps1)
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/camera_test.py
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\masab\laptop_guard\venv\Scripts\Activate.ps1)
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/camera_test.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/camera_test.py
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\masab\laptop_guard\venv\Scripts\Activate.ps1)
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/camera_test.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/guard.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/guard_camera.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/person_detector.py
+python -c "import cv2; print(cv2.__file__); print(cv2.__version__)"
+python -c "import cv2; print(cv2.__file__)"
+python -c "import cv2; print('Version:', cv2.__version__); print('CascadeClassifier:', hasattr(cv2, 'CascadeClassifier')); print('data:', hasattr(cv2, 'data'))"
+pip install mediapipe
+python -c "import mediapipe as mp; print(mp.__version__)"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/face_test.py
+python -c "import mediapipe as mp; print(mp.__version__); print(dir(mp))"
+mkdir models
+curl.exe -L "https://storage.googleapis.com/mediapipe-models/face_detector/face_detector/short_range/latest/float16/1.tflite" -o models\face_detector.tflite
+dir models
+python -c "import os; print(os.path.getsize('models/face_detector.tflite'))"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/face_test.py
+Get-Item models\face_detector.tflite | Select-Object Name,Length
+Format-Hex -Path models\face_detector.tflite -Count 32
+Format-Hex -Path models\face_detector.tflite -count 32
+Remove-Item models\face_detector.tflite
+curl.exe -L "https://storage.googleapis.com/mediapipe-models/face_detector/face_detector/short_range/latest/float16/1.tflite" -o models\face_detector.tflite
+python -c "import mediapipe, os; print(os.path.dirname(mediapipe.__file__))"
+Get-ChildItem -Path .\venv\Lib\site-packages\mediapipe -Recurse -Include *.tflite,*.task | Select-Object FullName,Length
+Get-ChildItem -Path .\venv\Lib\site-packages\mediapipe -Recurse -Include *.tflite,*.task | Select-Object FullName,Lengthpython -c "import cv2; print('OpenCV:', cv2.__version__); print('DNN:', hasattr(cv2, 'dnn')); print('readNet:', hasattr(cv2.dnn, 'readNet'))"
+python -c "import cv2; print('OpenCV:', cv2.__version__); print('DNN:', hasattr(cv2, 'dnn')); print('readNet:', hasattr(cv2.dnn, 'readNet'))"
+pip uninstall mediapipe
+python -c "import cv2; print(cv2.__version__); print(hasattr(cv2, 'dnn'))"
+python -c "import cv2, os; print(cv2.data.haarcascades); print(os.path.dirname(cv2.__file__))"
+Get-ChildItem -Path .\venv\Lib\site-packages\cv2 -Recurse -Include *.prototxt,*.caffemodel,*.onnx | Select-Object FullName,Length
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\masab\laptop_guard\venv\Scripts\Activate.ps1)
+python -c "import cv2, os; print(cv2.data.haarcascades); print(os.path.dirname(cv2.__file__))"
+Get-ChildItem -Path .\venv\Lib\site-packages\cv2 -Recurse -Include *.prototxt,*.caffemodel,*.onnx | Select-Object FullName,Length
+Get-ChildItem .\venv\Lib\site-packages\cv2\data\
+pip install ultralytics
+python -c "from ultralytics import YOLO; print('YOLO is ready')"
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\masab\laptop_guard\venv\Scripts\Activate.ps1)
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/person_test.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/guard_camera.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/windows_events.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/database.py
+python -c "import sqlite3; c=sqlite3.connect('guard.db'); print(c.execute('SELECT * FROM events').fetchall()); c.close()"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/guard_camera.py
+python -c "import sqlite3; c=sqlite3.connect('guard.db'); [print(row) for row in c.execute('SELECT * FROM events ORDER BY id DESC LIMIT 10')]; c.close()"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/log_viewer.py
+pip install pystray pillow
+python -c "import pystray; from PIL import Image; print('Tray libraries are ready')"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/tray_test.py
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/main.py
+pip install pywin32
+python -c "import win32api, win32con; print('Windows API ready')"
+& c:\Users\masab\laptop_guard\venv\Scripts\python.exe c:/Users/masab/laptop_guard/session_test.py
+& C:\Users\masab\AppData\Local\Programs\Python\Python311\python.exe "c:/Users/masab/Documents/VS Code/Custos/custos.py"
+Set-NetFirewallProfile -Profile Domain,Private,Public -LogAllowed True -LogBlocked True
+Get-NetFirewallProfile |`
+    Select-Object Name, Enabled, LogAllowed, LogBlocked, LogFileName
+Write-Host "=== PSReadLine History ==="`
+$history = Join-Path $env:APPDATA "Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt"`
+`
+if (Test-Path -LiteralPath $history) {`
+    Get-Item -LiteralPath $history | Select-Object FullName, Length, CreationTimeUtc, LastWriteTimeUtc`
+} else {`
+    Write-Host "History file not found: $history"`
+}`
+`
+Write-Host "`n=== PowerShell Event Logs ==="`
+Get-WinEvent -ListLog *PowerShell* -ErrorAction SilentlyContinue |`
+    Select-Object LogName, IsEnabled, RecordCount, FileSize`
+`
+Write-Host "`n=== Script Block Logging ==="`
+$sb = Get-ItemProperty ``
+    "HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" ``
+    -ErrorAction SilentlyContinue`
+`
+if ($sb) {`
+    $sb | Select-Object EnableScriptBlockLogging, EnableScriptBlockInvocationLogging`
+} else {`
+    Write-Host "Script Block Logging policy not configured"`
+}`
+`
+Write-Host "`n=== Module Logging ==="`
+$ml = Get-ItemProperty ``
+    "HKLM:\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging" ``
+    -ErrorAction SilentlyContinue`
+`
+if ($ml) {`
+    $ml | Select-Object EnableModuleLogging`
+} else {`
+    Write-Host "Module Logging policy not configured"`
+}`
+`
+Write-Host "`n=== PowerShell Transcription ==="`
+$tr = Get-ItemProperty ``
+    "HKLM:\Software\Policies\Microsoft\Windows\PowerShell\Transcription" ``
+    -ErrorAction SilentlyContinue`
+`
+if ($tr) {`
+    $tr | Select-Object EnableTranscripting, EnableInvocationHeader, OutputDirectory`
+} else {`
+    Write-Host "Transcription policy not configured"`
+}`
+`
+Write-Host "`n=== PowerShell Versions ==="`
+$PSVersionTable | Format-List
+Get-WinEvent -ListLog * |`
+    Where-Object {`
+        $_.LogName -like "*PowerShell*" -or`
+        $_.LogName -like "*Windows PowerShell*"`
+    } |`
+    Select-Object LogName, IsEnabled, RecordCount, FileSize
+Get-WinEvent -ListLog * |`
+    Where-Object {`
+        $_.LogName -like "*PowerShell*"`
+    } |`
+    ForEach-Object {`
+        Write-Host "LOG:" $_.LogName`
+        Write-Host "Enabled:" $_.IsEnabled`
+        Write-Host "Records:" $_.RecordCount`
+        Write-Host "FileSize:" $_.FileSize`
+        Write-Host "-----------------------------"`
+    }
+Get-WinEvent -LogName "Windows PowerShell" -MaxEvents 10 |`
+    Select-Object TimeCreated, Id, LevelDisplayName, ProviderName, Message |`
+    Format-List
+Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" -MaxEvents 10 |`
+    Select-Object TimeCreated, Id, LevelDisplayName, ProviderName, Message |`
+    Format-List
+Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" |`
+    Where-Object { $_.Id -eq 4104 } |`
+    Select-Object -First 10 TimeCreated, Id, Message |`
+    Format-List
+Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" |`
+    Group-Object Id |`
+    Sort-Object Count -Descending |`
+    Select-Object Count, Name
+Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" |`
+    Where-Object { $_.Id -eq 4104 } |`
+    Select-Object -First 5 TimeCreated, Id, RecordId, Message |`
+    Format-List
+Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" |`
+    Where-Object { $_.Id -eq 4104 } |`
+    Select-Object -Last 1 TimeCreated, Id, RecordId, Message |`
+    Format-List
+cd C:\Users\masab\Documents\VS Code\Custos
+cd ../
+C:\Users\masab\Documents\VS Code\Custos
+Users\masab\Documents\VS Code\Custos
+cd Users
+cd masab
+cd Documents
+cd VS code
+dir
+cd '.\VS Code\'
+dir
+cd .\Custos\
+dir
+python .\A60_Windows_Error_Reporting.py
+dir
+cd  A59_Zone_Identifier.py
+cd .\ A59_Zone_Identifier.py
+cd .\bg-BG\../
+cd ../
+cd .../
+cd ./
+cd ../
+cd Users
+cd masab
+cd Documents
+dir
+cd '.\VS Code\'
+cd .\Custos\
+cd A59_Zone_Identifier.py
+dir
+python .\A59_Zone_Identifier.py
+PYTHON .\A45.PY
+PYTHON .\A14.PY
+$bat = @'`
+@echo off`
+net session >nul 2>&1`
+if %errorlevel% neq 0 (`
+    echo [X] Administrator privileges required.`
+    echo     Right-click launch.bat - Run as administrator.`
+    pause`
+    exit /b 1`
+)`
+cd /d "%~dp0"`
+echo [OK] Running as Administrator.`
+python collector.py`
+echo.`
+pause`
+'@`
+`
+Get-ChildItem -Directory | ForEach-Object {`
+    Set-Content -Path (Join-Path $_.FullName "launch.bat") -Value $bat -Encoding ASCII`
+    Write-Host "Created: $($_.Name)\launch.bat"`
+}
+cd ../
+cd Downloads
+cd .\A10_USBHistory\
+dir
+python .\collector.py
+cd ../
+cd Documents
+dir
+cd C:\Users\masab\Documents\VS Code\Custos
+cd ../
+cd Users
+cd masab
+cd documents
+cd '.\VS Code\'
+cd .\Custos\
+python .\A54.PY
+cd ../
+cd Masab
+cd masab
+dir
+cd Users
+cd masab
+cd documents
+cd VS code
+cd '.\VS Code\'
+cd .\Custos\
+dir
+python .\A54.PY
+$p = 'C:\Custos\Case001\Evidence\A29\WiFiProfiles_20261010T152550Z_567485d0.json'
+$j = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json
+$j | ConvertTo-Json -Depth 20
+$p = 'C:\Custos\Case001\Evidence\A29\WiFiProfiles_20261010T152550Z_567485d0.json'
+$j = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json
+$j | ConvertTo-Json -Depth 20
+$root = 'C:\Custos\Case001\Evidence\A29'
+$file = Get-ChildItem $root -Filter 'WiFiProfiles_*.json' |`
+    Sort-Object LastWriteTime -Descending |`
+    Select-Object -First 1
+if (-not $file) {`
+    Write-Host "No evidence JSON found in $root"`
+} else {`
+    $data = Get-Content -LiteralPath $file.FullName -Raw |`
+        ConvertFrom-Json`
+`
+    Write-Host "`nFile: $($file.FullName)"`
+    Write-Host "Status: $($data.status)"`
+`
+    foreach ($p in $data.sources.profiles) {`
+        if ($p.details.status -ne 'SUCCESS') {`
+            Write-Host "`n--- FAILED PROFILE ---"`
+            Write-Host "Name: $($p.profile_name)"`
+            Write-Host "Status: $($p.details.status)"`
+            Write-Host "Exit code: $($p.details.exit_code)"`
+            Write-Host "Command: $($p.details.command -join ' ')"`
+            Write-Host "STDOUT:"`
+            Write-Host $p.details.stdout`
+            Write-Host "STDERR:"`
+            Write-Host $p.details.stderr`
+            Write-Host "Errors:"`
+            $p.details.errors`
+        }`
+    }`
+}
+$root = 'C:\Custos\Case001\Evidence\A29'
+$file = Get-ChildItem $root -Filter 'WiFiProfiles_*.json' |`
+    Sort-Object LastWriteTime -Descending |`
+    Select-Object -First 1
+if (-not $file) {`
+    Write-Host "No evidence JSON found in $root"`
+} else {`
+    $data = Get-Content -LiteralPath $file.FullName -Raw |`
+        ConvertFrom-Json`
+`
+    Write-Host "`nFile: $($file.FullName)"`
+    Write-Host "Status: $($data.status)"`
+`
+    foreach ($p in $data.sources.profiles) {`
+        if ($p.details.status -ne 'SUCCESS') {`
+            Write-Host "`n--- FAILED PROFILE ---"`
+            Write-Host "Name: $($p.profile_name)"`
+            Write-Host "Status: $($p.details.status)"`
+            Write-Host "Exit code: $($p.details.exit_code)"`
+            Write-Host "Command: $($p.details.command -join ' ')"`
+            Write-Host "STDOUT:"`
+            Write-Host $p.details.stdout`
+            Write-Host "STDERR:"`
+            Write-Host $p.details.stderr`
+            Write-Host "Errors:"`
+            $p.details.errors`
+        }`
+    }`
+}
+netsh wlan show profiles
+netsh wlan show profile name="PTCL FLASH FIBER"`
+netsh wlan show profile name="Abbas"`
+netsh wlan show profile name="Tayyab's iPhone"
+netsh wlan show profiles`
+Get-ChildItem 'C:\ProgramData\Microsoft\Wlansvc\Profiles\Interfaces' ``
+    -Filter '*.xml' -Recurse -ErrorAction SilentlyContinue |`
+    Select-Object FullName
+netsh wlan show profile "Tayyab's iPhone"
+cd ../
+cd masab
+cd Downloads
+dir
+python folder.py
+cd ../
+cd Users
+cd users
+cd ../
+dir
+cd Users
+dir
+cd msasb
+cd masab
+dir
+cd Documents
+cd Custos
+cd '.\VS Code\'
+cd .\Custos\
+python .\A24.py
+python .\A13.py
+$manifest = "C:\Custos\Case001\Evidence\A13\20261011_194134_d98d4a90\A13_Amcache_AcquisitionManifest.json"`
+`
+$data = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json`
+`
+$data | Select-Object FinalStatus, PowerShellStatus, PowerShellExitCode, Errors |`
+    Format-List`
+`
+$data.Files | Format-List *
+python .\A13.py --use-vss
+python .\A44.py
+python .\A55.py
+cd ../
+cd Users
+dir
+cd ../
+cd Users
+dir
+cd masab
+cd Documents
+cd '.\VS Code\'
+cd .\Custos\
+python .\A64.py
+`
+$root = "C:\ProgramData\Microsoft\Windows Defender\Quarantine"`
+`
+Write-Host "`n--- Source directory ---"`
+Get-Item -LiteralPath $root -Force |`
+    Format-List FullName, Attributes, CreationTimeUtc, LastWriteTimeUtc`
+`
+Write-Host "`n--- Immediate contents ---"`
+Get-ChildItem -LiteralPath $root -Force -ErrorAction Continue |`
+    Select-Object Name, Mode, Length, Attributes`
+`
+Write-Host "`n--- Recursive file count ---"`
+$files = @(`
+    Get-ChildItem -LiteralPath $root -Force -Recurse -File ``
+        -ErrorAction SilentlyContinue`
+)`
+Write-Host "Files visible to PowerShell: $($files.Count)"`
+`
+$files | Select-Object -First 30 FullName, Length, Attributes`
+
+`
+Get-MpThreatDetection |`
+    Select-Object InitialDetectionTime, ThreatID, ActionSuccess,`
+                  Resources |`
+    Format-List`
+
+`
+$root = "C:\ProgramData\Microsoft\Windows Defender\Quarantine"`
+`
+Write-Host "`n--- Directory metadata and access ---"`
+foreach ($name in "Entries", "ResourceData", "Resources") {`
+    $path = Join-Path $root $name`
+`
+    try {`
+        $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop`
+        $children = @(Get-ChildItem -LiteralPath $path -Force -ErrorAction Stop)`
+`
+        [PSCustomObject]@{`
+            Directory    = $item.FullName`
+            Attributes   = $item.Attributes`
+            ChildCount   = $children.Count`
+            ChildNames   = ($children.Name -join "; ")`
+            AccessResult = "Listed successfully"`
+        }`
+    }`
+    catch {`
+        [PSCustomObject]@{`
+            Directory    = $path`
+            Attributes   = ""`
+            ChildCount   = $null`
+            ChildNames   = ""`
+            AccessResult = $_.Exception.Message`
+        }`
+    }`
+}`
+`
+Write-Host "`n--- Defender status ---"`
+try {`
+    Get-MpComputerStatus |`
+        Select-Object AMRunningMode, AntivirusEnabled,`
+                      RealTimeProtectionEnabled, IsTamperProtected`
+}`
+catch {`
+    Write-Host "Could not query Defender status: $($_.Exception.Message)"`
+}`
+`
+Write-Host "`n--- Defender threat detections ---"`
+try {`
+    Get-MpThreatDetection -ErrorAction Stop |`
+        Select-Object InitialDetectionTime, ThreatID, ActionSuccess, Resources |`
+        Format-List`
+}`
+catch {`
+    Write-Host "Could not query detections: $($_.Exception.Message)"`
+}`
+
+`
+$root = "C:\ProgramData\Microsoft\Windows Defender\Quarantine"`
+`
+foreach ($folder in "Entries", "ResourceData", "Resources") {`
+    $parent = Join-Path $root $folder`
+`
+    Write-Host "`n========== $folder =========="`
+`
+    try {`
+        Get-ChildItem -LiteralPath $parent -Force -ErrorAction Stop |`
+            ForEach-Object {`
+                if ($_.PSIsContainer) {`
+                    Write-Host "`nDirectory: $($_.FullName)"`
+`
+                    try {`
+                        Get-ChildItem -LiteralPath $_.FullName -Force ``
+                            -ErrorAction Stop |`
+                            Select-Object FullName, PSIsContainer, Length, Attributes |`
+                            Format-Table -AutoSize`
+                    }`
+                    catch {`
+                        Write-Host "CHILD LIST ERROR: $($_.Exception.Message)"`
+                    }`
+                }`
+                else {`
+                    $_ | Select-Object FullName, Length, Attributes |`
+                        Format-Table -AutoSize`
+                }`
+            }`
+    }`
+    catch {`
+        Write-Host "DIRECTORY ERROR: $($_.Exception.Message)"`
+    }`
+}`
+
+`
+$root = "C:\ProgramData\Microsoft\Windows Defender\Quarantine"`
+`
+foreach ($name in "Entries", "ResourceData", "Resources") {`
+    $path = Join-Path $root $name`
+`
+    try {`
+        $files = @(`
+            Get-ChildItem -LiteralPath $path -Force -Recurse -File ``
+                -ErrorAction Stop`
+        )`
+`
+        Write-Output "$name : $($files.Count) files"`
+`
+        $files | Select-Object -First 5 FullName, Length |`
+            Format-Table -AutoSize`
+    }`
+    catch {`
+        Write-Output "$name : ERROR - $($_.Exception.Message)"`
+    }`
+}`
+`
+try {`
+    $detections = @(Get-MpThreatDetection -ErrorAction Stop)`
+    Write-Output "Defender detection records: $($detections.Count)"`
+}`
+catch {`
+    Write-Output "Defender detection query failed: $($_.Exception.Message)"`
+}`
+
+python .\A64.py
+cd .\Custos\
+python .\A20.py
+python .\A22.py
+python .\A65.py
+python .\A66.py
+python .\A67.py
+python .\A71.py
+python .\A69.py
+python .\A58.py
+python .\B01.py
+python .\B02.txt
+python .\B02.py
+python .\B03.py
+$manifest = "C:\Custos\Case001\Evidence\B03\20261012T143513Z_7a47a9be\B03_AcquisitionManifest.json"`
+`
+$data = Get-Content $manifest -Raw | ConvertFrom-Json`
+`
+$data.Files |`
+    Where-Object { $_.Status -eq "ACQUISITION_FAILED" } |`
+    Select-Object Browser, User, Profile, SourcePath, Status, Errors |`
+    Format-List
+$paths = @(`
+    "C:\Users\masab\AppData\Local\Google\Chrome\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Microsoft\Edge\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 2\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 3\Network\Cookies"`
+)`
+`
+foreach ($path in $paths) {`
+    Write-Host "`n$path"`
+    try {`
+        Get-Item -LiteralPath $path -Force -ErrorAction Stop |`
+            Select-Object FullName, Length, LastWriteTime`
+        Get-Acl -LiteralPath $path |`
+            Select-Object -ExpandProperty Access |`
+            Format-Table IdentityReference, FileSystemRights, AccessControlType`
+    }`
+    catch {`
+        Write-Host "Access check failed: $($_.Exception.Message)"`
+    }`
+}
+$paths = @(`
+    "C:\Users\masab\AppData\Local\Google\Chrome\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Microsoft\Edge\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 2\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 3\Network\Cookies"`
+)`
+`
+foreach ($path in $paths) {`
+    try {`
+        $stream = [System.IO.File]::Open(`
+            $path,`
+            [System.IO.FileMode]::Open,`
+            [System.IO.FileAccess]::Read,`
+            [System.IO.FileShare]::ReadWrite`
+        )`
+        $length = $stream.Length`
+        $stream.Dispose()`
+`
+        [pscustomobject]@{`
+            Path   = $path`
+            Result = "READ_OPEN_OK"`
+            Bytes  = $length`
+            Error  = ""`
+        }`
+    }`
+    catch {`
+        [pscustomobject]@{`
+            Path   = $path`
+            Result = "READ_OPEN_FAILED"`
+            Bytes  = $null`
+            Error  = $_.Exception.Message`
+        }`
+    }`
+} | Format-List
+`
+$paths = @(`
+    "C:\Users\masab\AppData\Local\Google\Chrome\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Microsoft\Edge\User Data\Default\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 2\Network\Cookies",`
+    "C:\Users\masab\AppData\Local\Vivaldi\User Data\Profile 3\Network\Cookies"`
+)`
+`
+$results = foreach ($path in $paths) {`
+    $stream = $null`
+`
+    try {`
+        $stream = [System.IO.File]::Open(`
+            $path,`
+            [System.IO.FileMode]::Open,`
+            [System.IO.FileAccess]::Read,`
+            [System.IO.FileShare]::ReadWrite`
+        )`
+`
+        [pscustomobject]@{`
+            Path   = $path`
+            Result = "READ_OPEN_OK"`
+            Bytes  = $stream.Length`
+            Error  = ""`
+        }`
+    }`
+    catch {`
+        [pscustomobject]@{`
+            Path   = $path`
+            Result = "READ_OPEN_FAILED"`
+            Bytes  = $null`
+            Error  = $_.Exception.Message`
+        }`
+    }`
+    finally {`
+        if ($null -ne $stream) {`
+            $stream.Dispose()`
+        }`
+    }`
+}`
+`
+$results | Format-List`
+
+Get-Process chrome, msedge, vivaldi -ErrorAction SilentlyContinue |`
+    Select-Object ProcessName, Id, StartTime
+Get-Process chrome, msedge, vivaldi -ErrorAction SilentlyContinue |`
+    Select-Object ProcessName, Id
+# Ask each browser to close normally`
+Get-Process chrome, msedge, vivaldi -ErrorAction SilentlyContinue |`
+    ForEach-Object { $_.CloseMainWindow() }
+Get-Process chrome, msedge, vivaldi -ErrorAction SilentlyContinue |`
+    Select-Object ProcessName, Id
+python .\B03.py
+cd ../
+dir
+cd Custos
+dir
+cd ../
+dir
+cd Users
+cd masab
+dir
+cd Documentts
+cd Documents
+dir
+cd '.\VS Code\'
+dir
+cd .\Custos\
+dir
+python B04.py
+dir
+python B05.py
+dir
+python X01.py
+dir
+python E01.py
+dir
+python E02.py
+python E01.py
+python E03.PY
+DIR
+python E03.py
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB" /s /reg:64`
+`
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB" /s /reg:32`
+`
+Get-ChildItem "$env:WINDIR\AppPatch\Custom" -Filter *.sdb -Recurse -Force -ErrorAction Continue |`
+    Select-Object FullName, Length, LastWriteTime
+$base = "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags"`
+`
+Write-Host "`n--- AppCompatFlags registry area ---"`
+reg query $base /reg:64`
+`
+Write-Host "`n--- Search 64-bit registry view for InstalledSDB ---"`
+reg query $base /s /f "InstalledSDB" /reg:64`
+`
+Write-Host "`n--- Search 32-bit registry view for InstalledSDB ---"`
+reg query $base /s /f "InstalledSDB" /reg:32`
+`
+Write-Host "`n--- Custom SDB directory ---"`
+$dir = "$env:windir\AppPatch\Custom"`
+Test-Path $dir`
+`
+if (Test-Path $dir) {`
+    Get-ChildItem $dir -Filter *.sdb -Recurse -Force -ErrorAction Continue |`
+        Select-Object FullName, Length, LastWriteTime`
+}
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Custom" /s /reg:64`
+`
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Custom" /s /reg:32
+Get-ChildItem "$env:WINDIR\AppPatch\Custom" -Force -Recurse -ErrorAction Continue |`
+    Select-Object FullName, Length, Attributes, LastWriteTime
+Get-ChildItem "$env:WINDIR\AppPatch\Custom\Custom64" -Force -Recurse -ErrorAction Continue |`
+    Select-Object FullName, Length, Attributes, LastWriteTime
+C:\Windows\AppPatch\Custom\Custom64.
+python E03.py
+python X01.py
+cd ../
+cd Users
+cd masab
+dir
+cd Documents
+cd '.\VS Code\'
+dir
+cd .\Custos\
+dir
+python E04.py
+& C:\Users\masab\AppData\Local\Programs\Python\Python312\python.exe "c:/Users/masab/Documents/VS Code/RB01.py"
+python RBO1.PY
+cls
+$basePath = "D:\FYP\Custos Forensic Suite\Artifacts Collectors"
+# Find all files that look like the hash report
+$files = Get-ChildItem -Path $basePath -Filter "*Hash*Timestamp*.json" -Recurse -File
+$count = 0
+Write-Host "All done! Cleaned $count files." -ForegroundColor Cyan
+node -v`
+npm -v
+npm install
+npm run dev
+cd .\Backend\
+mkdir rfid-vehicle-backend`
+cd rfid-vehicle-backend`
+`
+npm init -y`
+`
+npm install express better-sqlite3 dotenv cors`
+npm install --save-dev nodemon
+mkdir src`
+mkdir src/config`
+mkdir src/controllers`
+mkdir src/routes`
+mkdir src/services`
+mkdir src/middleware`
+mkdir database
+npm run dev
+cd .\Backend\
+cd .\rfid-vehicle-backend
+npmrun dev
+npm run dev
+cd Frontend
+npm run dev
+cd .\gateflow-rfid-console-main\
+npm run dev
+cls
+E:\Custos Forensic Suite\Artifacts Collectors
+cd E:\Custos Forensic Suite\Artifacts Collectors
+cls
+cd "E:\Custos Forensic Suite\Artifacts Collectors"
+Get-Location
+git status
+git branch -avv
+git remote -v
+git log --oneline -5
+git ls-remote --heads origin
+cls
+git branch -M main
+git push -u origin main
+cls
+gh auth status
+cls
+winget install --id GitHub.cli --exact
+cls
+gh auth status
+cls
+gh --version
+gh auth login
+gh auth status
+gh auth setup-git
+gh repo view 1ayanshahid/Custos-Forensic-Suite
+gh api user --jq .login
+gh api repos/1ayanshahid/Custos-Forensic-Suite --jq '.permissions'
+cls
+cd "E:\Custos Forensic Suite\Artifacts Collectors"
+git config --show-origin --get-all credential.helper
+gh api user --jq .login
+gh api repos/1ayanshahid/Custos-Forensic-Suite --jq '.permissions'
+git status --short
+cls
+git show --stat --oneline HEAD
+cls
+git fetch origin
+git push -u origin main
+cd "E:\Custos Forensic Suite\Artifacts Collectors"
+cls
+git status
+gh auth setup-git
+git fetch origin
+git push -u origin main
+cls
+git switch -c faizan origin/main
+git cherry-pick 05f03e9
+git push -u origin faizan
+cls
+git switch main
+git pull origin main
+git merge faizan
+cls
+gh pr create --base main --head faizan --title "Merge Faizan's Contributions" --body "Merge A07 Scheduled Tasks Enumeration and other committed contributions from the faizan branch into main."
+CD .\RFID_BACK\
+pip install requirements.txt
+pip install -r requirements.txt
+cd Backend
+cd .\Database\Backend\
+pip install -r requirements.txt
+python testdb.py
+python test_simulator.py
+pip install fastapi uvicorn
+uvicorn main:app --reload
+pip install "pwdlib[argon2]" PyJWT python-multipart
+cd "E:\Custos Forensic Suite\Artifacts Collectors"
+git fetch origin
+cd E:\
+git clone --branch main https://github.com/1ayanshahid/Custos-Forensic-Suite.git Custos-Move-Temp
+cd "E:\Custos-Move-Temp"
+git mv "A07 - Scheduled Tasks Enumeration" "Artifacts Collectors/"
+git commit -m "Move A07 into Artifacts Collectors directory"
+git push origin main
+cd ../
+cd ./
+cd ../
+cd .\Frontend\
+npm run dev
+cd .\gateflow-rfid-console-main\
+npm run dev
