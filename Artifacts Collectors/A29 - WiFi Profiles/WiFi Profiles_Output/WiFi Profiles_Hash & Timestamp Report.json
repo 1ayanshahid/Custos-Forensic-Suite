@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifact_name": "WiFi Profiles",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "partial",
+  "collection_exit_code": 1,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A29 - WiFi Profiles\\WiFi Profiles_Output",
+  "outputs": [
+    {
+      "path": "WiFiProfiles_20261203T053036Z_018a17c9.json",
+      "size_bytes": 148950,
+      "sha256": "528ad65d183de1dc1940b16f7657d6f6fd0def92e985397ff3f48e5af73d3d89",
+      "verification_sha256": "528ad65d183de1dc1940b16f7657d6f6fd0def92e985397ff3f48e5af73d3d89",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-03T05:30:41.930334+00:00"
+}
