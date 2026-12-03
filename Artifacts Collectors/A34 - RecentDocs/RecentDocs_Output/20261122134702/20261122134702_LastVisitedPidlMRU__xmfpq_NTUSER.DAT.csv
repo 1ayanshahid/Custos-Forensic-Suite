@@ -1,0 +1,1197 @@
+﻿ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,AbsolutePath,OpenedOn,Details
+1,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,0,1,PickerHost.exe,Desktop,2026-11-22 13:10:32.6155794,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-10-10 07:58:58.6202269
+Last accessed: 2026-10-10 08:03:55.7166223
+
+--------------------------------------------------
+
+
+"
+0,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,1,0,msedge.exe,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-11-21 13:02:13.4426573
+Last accessed: 2026-11-21 13:02:39.8440229
+
+--------------------------------------------------
+
+
+"
+2,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,2,2,WINWORD.EXE,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2025-12-07 12:42:54.2656317
+Last accessed: 2025-12-08 14:44:12.4690837
+
+--------------------------------------------------
+
+
+"
+4,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,3,4,{02C058A0-3039-4E96-8CF7-CFE678BBE1BC},Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-11-19 10:48:35.1068899
+Last accessed: 2026-11-19 10:48:35.1155945
+
+--------------------------------------------------
+
+
+"
+7,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,4,7,Code.exe,This PC\D:\FYP\artifacts updated,,"Value: This PC
+Shell Type: Root folder: GUID
+
+
+
+Value: D:
+Shell Type: Drive letter
+
+
+
+Short name: FYP
+Modified: 05/11/2026 1:59:34.000 am  +00:00
+
+Value: FYP
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 56
+Version: 9
+Version Offset: 0x12
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 08/10/2026 2:50:40.000 am  +00:00
+Last Access: 05/11/2026 10:42:06.000 am  +00:00
+
+Long Name: FYP
+
+MFT Entry Number: 526
+MFT Sequence Number: 37
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: artifacts updated
+Modified: 05/11/2026 10:08:06.000 am  +00:00
+
+Value: artifacts updated
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 84
+Version: 9
+Version Offset: 0x20
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/11/2026 12:21:48.000 pm  +00:00
+Last Access: 05/11/2026 10:08:06.000 am  +00:00
+
+Long Name: artifacts updated
+
+MFT Entry Number: 91
+MFT Sequence Number: 20
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+16,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,5,16,Threat-Dragon-ng.exe,Shared Documents Folder (Users Files)\AppData\Local\Programs\threat-dragon,,"Value: Shared Documents Folder (Users Files)
+Shell Type: Root folder: GUID
+
+
+
+Modified On: 10/03/2025 6:40:08 am +00:00
+
+Value: AppData
+Shell Type: Users Files Folder
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 64
+Version: 9
+Version Offset: 0x42
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 10/03/2025 6:40:08.000 am  +00:00
+Last Access: 04/08/2026 6:24:22.000 am  +00:00
+
+Long Name: AppData
+
+MFT Entry Number: 113055
+MFT Sequence Number: 2
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: Local
+Modified: 04/08/2026 6:50:32.000 am  +00:00
+
+Value: Local
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 60
+Version: 9
+Version Offset: 0x14
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 10/03/2025 6:40:08.000 am  +00:00
+Last Access: 04/08/2026 6:50:32.000 am  +00:00
+
+Long Name: Local
+
+MFT Entry Number: 113077
+MFT Sequence Number: 2
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: Programs
+Modified: 04/08/2026 6:50:30.000 am  +00:00
+
+Value: Programs
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 66
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 08/04/2025 5:02:36.000 am  +00:00
+Last Access: 04/08/2026 6:50:30.000 am  +00:00
+
+Long Name: Programs
+
+MFT Entry Number: 233525
+MFT Sequence Number: 6
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: THREAT~1
+Modified: 04/08/2026 6:50:32.000 am  +00:00
+
+Value: threat-dragon
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 76
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/08/2026 6:50:30.000 am  +00:00
+Last Access: 04/08/2026 6:50:32.000 am  +00:00
+
+Long Name: threat-dragon
+
+MFT Entry Number: 290954
+MFT Sequence Number: 23
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+12,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,6,12,vmware.exe,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-07-15 07:11:43.6911615
+Last accessed: 2026-07-15 07:11:43.6911615
+
+--------------------------------------------------
+
+
+"
+15,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,7,15,{3E5A737B-67F5-4749-8411-E12546E81B38},Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-05-08 15:12:04.4207851
+Last accessed: 2026-05-08 15:12:06.5141401
+
+--------------------------------------------------
+
+
+"
+13,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,8,13,mmc.exe,This PC\D:,,"Value: This PC
+Shell Type: Root folder: GUID
+
+
+
+Value: D:
+Shell Type: Drive letter
+
+
+
+"
+11,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,9,11,ImageGlass.exe,Pictures\Screenshots\df,,"Value: Pictures
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:32.1296432
+Last modified: 2025-07-09 06:37:12.4188036
+Last accessed: 2026-05-11 09:19:06.2916162
+
+--------------------------------------------------
+
+
+Short name: SCREEN~1
+Modified: 11/05/2026 9:15:54.000 am  +00:00
+
+Value: Screenshots
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 128
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 20/03/2025 6:32:34.000 am  +00:00
+Last Access: 11/05/2026 9:15:54.000 am  +00:00
+
+Long Name: Screenshots
+Localised Name: @windows.storage.dll,-21823
+
+MFT Entry Number: 125301
+MFT Sequence Number: 9
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: df
+Modified: 11/05/2026 9:18:30.000 am  +00:00
+
+Value: df
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 54
+Version: 9
+Version Offset: 0x12
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 11/05/2026 9:15:52.000 am  +00:00
+Last Access: 11/05/2026 9:18:30.000 am  +00:00
+
+Long Name: df
+
+MFT Entry Number: 241915
+MFT Sequence Number: 61
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+19,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,10,19,OpenWith.exe,This PC\C:\Program Files\ImageGlass,,"Value: This PC
+Shell Type: Root folder: GUID
+
+
+
+Value: C:
+Shell Type: Drive letter
+
+
+
+Short name: PROGRA~1
+Modified: 11/05/2026 8:43:34.000 am  +00:00
+
+Value: Program Files
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 116
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 07/05/2022 5:24:52.000 am  +00:00
+Last Access: 11/05/2026 8:43:34.000 am  +00:00
+
+Long Name: Program Files
+Localised Name: @shell32.dll,-21781
+
+MFT Entry Number: 69
+MFT Sequence Number: 1
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: IMAGEG~1
+Modified: 10/05/2026 9:52:08.000 am  +00:00
+
+Value: ImageGlass
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 70
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 10/05/2026 9:52:02.000 am  +00:00
+Last Access: 11/05/2026 8:43:48.000 am  +00:00
+
+Long Name: ImageGlass
+
+MFT Entry Number: 96840
+MFT Sequence Number: 102
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+10,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,11,10,{716AE0DB-2EFE-4F9E-86D3-A64159C6548F},This PC\C:\Users\xmfpq\Pictures\Screenshots\df,,"Value: This PC
+Shell Type: Root folder: GUID
+
+
+
+Value: C:
+Shell Type: Drive letter
+
+
+
+Short name: Users
+Modified: 10/03/2025 7:45:36.000 am  +00:00
+
+Value: Users
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 100
+Version: 9
+Version Offset: 0x14
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 07/05/2022 5:17:24.000 am  +00:00
+Last Access: 11/05/2026 8:38:08.000 am  +00:00
+
+Long Name: Users
+Localised Name: @shell32.dll,-21813
+
+MFT Entry Number: 2072
+MFT Sequence Number: 1
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: xmfpq
+Modified: 11/05/2026 3:26:40.000 am  +00:00
+
+Value: xmfpq
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 60
+Version: 9
+Version Offset: 0x14
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 10/03/2025 6:40:08.000 am  +00:00
+Last Access: 11/05/2026 8:38:08.000 am  +00:00
+
+Long Name: xmfpq
+
+MFT Entry Number: 113032
+MFT Sequence Number: 2
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: Pictures
+Modified: 09/07/2025 6:37:14.000 am  +00:00
+
+Value: Pictures
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 122
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 20/03/2025 6:32:34.000 am  +00:00
+Last Access: 11/05/2026 8:42:46.000 am  +00:00
+
+Long Name: Pictures
+Localised Name: @windows.storage.dll,-21779
+
+MFT Entry Number: 29792
+MFT Sequence Number: 9
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: SCREEN~1
+Modified: 11/05/2026 9:15:54.000 am  +00:00
+
+Value: Screenshots
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 128
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 20/03/2025 6:32:34.000 am  +00:00
+Last Access: 11/05/2026 9:15:54.000 am  +00:00
+
+Long Name: Screenshots
+Localised Name: @windows.storage.dll,-21823
+
+MFT Entry Number: 125301
+MFT Sequence Number: 9
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: df
+Modified: 11/05/2026 9:18:24.000 am  +00:00
+
+Value: df
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 54
+Version: 9
+Version Offset: 0x12
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 11/05/2026 9:15:52.000 am  +00:00
+Last Access: 11/05/2026 9:18:24.000 am  +00:00
+
+Long Name: df
+
+MFT Entry Number: 241915
+MFT Sequence Number: 61
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+6,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,12,6,HxD.exe,Desktop,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-05-10 08:36:41.5037714
+Last accessed: 2026-05-10 08:36:41.5113073
+
+--------------------------------------------------
+
+
+"
+8,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,13,8,chrome.exe,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+
+"
+5,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,14,5,BitLockerWizardElev.exe,CLSID_ThisPCDocumentsRegFolder,,"Value: CLSID_ThisPCDocumentsRegFolder
+Shell Type: Root folder: GUID
+
+
+
+"
+3,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,15,3,KiwiLogViewer.exe,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-04-19 04:22:26.5390354
+Last accessed: 2026-04-19 04:22:27.0832314
+
+--------------------------------------------------
+
+
+"
+24,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,16,24,rr.exe,Desktop\Evidence_RAM_51599,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-04-04 11:57:21.9740817
+Last accessed: 2026-04-04 14:29:50.1011518
+
+--------------------------------------------------
+
+
+Short name: EVIDEN~1
+Modified: 04/04/2026 1:51:42.000 pm  +00:00
+
+Value: Evidence_RAM_51599
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 86
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 11:57:04.000 am  +00:00
+Last Access: 04/04/2026 1:51:42.000 pm  +00:00
+
+Long Name: Evidence_RAM_51599
+
+MFT Entry Number: 45370
+MFT Sequence Number: 63
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+23,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,17,23,RegistryExplorer.exe,Desktop\Evidence_RAM_51599,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-04-04 11:57:21.9740817
+Last accessed: 2026-04-04 14:11:43.8484406
+
+--------------------------------------------------
+
+
+Short name: EVIDEN~1
+Modified: 04/04/2026 1:51:42.000 pm  +00:00
+
+Value: Evidence_RAM_51599
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 86
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 11:57:04.000 am  +00:00
+Last Access: 04/04/2026 1:51:42.000 pm  +00:00
+
+Long Name: Evidence_RAM_51599
+
+MFT Entry Number: 45370
+MFT Sequence Number: 63
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+22,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,18,22,FTK Imager.exe,Desktop\Evidence_RAM_51599\RAM_Analysis_51599\Registry,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-04-04 11:57:21.9740817
+Last accessed: 2026-04-04 13:35:48.2651994
+
+--------------------------------------------------
+
+
+Short name: EVIDEN~1
+Modified: 04/04/2026 12:27:22.000 pm  +00:00
+
+Value: Evidence_RAM_51599
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 86
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 11:57:04.000 am  +00:00
+Last Access: 04/04/2026 12:43:20.000 pm  +00:00
+
+Long Name: Evidence_RAM_51599
+
+MFT Entry Number: 45370
+MFT Sequence Number: 63
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: RAM_AN~1
+Modified: 04/04/2026 1:36:12.000 pm  +00:00
+
+Value: RAM_Analysis_51599
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 86
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 12:27:22.000 pm  +00:00
+Last Access: 04/04/2026 1:36:12.000 pm  +00:00
+
+Long Name: RAM_Analysis_51599
+
+MFT Entry Number: 124652
+MFT Sequence Number: 24
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: Registry
+Modified: 04/04/2026 1:36:34.000 pm  +00:00
+
+Value: Registry
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 66
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 1:36:02.000 pm  +00:00
+Last Access: 04/04/2026 1:36:34.000 pm  +00:00
+
+Long Name: Registry
+
+MFT Entry Number: 47912
+MFT Sequence Number: 52
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+14,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,19,14,Explorer.EXE,Desktop\Evidence_RAM_51599,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-04-04 11:57:21.9740817
+Last accessed: 2026-04-04 11:57:22.1387838
+
+--------------------------------------------------
+
+
+Short name: EVIDEN~1
+Modified: 04/04/2026 11:57:04.000 am  +00:00
+
+Value: Evidence_RAM_51599
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 86
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 04/04/2026 11:57:04.000 am  +00:00
+Last Access: 04/04/2026 11:57:22.000 am  +00:00
+
+Long Name: Evidence_RAM_51599
+
+MFT Entry Number: 45370
+MFT Sequence Number: 63
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+21,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,20,21,FileViewer10.exe,Downloads,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2026-02-27 03:47:13.2569742
+Last accessed: 2026-02-27 03:49:02.0869779
+
+--------------------------------------------------
+
+
+"
+20,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,21,20,DRWUI.exe,Desktop\2,,"Value: Desktop
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-20 06:32:39.1998693
+Last modified: 2026-02-20 15:54:34.6019357
+Last accessed: 2026-02-20 15:54:34.7736944
+
+--------------------------------------------------
+
+
+Short name: 2
+Modified: 20/02/2026 4:06:12.000 pm  +00:00
+
+Value: 2
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 52
+Version: 9
+Version Offset: 0x10
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 20/02/2026 4:06:12.000 pm  +00:00
+Last Access: 20/02/2026 4:06:14.000 pm  +00:00
+
+Long Name: 2
+
+MFT Entry Number: 1804
+MFT Sequence Number: 63
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+18,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,22,18,TMT7.exe,OneDrive\Documents\TMT7,,"Value: OneDrive
+Shell Type: Root folder: GUID
+
+
+
+Short name: DOCUME~1
+Modified: 12/11/2025 4:19:54.000 am  +00:00
+
+Value: Documents
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 124
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 10/03/2025 7:34:22.000 am  +00:00
+Last Access: 12/11/2025 4:19:54.000 am  +00:00
+
+Long Name: Documents
+Localised Name: @windows.storage.dll,-21770
+
+MFT Entry Number: 185818
+MFT Sequence Number: 3
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: TMT7
+Modified: 12/11/2025 4:58:14.000 am  +00:00
+
+Value: TMT7
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 58
+Version: 9
+Version Offset: 0x14
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 12/11/2025 4:19:54.000 am  +00:00
+Last Access: 12/11/2025 4:58:14.000 am  +00:00
+
+Long Name: TMT7
+
+MFT Entry Number: 107464
+MFT Sequence Number: 10
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+9,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,23,9,draw.io.exe,Downloads\os lab task,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2025-11-11 15:33:14.2458777
+Last accessed: 2025-11-12 04:52:22.8368678
+
+--------------------------------------------------
+
+
+Short name: OSLABT~1
+Modified: 04/11/2025 12:31:58.000 pm  +00:00
+
+Value: os lab task
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 72
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 21/05/2025 2:04:26.000 pm  +00:00
+Last Access: 12/11/2025 4:41:36.000 am  +00:00
+
+Long Name: os lab task
+
+MFT Entry Number: 65900
+MFT Sequence Number: 22
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
+17,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,24,17,PPSSPPWindows64.exe,Downloads\Compressed\fifa-14-world-class-soccer,,"Value: Downloads
+Shell Type: Root folder: GUID
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0026
+Size: 38
+Version: 1
+Version Offset: 0x00
+
+
+Created: 2025-03-10 06:40:06.4858646
+Last modified: 2025-11-03 02:15:04.5361998
+Last accessed: 2025-11-03 02:53:41.0729396
+
+--------------------------------------------------
+
+
+Short name: COMPRE~1
+Modified: 03/11/2025 2:53:10.000 am  +00:00
+
+Value: Compressed
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 70
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 05/04/2025 5:22:32.000 am  +00:00
+Last Access: 03/11/2025 2:53:10.000 am  +00:00
+
+Long Name: Compressed
+
+MFT Entry Number: 34285
+MFT Sequence Number: 21
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+Short name: FIFA-1~1
+Modified: 03/11/2025 2:53:10.000 am  +00:00
+
+Value: fifa-14-world-class-soccer
+Shell Type: Directory
+
+
+Extension blocks found: 1
+---------------------- Block 0 ----------------------
+Signature: 0xbeef0004
+Size: 102
+Version: 9
+Version Offset: 0x18
+
+Identifier: 2E (Windows 8.1/Windows 10)
+
+Created On: 03/11/2025 2:53:10.000 am  +00:00
+Last Access: 03/11/2025 2:53:44.000 am  +00:00
+
+Long Name: fifa-14-world-class-soccer
+
+MFT Entry Number: 155245
+MFT Sequence Number: 19
+
+File system hint: NTFS
+
+--------------------------------------------------
+
+
+"
