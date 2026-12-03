@@ -1,0 +1,4516 @@
+{
+  "status": "collected",
+  "count": 644,
+  "tool": "RECmd 2026.10.3 (UserActivity.reb)",
+  "utc": "2026-12-03T05:52:31.423441+00:00",
+  "records": [
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "PickerHost.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "msedge.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "{02C058A0-3039-4E96-8CF7-CFE678BBE1BC}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "WINWORD.EXE",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "20",
+      "value_type": "(plugin)",
+      "value_data": "{8A292BF2-D89F-45B5-BA10-A2C11CDD36D0}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Code.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "37",
+      "value_type": "(plugin)",
+      "value_data": "Threat-Dragon-ng.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "vmware.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "{3E5A737B-67F5-4749-8411-E12546E81B38}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "mmc.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "36",
+      "value_type": "(plugin)",
+      "value_data": "IDMan.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "35",
+      "value_type": "(plugin)",
+      "value_data": "ImageGlass.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "24",
+      "value_type": "(plugin)",
+      "value_data": "OpenWith.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "34",
+      "value_type": "(plugin)",
+      "value_data": "{716AE0DB-2EFE-4F9E-86D3-A64159C6548F}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "27",
+      "value_type": "(plugin)",
+      "value_data": "HxD.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "33",
+      "value_type": "(plugin)",
+      "value_data": "Recovery.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "chrome.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "32",
+      "value_type": "(plugin)",
+      "value_data": "BitLockerWizardElev.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "31",
+      "value_type": "(plugin)",
+      "value_data": "KiwiLogViewer.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "30",
+      "value_type": "(plugin)",
+      "value_data": "rr.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "29",
+      "value_type": "(plugin)",
+      "value_data": "RegistryExplorer.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "28",
+      "value_type": "(plugin)",
+      "value_data": "FTK Imager.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Explorer.EXE",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "26",
+      "value_type": "(plugin)",
+      "value_data": "FileViewer10.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "25",
+      "value_type": "(plugin)",
+      "value_data": "DRWUI.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "23",
+      "value_type": "(plugin)",
+      "value_data": "TMT7.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "draw.io.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "22",
+      "value_type": "(plugin)",
+      "value_data": "Telegram.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "21",
+      "value_type": "(plugin)",
+      "value_data": "PPSSPPWindows64.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Spotify.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "VeraCrypt.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "VeraCrypt Format.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "{8B2EEC3C-487D-44D1-A63C-40F0CFED6384}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "{C4148D40-E680-4C5C-A3E5-696D9739AF15}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "QuickSFV.EXE",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "PPSSPPWindows.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "koboldcpp.exe",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\CIDSizeMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "{75B015B8-0CE7-4E6B-BE84-B030FE5C9F22}",
+      "last_write": "2026-12-01 19:22:43.3264225"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Exe: PickerHost.exe Folder: PickerHost.exe Absolute path: CLSID_ThisPCMyPicturesRegFolder",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Exe: msedge.exe Folder: msedge.exe Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Exe: WINWORD.EXE Folder: WINWORD.EXE Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Exe: {02C058A0-3039-4E96-8CF7-CFE678BBE1BC} Folder: {02C058A0-3039-4E96-8CF7-CFE678BBE1BC} Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Exe: Code.exe Folder: Code.exe Absolute path: This PC\\D:\\FYP\\artifacts updated",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Exe: Threat-Dragon-ng.exe Folder: Threat-Dragon-ng.exe Absolute path: Shared Documents Folder (Users Files)\\AppData\\Local\\Programs\\threat-dragon",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Exe: vmware.exe Folder: vmware.exe Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Exe: {3E5A737B-67F5-4749-8411-E12546E81B38} Folder: {3E5A737B-67F5-4749-8411-E12546E81B38} Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Exe: mmc.exe Folder: mmc.exe Absolute path: This PC\\D:",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Exe: ImageGlass.exe Folder: ImageGlass.exe Absolute path: Pictures\\Screenshots\\df",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Exe: OpenWith.exe Folder: OpenWith.exe Absolute path: This PC\\C:\\Program Files\\ImageGlass",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Exe: {716AE0DB-2EFE-4F9E-86D3-A64159C6548F} Folder: {716AE0DB-2EFE-4F9E-86D3-A64159C6548F} Absolute path: This PC\\C:\\Users\\xmfpq\\Pictures\\Screenshots\\df",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Exe: HxD.exe Folder: HxD.exe Absolute path: Desktop",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Exe: chrome.exe Folder: chrome.exe Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Exe: BitLockerWizardElev.exe Folder: BitLockerWizardElev.exe Absolute path: CLSID_ThisPCDocumentsRegFolder",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Exe: KiwiLogViewer.exe Folder: KiwiLogViewer.exe Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "24",
+      "value_type": "(plugin)",
+      "value_data": "Exe: rr.exe Folder: rr.exe Absolute path: Desktop\\Evidence_RAM_51599",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "23",
+      "value_type": "(plugin)",
+      "value_data": "Exe: RegistryExplorer.exe Folder: RegistryExplorer.exe Absolute path: Desktop\\Evidence_RAM_51599",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "22",
+      "value_type": "(plugin)",
+      "value_data": "Exe: FTK Imager.exe Folder: FTK Imager.exe Absolute path: Desktop\\Evidence_RAM_51599\\RAM_Analysis_51599\\Registry",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Exe: Explorer.EXE Folder: Explorer.EXE Absolute path: Desktop\\Evidence_RAM_51599",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "21",
+      "value_type": "(plugin)",
+      "value_data": "Exe: FileViewer10.exe Folder: FileViewer10.exe Absolute path: Downloads",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "20",
+      "value_type": "(plugin)",
+      "value_data": "Exe: DRWUI.exe Folder: DRWUI.exe Absolute path: Desktop\\2",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Exe: TMT7.exe Folder: TMT7.exe Absolute path: OneDrive\\Documents\\TMT7",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Exe: draw.io.exe Folder: draw.io.exe Absolute path: Downloads\\os lab task",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\LastVisitedPidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Exe: PPSSPPWindows64.exe Folder: PPSSPPWindows64.exe Absolute path: Downloads\\Compressed\\fifa-14-world-class-soccer",
+      "last_write": "2026-12-01 19:22:43.2708796"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: CLSID_ThisPCMyPicturesRegFolder\\cisco.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: 7z Absolute path: This PC\\D:\\kali-linux-2026.2-vmware-amd64.7z",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: bat Absolute path: This PC\\D:\\FYP\\New folder\\setup_environment.bat",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: bin Absolute path: Downloads\\Compressed\\enc.bin",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Music\\fatv\\samples\\sample_network.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: DAT Absolute path: Desktop\\Evidence_RAM_51599\\NTUSER.DAT",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: doc Absolute path: Downloads\\Final Project.doc",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Documents\\Assignment 02.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\simprisk.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: evtx Absolute path: This PC\\D:\\1.evtx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: exe Absolute path: This PC\\C:\\Program Files\\ImageGlass\\ImageGlass.exe",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: gif Absolute path: Downloads\\lain.gif",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: gz Absolute path: Downloads\\Compressed\\theDarknet.tar.gz",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: htm Absolute path: OneDrive\\Documents\\TMT7\\1.htm",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: html Absolute path: Downloads\\ai proj\\PhishGuard\\templates\\index.html",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ico Absolute path: Downloads\\Files\\Files\\ico_100x100_sample_file_41KB.ico",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ipynb Absolute path: Downloads\\ai proj\\Spam_Detection_Tayyab_Ayub_51599.ipynb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: iso Absolute path: Downloads\\Compressed\\fifa-14-world-class-soccer\\3199 - FIFA 14 - World Class Soccer (Japan).iso",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\1000089569.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\Gemini_Generated_Image_yza2nvyza2nvyza2.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: json Absolute path: Shared Documents Folder (Users Files)\\AppData\\Local\\Programs\\threat-dragon\\new-model.json",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: log Absolute path: Music\\df proj\\FATV_natural_test_evidence\\03_web_access_mixed.log",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: markdown Absolute path: Downloads\\Project Documentation_ Spotify Agile Method Study.markdown",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: md Absolute path: Downloads\\ai proj\\PhishGuard\\README.md",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: md5 Absolute path: Downloads\\Monday-WorkingHours.md5",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: mp4 Absolute path: Music\\df proj\\iast + rasp tool walk-through .mp4",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ova Absolute path: Downloads\\wazuh-4.12.0.ova",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pb Absolute path: Desktop\\Hard disk 1.pb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pcap Absolute path: Downloads\\DNS.pcap",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\TrackHood proposal.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: CLSID_ThisPCMyPicturesRegFolder\\cisco.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ppt Absolute path: Downloads\\cloud sec\\Week # 11.ppt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Documents\\Template -  07 - Progress Presentation_FYP1.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\collector_inputs.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: rar Absolute path: Desktop\\Operation Deep Breach.rar",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: svg Absolute path: Downloads\\df\\file\\file_example_SVG_20kB.svg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: tm7 Absolute path: OneDrive\\Documents\\TMT7\\dfd lvl 1.tm7",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: This PC\\D:\\FYP\\New folder\\requirements-dev-lock.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: vmx Absolute path: This PC\\D:\\kali-linux-2026.2-vmware-amd64.vmwarevm\\kali-linux-2026.2-vmware-amd64.vmx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: webp Absolute path: Downloads\\Files\\Files\\webp_1000x600_sample_file_8KB.webp",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: xlsx Absolute path: Downloads\\file_extensions_forensics.xlsx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: xml Absolute path: Downloads\\scrum.xml",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\a45.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\1000089569.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: bat Absolute path: Downloads\\setup_environment.bat",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Downloads\\ai proj\\spam_Emails_data.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\VulnSight_Final_Report_Formatted.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\combined car.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: exe Absolute path: This PC\\C:\\Program Files\\7-Zip\\7zG.exe",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: gif Absolute path: Downloads\\e2248d09-df4e-497e-bafc-45951af992c6.gif",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: html Absolute path: Downloads\\sd p\\index.html",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ipynb Absolute path: Downloads\\Spam_Detection_Tayyab_Ayub_51599.ipynb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: iso Absolute path: Videos\\3296 - FIFA 14 (Netherlands).iso",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\img.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\Gemini_Generated_Image_2o7pxc2o7pxc2o7p.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: json Absolute path: Downloads\\os\\credentials.json",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: log Absolute path: Music\\df proj\\FATV_natural_test_evidence\\01_linux_auth_bruteforce.log",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: md5 Absolute path: Downloads\\FIFA 16 [FitGirl Repack]\\MD5\\fitgirl-bins.md5",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: mp4 Absolute path: Music\\df proj\\Video Demonstration .mp4",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Desktop\\list.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: CLSID_SearchFolder\\shrin\\shrine L",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ppt Absolute path: Desktop\\Week # 04 part 2.ppt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 09.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\ai proj\\PhishGuard\\app.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: svg Absolute path: Downloads\\Files\\Files\\file_example_SVG_20kB.svg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\requirements-dev-lock.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: vmx Absolute path: This PC\\D:\\kali-linux-2026.2-vmware-amd64\\kali-linux-2026.2-vmware-amd64.vmwarevm\\kali-linux-2026.2-vmware-amd64.vmx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: xml Absolute path: Downloads\\erd.xml",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\ForensicAnalyzer_FIXED.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\TrackHood proposal.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Downloads\\Compressed\\archive\\enron_spam_data.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Documents\\Part 1 Final Report Revised.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\bidder car.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: exe Absolute path: Downloads\\idman642build48.exe",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: gif Absolute path: Downloads\\@kisses002",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: html Absolute path: Downloads\\Invert colors online.html",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ipynb Absolute path: Downloads\\Spam_Email_Detection_Tayyab_Ayub (2).ipynb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\WhatsApp Image 2026-06-18 at 7.37.06 PM.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\Gemini_Generated_Image_fii928fii928fii9.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: log Absolute path: Music\\fatv\\samples\\sample_auth.log",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\51599_52990_SMM_A2.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: CLSID_ThisPCMyPicturesRegFolder\\shrine L.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ppt Absolute path: Desktop\\Lect 06 Pocess Model (1).ppt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 14.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\lab6_51599_tayyab.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\access_policy.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: vmx Absolute path: Music\\kali-linux-2024.4-vmware-amd64.vmwarevm\\kali-linux-2024.4-vmware-amd64.vmx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\df proj\\FATV_project.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: This PC\\D:\\FYP\\New folder\\setup_environment.bat",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Downloads\\njrat.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Documents\\Penetration_Testing_CCP_Fall_2026.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\admin car.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: exe Absolute path: Desktop\\VeraCrypt Setup 1.26.20.exe",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: gif Absolute path: Downloads\\Files\\Files\\file_example_GIF_500kB.gif",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ipynb Absolute path: Downloads\\Spam_Email_Detection_Tayyab_Ayub (1).ipynb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260614_053913_544.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\891783163898342513.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: log Absolute path: Music\\fatv\\samples\\sample_web.log",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\51599_Tayyab Ayub_CY2603_A2.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a09.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 13.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\sd p\\app_secure.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\Credential_Hygiene_Guideline.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: vmx Absolute path: This PC\\D:\\kali-linux-2024.4-vmware-amd64\\kali-linux-2024.4-vmware-amd64.vmwarevm\\kali-linux-2024.4-vmware-amd64.vmx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\df proj\\FATV_test_evidence.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: This PC\\D:\\FYP\\New folder\\requirements-dev-lock.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Downloads\\FTP_bruteforce.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Documents\\VulnSight Final Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\warehouse employee.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: exe Absolute path: Downloads\\ProtonVPN_v4.1.13_x64.exe",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: ipynb Absolute path: Downloads\\Spam_Email_Detection_Tayyab_Ayub.ipynb",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260614_053802_812.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\karina !.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: log Absolute path: Downloads\\attacks.log",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Custos_Complete_Artifact_Catalogue.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a98.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 15.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\Nserver.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\User_Provisioning_SOP.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab12_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Desktop\\list.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: csv Absolute path: Desktop\\Evidence_RAM_51599\\RAM_Analysis_51599\\Registry\\Hashes.csv",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\kustos.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\warehouse admin.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260614_053706_325.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\rina.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Custos_Complete_Artifact_Catalogue.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a95.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 12 (1).pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\NClient.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\Access_Control_Standard.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\pdc project_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\51599_52990_SMM_A2.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Custos_Template_Aligned.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\warehouse owner.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260614_052835_376.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\#AESPA #KARINA For L'OFFICIAL KOREA.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Container_Xray_Datasets_Only.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a93.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 10.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\ass 3\\server.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\Access_Control_Policy.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\AI Project_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\Documents\\Assignment 02.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\51599_Tayyab Ayub_Assignment1.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\customer.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260614_052831_137.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\karina aespa icons _  ❤︎.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Container_Xray_Datasets_Only.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a89.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\cloud sec\\Week # 16.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\utils.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Downloads\\github-link.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\fatv_farhan_tayyab.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\VulnSight_Final_Report_Formatted.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\51599_Tayyab Ayub_Assignment1.docx.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\general public.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\IMG_20260613_003739_084.jpg.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\bramtiyaal 44.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\51599_Tayyab Ayub_Assignment1 SMM.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a87.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\51599_Tayyab Ayub_Cloud_Data_Security_and_Privacy.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\main.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Desktop\\qqq.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\cisco_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Documents\\Part 1 Final Report Revised.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Assignment_1_Cyber_Law.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\scholar.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\Images\\Neo Metal Sonic _ Real Sonic - Sonic Icon.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\chak santhal 19.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Hassan_Ali_Awan_SMM_Weeks_1_to_3_Cover_Aligned.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a85.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Cloud_Data_Security_and_Privacy.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\drive_operations.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Desktop\\Evidence_RAM_51599\\51599 regrip.txt",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab11_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Documents\\Penetration_Testing_CCP_Fall_2026.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\SimpRisk Manual with a specific scenario .docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\admin.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\GpEzJwpXUAApH_t.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\chak santhal 9.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Custos_Nine_Additional_Artifact_Collection_Guide.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a81.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\APTs_in_Cloud_Environments_presentation - 53014.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\gui.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: txt Absolute path: Win11 21H2\\Recent files (Quick access)",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\phis.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Documents\\VulnSight Final Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Manual.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\suuper admin.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpeg Absolute path: Downloads\\l1ot2cla1kwe1.jpeg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\chak santhal 4.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\ass2_51599_Tayyab Ayub.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a80.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\incident_response_forensics_cloud 55596 (1).pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\cache.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\ai proj\\PhishGuard_HasnainMushtaq.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Documents\\Template -  07 - Progress Presentation_FYP1.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Manual.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\super admin.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\kaliyan 13.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Documents\\Security Challenge PT.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a78.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Potential presentation template Task 2 (3) (1).pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\auth.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab10_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\kustos.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\Simple Risk Uage.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\idk.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\kaliyan 22.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\report.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a77.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Potential presentation template Task 2 (3).pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Downloads\\os\\constants.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\Assignment 2_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\Custos_Template_Aligned.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\cv.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\q3.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\kaliyan 8- 2.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\leave.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a76.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "3",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Documents\\Advanced Cryptographic Protocols (Tayyab)_2.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\import tkinter as tk.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\SolarWinds-Kiwi-LogViewer-Eval.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: Downloads\\51599_Tayyab Ayub_CY2603_A2.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\cv.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\q2.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: This PC\\D:\\FYP\\plot\\kaliyan 8.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\application.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a62.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Documents\\Advanced Cryptographic Protocols (Tayyab).pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\UpdatedServer_P2P.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab#9_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: CLSID_SearchFolder\\shrin\\shrine L",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "12",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Music\\df proj\\FATV_Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\os lab task\\q1 financial system.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\lake-picture.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "2",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\bill.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a61.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "1",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\53923-53532-Mathematical_Foundations_Cryptography.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\UpdatedServer_ListMsgCount (1).py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\Send Anywhere (2026-03-27 11-10-26).zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "4",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: CLSID_ThisPCMyPicturesRegFolder\\shrine L.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\ForensicAnalyzer_Project_Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\Software Project\\DataFlow in Scrum process(5).drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\140878294591038881.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\manual simplerisk with scenario.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a56.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "0",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\51599 & 53316 Project Presentation.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\UpdatedServer.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "9",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab 7_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "14",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: This PC\\D:\\FYP\\3\\a09.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\ForensicAnalyzer_Project_Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\Software Project\\Untitled Diagram.drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "15",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\winter.jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\manual simplerisk.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "5",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a55.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "19",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Downloads\\Attack-Surface-Mapping-using-Google-Dorks-and-AI-Generated-Vulnerability-Report.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\Newserver.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "8",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\HxDSetup.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "16",
+      "value_type": "(plugin)",
+      "value_data": "Extension: * Absolute path: This PC\\D:\\FYP\\3\\a98.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "10",
+      "value_type": "(plugin)",
+      "value_data": "Extension: docx Absolute path: Downloads\\df proj\\FATV_Report.docx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: drawio Absolute path: Downloads\\Software Project\\SCRUM (2).drawio",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "13",
+      "value_type": "(plugin)",
+      "value_data": "Extension: jpg Absolute path: Downloads\\download (3).jpg",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "17",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pdf Absolute path: Downloads\\Documents\\dfir tools detailed doc.pdf",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "11",
+      "value_type": "(plugin)",
+      "value_data": "Extension: png Absolute path: This PC\\D:\\FYP\\3\\a50.png",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "18",
+      "value_type": "(plugin)",
+      "value_data": "Extension: pptx Absolute path: Desktop\\Lecture-8 Quranic studies.pptx",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "6",
+      "value_type": "(plugin)",
+      "value_data": "Extension: py Absolute path: Desktop\\New Client.py",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU",
+      "value_name": "7",
+      "value_type": "(plugin)",
+      "value_data": "Extension: zip Absolute path: Downloads\\lab 6_51599_Tayyab Ayub.zip",
+      "last_write": "2026-11-05 11:36:42.3659271"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\*",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\7z",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 05:41:07.8570775"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\7z",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 05:41:07.8570775"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\bat",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:18.5570522"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\bat",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:18.5570522"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\bat",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:18.5570522"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\bin",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-19 06:22:37.4441552"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\bin",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-19 06:22:37.4441552"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\csv",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-08 12:44:00.9169779"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\DAT",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-04 14:11:50.5780336"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\DAT",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-04 14:11:50.5780336"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\doc",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-08 13:28:56.6966494"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\doc",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-08 13:28:56.6966494"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\docx",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-21 12:41:54.2503439"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\drawio",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-28 05:52:16.6011663"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\evtx",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-15 05:13:02.5142917"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\evtx",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-15 05:13:02.5142917"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\exe",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 09:19:44.0339662"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gif",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 09:56:18.9124417"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gif",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 09:56:18.9124417"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gif",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 09:56:18.9124417"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gif",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 09:56:18.9124417"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gif",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 09:56:18.9124417"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gz",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-19 06:26:07.4843575"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\gz",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-19 06:26:07.4843575"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\htm",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-12 04:20:00.8380591"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\htm",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-12 04:20:00.8380591"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\html",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-22 09:21:30.3426420"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\html",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-22 09:21:30.3426420"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\html",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-22 09:21:30.3426420"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\html",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-22 09:21:30.3426420"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ico",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-02 12:19:37.6227109"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ico",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-02 12:19:37.6227109"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ipynb",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-21 08:08:16.2201095"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\iso",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-03 02:54:08.7414344"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\iso",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-03 02:54:08.7414344"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\iso",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-03 02:54:08.7414344"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpeg",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-29 11:25:37.8795366"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\jpg",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-31 10:41:40.1022840"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\json",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-04 06:54:03.6762408"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\json",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-04 06:54:03.6762408"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\json",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-04 06:54:03.6762408"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\log",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-17 07:56:19.5956103"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\markdown",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-04-30 09:58:51.4400505"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\markdown",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-04-30 09:58:51.4400505"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\md",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-23 04:28:56.2065400"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\md",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-23 04:28:56.2065400"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\md5",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-19 04:22:43.7082244"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\md5",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-19 04:22:43.7082244"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\md5",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-04-19 04:22:43.7082244"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\mp4",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-21 06:32:22.3323672"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\mp4",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-21 06:32:22.3323672"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\mp4",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-08-21 06:32:22.3323672"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ova",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-17 11:03:41.9046541"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ova",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-17 11:03:41.9046541"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pb",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 08:54:16.5066373"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pb",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-11 08:54:16.5066373"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pcap",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-09-29 13:17:06.5597074"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pcap",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-09-29 13:17:06.5597074"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pdf",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-27 06:54:53.7163926"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\png",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-12-01 19:22:43.2718792"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ppt",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-19 12:30:40.6328001"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ppt",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-19 12:30:40.6328001"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ppt",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-19 12:30:40.6328001"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\ppt",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-19 12:30:40.6328001"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\pptx",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-19 12:57:58.9438267"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\py",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-05 11:36:30.6407989"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\rar",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-12 09:18:41.9020384"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\rar",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-12 09:18:41.9020384"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\svg",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-13 12:08:20.0962676"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\svg",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-13 12:08:20.0962676"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\svg",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-05-13 12:08:20.0962676"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\tm7",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-12 04:56:19.6340793"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\tm7",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-11-12 04:56:19.6340793"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\txt",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-11-23 07:41:09.8069595"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\vmx",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 06:20:56.1934891"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\vmx",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 06:20:56.1934891"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\vmx",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 06:20:56.1934891"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\vmx",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 06:20:56.1934891"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\vmx",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-07-15 06:20:56.1934891"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\webp",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-02 12:29:10.5603006"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\webp",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-02 12:29:10.5603006"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\xlsx",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-11 11:55:04.8586667"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\xlsx",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-03-11 11:55:04.8586667"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\xml",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-10 11:40:19.5818132"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\xml",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-10 11:40:19.5818132"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\xml",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2025-05-10 11:40:19.5818132"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "0",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "MRUListEx",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "1",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "2",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "3",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "4",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "5",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "6",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "7",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "8",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "9",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "10",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "11",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "12",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "13",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "14",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "15",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "16",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "17",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "18",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    },
+    {
+      "key_path": "ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU\\zip",
+      "value_name": "19",
+      "value_type": "RegBinary",
+      "value_data": "(Binary data)",
+      "last_write": "2026-10-10 10:05:57.4283165"
+    }
+  ]
+}
