@@ -1,0 +1,175 @@
+[OpenSaveMRU_Hash & Timestamp Report.json](https://github.com/user-attachments/files/35781239/OpenSaveMRU_Hash.Timestamp.Report.json)
+{
+  "schema_version": 1,
+  "artifact_id": "A35",
+  "artifact_name": "OpenSaveMRU",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-03T05:52:09.227705+00:00",
+  "collection_ended_at_utc": "2026-12-03T05:52:31.425739+00:00",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "D:\\11\\Artifacts Collectors\\A35 - OpenSaveMRU\\OpenSaveMRU_Output",
+  "outputs": [
+    {
+      "path": "20261203055222/20261203055222_CIDSizeMRU__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 3964,
+      "sha256": "a38fe35fe3bd68985e67386bf371667d28774c57070ce04cccea3447346a4d1c",
+      "verification_sha256": "a38fe35fe3bd68985e67386bf371667d28774c57070ce04cccea3447346a4d1c",
+      "last_modified_utc": "2026-12-03T05:52:30.018558+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_FileExts__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 49884,
+      "sha256": "99c7c3542d2daa14a9c2ea49bb44536bacf3efdd77815f58c5fc2665a2d38bf4",
+      "verification_sha256": "99c7c3542d2daa14a9c2ea49bb44536bacf3efdd77815f58c5fc2665a2d38bf4",
+      "last_modified_utc": "2026-12-03T05:52:30.474324+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_LastVisitedPidlMRU__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 26031,
+      "sha256": "9cf66589e30ad18a568573d1bf077d7a35ad4cf3b6fdc2c16e21817ac801a619",
+      "verification_sha256": "9cf66589e30ad18a568573d1bf077d7a35ad4cf3b6fdc2c16e21817ac801a619",
+      "last_modified_utc": "2026-12-03T05:52:30.376775+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_OfficeMRU__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 84229,
+      "sha256": "3b893b631718bba283d221b7c0d82a1d1c1439cd0001cd3c3425a8f4929f9e5c",
+      "verification_sha256": "3b893b631718bba283d221b7c0d82a1d1c1439cd0001cd3c3425a8f4929f9e5c",
+      "last_modified_utc": "2026-12-03T05:52:29.954868+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.457253+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_OpenSavePidlMRU__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 340650,
+      "sha256": "3e09c1e5c7c82e970ecfcf83d7caaeb4eca07d8da78c2638aded2d22e46d1999",
+      "verification_sha256": "3e09c1e5c7c82e970ecfcf83d7caaeb4eca07d8da78c2638aded2d22e46d1999",
+      "last_modified_utc": "2026-12-03T05:52:30.424747+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.473188+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.474223+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_RecentDocs__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 185224,
+      "sha256": "428f2fb88c07a212190a4f5dc4262cd0e4aa311bfb892d1a458add37d7ad41b1",
+      "verification_sha256": "428f2fb88c07a212190a4f5dc4262cd0e4aa311bfb892d1a458add37d7ad41b1",
+      "last_modified_utc": "2026-12-03T05:52:31.176985+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.476270+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.477269+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_RunMRU__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 1554,
+      "sha256": "11254ca11bac033c51d8976a85d49f7d5cb2a595fe3d43ddd5858b3df1887b5e",
+      "verification_sha256": "11254ca11bac033c51d8976a85d49f7d5cb2a595fe3d43ddd5858b3df1887b5e",
+      "last_modified_utc": "2026-12-03T05:52:31.190164+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.478265+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.478265+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_Taskband__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 736,
+      "sha256": "82797fd78995f981c6efc8b01193b0a50ca5e1326983a7ba2a12135fca836e6f",
+      "verification_sha256": "82797fd78995f981c6efc8b01193b0a50ca5e1326983a7ba2a12135fca836e6f",
+      "last_modified_utc": "2026-12-03T05:52:31.201591+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.479281+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.480264+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_TypedURLs__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 3119,
+      "sha256": "89062843efc5a0ed81f665a439fdf9c91c3c6c2c94ea6642fee6abcd804198fc",
+      "verification_sha256": "89062843efc5a0ed81f665a439fdf9c91c3c6c2c94ea6642fee6abcd804198fc",
+      "last_modified_utc": "2026-12-03T05:52:29.837911+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.481230+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.481230+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_UserAssist__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 178446,
+      "sha256": "c9748b7d39462f32b107024390f29d4de8378f6e1fbd384087754f69791e2b40",
+      "verification_sha256": "c9748b7d39462f32b107024390f29d4de8378f6e1fbd384087754f69791e2b40",
+      "last_modified_utc": "2026-12-03T05:52:31.258436+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.482264+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.483289+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222/20261203055222_WordWheelQuery__xmfpq_NTUSER.DAT.csv",
+      "size_bytes": 207,
+      "sha256": "fece624e2db14406bd7930becfc5032bff0eabe0f560c07fba81707ea6d8f373",
+      "verification_sha256": "fece624e2db14406bd7930becfc5032bff0eabe0f560c07fba81707ea6d8f373",
+      "last_modified_utc": "2026-12-03T05:52:31.264840+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.484264+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.485257+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222_RECmd_2026.10.3_ConsoleLog.txt",
+      "size_bytes": 3837,
+      "sha256": "96cc62d8a7c8572069661a1b5467dea6987bdcbd17272dec3ae5e45d2e9544f6",
+      "verification_sha256": "96cc62d8a7c8572069661a1b5467dea6987bdcbd17272dec3ae5e45d2e9544f6",
+      "last_modified_utc": "2026-12-03T05:52:31.310990+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.486257+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.486257+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "20261203055222_RECmd_Batch_UserActivity_Output.csv",
+      "size_bytes": 1926869,
+      "sha256": "682dabb5e591f5a48e031828eae22c90ae077324ecc66d87f880480dd4c24c35",
+      "verification_sha256": "682dabb5e591f5a48e031828eae22c90ae077324ecc66d87f880480dd4c24c35",
+      "last_modified_utc": "2026-12-03T05:52:31.344835+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.491856+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.496617+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "OpenSaveMRU_Output.json",
+      "size_bytes": 195780,
+      "sha256": "25f51a1e5537e24e52bc53ab56b9c29b1d65342152ebb1622232976462fd8575",
+      "verification_sha256": "25f51a1e5537e24e52bc53ab56b9c29b1d65342152ebb1622232976462fd8575",
+      "last_modified_utc": "2026-12-03T05:52:31.425739+00:00",
+      "hash_timestamp_utc": "2026-12-03T05:52:31.496617+00:00",
+      "verification_timestamp_utc": "2026-12-03T05:52:31.496617+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-03T05:52:31.496617+00:00",
+  "generated_at_local": "2026-12-03T10:52:31.496617+05:00"
+}
