@@ -1,0 +1,1007 @@
+{
+  "module": "A29_WiFi_Profiles",
+  "version": "1.1.0",
+  "artifact": "A29 - Wi-Fi Profiles",
+  "run_id": "20261203T053036Z_018a17c9",
+  "started_utc": "2026-12-03T05:30:36.992835+00:00",
+  "completed_utc": "2026-12-03T05:30:41.914715+00:00",
+  "computer_name": "DESKTOP-59D11IC",
+  "collector_user": "masab",
+  "case_root": "C:\\Custos\\Case001",
+  "administrator": true,
+  "sources": {
+    "profile_inventory": {
+      "command": [
+        "C:\\Windows\\System32\\netsh.exe",
+        "wlan",
+        "show",
+        "profiles"
+      ],
+      "command_line_mode": "argument_list",
+      "raw_command_line": null,
+      "started_utc": "2026-12-03T05:30:36.992835+00:00",
+      "completed_utc": "2026-12-03T05:30:37.180335+00:00",
+      "exit_code": 0,
+      "stdout": "\r\nProfiles on interface Wi-Fi:\r\n\r\nGroup policy profiles (read only)\r\n---------------------------------\r\n    <None>\r\n\r\nUser profiles\r\n-------------\r\n    All User Profile     : Ayan Shahid\r\n    All User Profile     : Faizan-5G\r\n    All User Profile     : Ahsan\r\n    All User Profile     : PLPAHG1-5G\r\n    All User Profile     : FAST Faculty\r\n    All User Profile     : Astaghfarullah\r\n    All User Profile     : Auditorium\r\n    All User Profile     : FAST Public\r\n    All User Profile     : IGNITE\r\n    All User Profile     : Saqib Lilla\r\n    All User Profile     : IT Butler Pvt Ltd\r\n    All User Profile     : Customers\r\n    All User Profile     : IT Butler Pvt Ltd_5G\r\n    All User Profile     : ????\r\n    All User Profile     : 4idiots\r\n    All User Profile     : First floor 263-5G\r\n    All User Profile     : Second Floor 263\r\n    All User Profile     : First floor 263\r\n    All User Profile     : Riphah-S\r\n    All User Profile     : Riphah-G\r\n    All User Profile     : UPPER 263-5G\r\n    All User Profile     : Ghareeboo\r\n    All User Profile     : Friend F\r\n    All User Profile     : Faizan Ground Floor\r\n    All User Profile     : Redmi 13C\r\n    All User Profile     : Shahabs.exe\r\n    All User Profile     : Faizan First Floor\r\n    All User Profile     : PTCL FLASH FIBER-5G\r\n    All User Profile     : PTCL FLASH FIBER \r\n    All User Profile     : redmi 10\r\n    All User Profile     : ????? ???????\r\n    All User Profile     : Abbas \r\n    All User Profile     : PTCL GPON\r\n    All User Profile     : 128 Tech\r\n    All User Profile     : 128 Tech-5Ghz\r\n    All User Profile     : Faizan First Floor-5G\r\n    All User Profile     : Tayyab's iPhone\r\n\r\n",
+      "stderr": "",
+      "stdout_encoding": "cp437",
+      "stderr_encoding": "empty",
+      "stdout_raw_base64": "DQpQcm9maWxlcyBvbiBpbnRlcmZhY2UgV2ktRmk6DQoNCkdyb3VwIHBvbGljeSBwcm9maWxlcyAocmVhZCBvbmx5KQ0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tDQogICAgPE5vbmU+DQoNClVzZXIgcHJvZmlsZXMNCi0tLS0tLS0tLS0tLS0NCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEF5YW4gU2hhaGlkDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBGYWl6YW4tNUcNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEFoc2FuDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBQTFBBSEcxLTVHDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBGQVNUIEZhY3VsdHkNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEFzdGFnaGZhcnVsbGFoDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBBdWRpdG9yaXVtDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBGQVNUIFB1YmxpYw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogSUdOSVRFDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBTYXFpYiBMaWxsYQ0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogSVQgQnV0bGVyIFB2dCBMdGQNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEN1c3RvbWVycw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogSVQgQnV0bGVyIFB2dCBMdGRfNUcNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6ID8/Pz8NCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IDRpZGlvdHMNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEZpcnN0IGZsb29yIDI2My01Rw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogU2Vjb25kIEZsb29yIDI2Mw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogRmlyc3QgZmxvb3IgMjYzDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBSaXBoYWgtUw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogUmlwaGFoLUcNCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IFVQUEVSIDI2My01Rw0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogR2hhcmVlYm9vDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBGcmllbmQgRg0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogRmFpemFuIEdyb3VuZCBGbG9vcg0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogUmVkbWkgMTNDDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBTaGFoYWJzLmV4ZQ0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogRmFpemFuIEZpcnN0IEZsb29yDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBQVENMIEZMQVNIIEZJQkVSLTVHDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBQVENMIEZMQVNIIEZJQkVSIA0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogcmVkbWkgMTANCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6ID8/Pz8/ID8/Pz8/Pz8NCiAgICBBbGwgVXNlciBQcm9maWxlICAgICA6IEFiYmFzIA0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogUFRDTCBHUE9ODQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiAxMjggVGVjaA0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogMTI4IFRlY2gtNUdoeg0KICAgIEFsbCBVc2VyIFByb2ZpbGUgICAgIDogRmFpemFuIEZpcnN0IEZsb29yLTVHDQogICAgQWxsIFVzZXIgUHJvZmlsZSAgICAgOiBUYXl5YWIncyBpUGhvbmUNCg0K",
+      "stderr_raw_base64": "",
+      "status": "SUCCESS",
+      "errors": []
+    },
+    "wireless_interfaces": {
+      "command": [
+        "C:\\Windows\\System32\\netsh.exe",
+        "wlan",
+        "show",
+        "interfaces"
+      ],
+      "command_line_mode": "argument_list",
+      "raw_command_line": null,
+      "started_utc": "2026-12-03T05:30:37.180335+00:00",
+      "completed_utc": "2026-12-03T05:30:37.289712+00:00",
+      "exit_code": 0,
+      "stdout": "\r\nThere is 1 interface on the system: \r\n\r\n    Name                   : Wi-Fi\r\n    Description            : Qualcomm QCA61x4A 802.11ac Wireless Adapter\r\n    GUID                   : 4d74fd9e-4204-4a4a-8a76-e63ba58f1f14\r\n    Physical address       : 54:13:79:8f:ef:19\r\n    Interface type         : Primary\r\n    State                  : connected\r\n    SSID                   : Ahsan\r\n    BSSID                  : 32:28:d0:69:ea:50\r\n    Network type           : Infrastructure\r\n    Radio type             : 802.11ac\r\n    Authentication         : WPA3-Personal\r\n    Cipher                 : CCMP\r\n    Connection mode        : Auto Connect\r\n    Band                   : 5 GHz  \r\n    Channel                : 149\r\n    Receive rate (Mbps)    : 433.3\r\n    Transmit rate (Mbps)   : 433.3\r\n    Signal                 : 100% \r\n    Profile                : Ahsan \r\n\r\n    Hosted network status  : Not available\r\n\r\n",
+      "stderr": "",
+      "stdout_encoding": "cp437",
+      "stderr_encoding": "empty",
+      "stdout_raw_base64": "DQpUaGVyZSBpcyAxIGludGVyZmFjZSBvbiB0aGUgc3lzdGVtOiANCg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBXaS1GaQ0KICAgIERlc2NyaXB0aW9uICAgICAgICAgICAgOiBRdWFsY29tbSBRQ0E2MXg0QSA4MDIuMTFhYyBXaXJlbGVzcyBBZGFwdGVyDQogICAgR1VJRCAgICAgICAgICAgICAgICAgICA6IDRkNzRmZDllLTQyMDQtNGE0YS04YTc2LWU2M2JhNThmMWYxNA0KICAgIFBoeXNpY2FsIGFkZHJlc3MgICAgICAgOiA1NDoxMzo3OTo4ZjplZjoxOQ0KICAgIEludGVyZmFjZSB0eXBlICAgICAgICAgOiBQcmltYXJ5DQogICAgU3RhdGUgICAgICAgICAgICAgICAgICA6IGNvbm5lY3RlZA0KICAgIFNTSUQgICAgICAgICAgICAgICAgICAgOiBBaHNhbg0KICAgIEJTU0lEICAgICAgICAgICAgICAgICAgOiAzMjoyODpkMDo2OTplYTo1MA0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiA4MDIuMTFhYw0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEzLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBDb25uZWN0aW9uIG1vZGUgICAgICAgIDogQXV0byBDb25uZWN0DQogICAgQmFuZCAgICAgICAgICAgICAgICAgICA6IDUgR0h6ICANCiAgICBDaGFubmVsICAgICAgICAgICAgICAgIDogMTQ5DQogICAgUmVjZWl2ZSByYXRlIChNYnBzKSAgICA6IDQzMy4zDQogICAgVHJhbnNtaXQgcmF0ZSAoTWJwcykgICA6IDQzMy4zDQogICAgU2lnbmFsICAgICAgICAgICAgICAgICA6IDEwMCUgDQogICAgUHJvZmlsZSAgICAgICAgICAgICAgICA6IEFoc2FuIA0KDQogICAgSG9zdGVkIG5ldHdvcmsgc3RhdHVzICA6IE5vdCBhdmFpbGFibGUNCg0K",
+      "stderr_raw_base64": "",
+      "status": "SUCCESS",
+      "errors": []
+    },
+    "profiles": [
+      {
+        "profile_name": "Ayan Shahid",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Ayan Shahid\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Ayan Shahid\"",
+          "started_utc": "2026-12-03T05:30:37.289712+00:00",
+          "completed_utc": "2026-12-03T05:30:37.524085+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Ayan Shahid on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Ayan Shahid\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Ayan Shahid\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEF5YW4gU2hhaGlkIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IEF5YW4gU2hhaGlkDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBFbmFibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiQXlhbiBTaGFoaWQiDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Faizan-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Faizan-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Faizan-5G\"",
+          "started_utc": "2026-12-03T05:30:37.524085+00:00",
+          "completed_utc": "2026-12-03T05:30:37.649084+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Faizan-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Faizan-5G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Faizan-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZhaXphbi01RyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGYWl6YW4tNUcNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IEVuYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJGYWl6YW4tNUciDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Ahsan",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Ahsan\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Ahsan\"",
+          "started_utc": "2026-12-03T05:30:37.649084+00:00",
+          "completed_utc": "2026-12-03T05:30:37.789709+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Ahsan on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Ahsan\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Ahsan\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA3-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA3-Personal\r\n    Cipher                 : GCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEFoc2FuIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IEFoc2FuDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkFoc2FuIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMy1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEzLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "PLPAHG1-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"PLPAHG1-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"PLPAHG1-5G\"",
+          "started_utc": "2026-12-03T05:30:37.789709+00:00",
+          "completed_utc": "2026-12-03T05:30:37.914709+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile PLPAHG1-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : PLPAHG1-5G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"PLPAHG1-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFBMUEFIRzEtNUcgb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogUExQQUhHMS01Rw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRW5hYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIlBMUEFIRzEtNUciDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "FAST Faculty",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"FAST Faculty\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"FAST Faculty\"",
+          "started_utc": "2026-12-03T05:30:37.914709+00:00",
+          "completed_utc": "2026-12-03T05:30:38.039712+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile FAST Faculty on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : FAST Faculty\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"FAST Faculty\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : Open\r\n    Cipher                 : None\r\n    Security key           : Absent\r\n    Key Index              : 1\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZBU1QgRmFjdWx0eSBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGQVNUIEZhY3VsdHkNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgbWFudWFsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBFbmFibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiRkFTVCBGYWN1bHR5Ig0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogT3Blbg0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBOb25lDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IEFic2VudA0KICAgIEtleSBJbmRleCAgICAgICAgICAgICAgOiAxDQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Astaghfarullah",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Astaghfarullah\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Astaghfarullah\"",
+          "started_utc": "2026-12-03T05:30:38.039712+00:00",
+          "completed_utc": "2026-12-03T05:30:38.164711+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Astaghfarullah on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Astaghfarullah\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Astaghfarullah\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEFzdGFnaGZhcnVsbGFoIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IEFzdGFnaGZhcnVsbGFoDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IG1hbnVhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRW5hYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkFzdGFnaGZhcnVsbGFoIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Auditorium",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Auditorium\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Auditorium\"",
+          "started_utc": "2026-12-03T05:30:38.164711+00:00",
+          "completed_utc": "2026-12-03T05:30:38.289709+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Auditorium on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Auditorium\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Auditorium\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : Open\r\n    Cipher                 : None\r\n    Security key           : Absent\r\n    Key Index              : 1\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEF1ZGl0b3JpdW0gb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogQXVkaXRvcml1bQ0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBtYW51YWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IEVuYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJBdWRpdG9yaXVtIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogT3Blbg0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBOb25lDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IEFic2VudA0KICAgIEtleSBJbmRleCAgICAgICAgICAgICAgOiAxDQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "FAST Public",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"FAST Public\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"FAST Public\"",
+          "started_utc": "2026-12-03T05:30:38.289709+00:00",
+          "completed_utc": "2026-12-03T05:30:38.414711+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile FAST Public on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : FAST Public\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"FAST Public\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : Open\r\n    Cipher                 : None\r\n    Security key           : Absent\r\n    Key Index              : 1\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZBU1QgUHVibGljIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IEZBU1QgUHVibGljDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IG1hbnVhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJGQVNUIFB1YmxpYyINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IE9wZW4NCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogTm9uZQ0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBBYnNlbnQNCiAgICBLZXkgSW5kZXggICAgICAgICAgICAgIDogMQ0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "IGNITE",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"IGNITE\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"IGNITE\"",
+          "started_utc": "2026-12-03T05:30:38.414711+00:00",
+          "completed_utc": "2026-12-03T05:30:38.539709+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile IGNITE on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : IGNITE\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"IGNITE\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIElHTklURSBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBJR05JVEUNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IEVuYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJJR05JVEUiDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Saqib Lilla",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Saqib Lilla\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Saqib Lilla\"",
+          "started_utc": "2026-12-03T05:30:38.539709+00:00",
+          "completed_utc": "2026-12-03T05:30:38.664709+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Saqib Lilla on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Saqib Lilla\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Saqib Lilla\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFNhcWliIExpbGxhIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IFNhcWliIExpbGxhDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBFbmFibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiU2FxaWIgTGlsbGEiDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "IT Butler Pvt Ltd",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"IT Butler Pvt Ltd\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"IT Butler Pvt Ltd\"",
+          "started_utc": "2026-12-03T05:30:38.664709+00:00",
+          "completed_utc": "2026-12-03T05:30:38.789716+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile IT Butler Pvt Ltd on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : IT Butler Pvt Ltd\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Enabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"IT Butler Pvt Ltd\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIElUIEJ1dGxlciBQdnQgTHRkIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IElUIEJ1dGxlciBQdnQgTHRkDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBFbmFibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiSVQgQnV0bGVyIFB2dCBMdGQiDQogICAgTmV0d29yayB0eXBlICAgICAgICAgICA6IEluZnJhc3RydWN0dXJlDQogICAgUmFkaW8gdHlwZSAgICAgICAgICAgICA6IFsgQW55IFJhZGlvIFR5cGUgXQ0KICAgIFZlbmRvciBleHRlbnNpb24gICAgICAgICAgOiBOb3QgcHJlc2VudA0KDQpTZWN1cml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgU2VjdXJpdHkga2V5ICAgICAgICAgICA6IFByZXNlbnQNCg0KQ29zdCBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0gDQogICAgQ29zdCAgICAgICAgICAgICAgICAgICA6IFVucmVzdHJpY3RlZA0KICAgIENvbmdlc3RlZCAgICAgICAgICAgICAgOiBObw0KICAgIEFwcHJvYWNoaW5nIERhdGEgTGltaXQgOiBObw0KICAgIE92ZXIgRGF0YSBMaW1pdCAgICAgICAgOiBObw0KICAgIFJvYW1pbmcgICAgICAgICAgICAgICAgOiBObw0KICAgIENvc3QgU291cmNlICAgICAgICAgICAgOiBEZWZhdWx0DQoNCg==",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Customers",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Customers\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Customers\"",
+          "started_utc": "2026-12-03T05:30:38.789716+00:00",
+          "completed_utc": "2026-12-03T05:30:38.914748+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Customers on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Customers\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Customers\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEN1c3RvbWVycyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBDdXN0b21lcnMNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiQ3VzdG9tZXJzIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "IT Butler Pvt Ltd_5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"IT Butler Pvt Ltd_5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"IT Butler Pvt Ltd_5G\"",
+          "started_utc": "2026-12-03T05:30:38.914748+00:00",
+          "completed_utc": "2026-12-03T05:30:39.039749+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile IT Butler Pvt Ltd_5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : IT Butler Pvt Ltd_5G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"IT Butler Pvt Ltd_5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIElUIEJ1dGxlciBQdnQgTHRkXzVHIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IElUIEJ1dGxlciBQdnQgTHRkXzVHDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIklUIEJ1dGxlciBQdnQgTHRkXzVHIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "????",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"????\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"????\"",
+          "started_utc": "2026-12-03T05:30:39.039749+00:00",
+          "completed_utc": "2026-12-03T05:30:39.149092+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile ???? on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : ????\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"O\u0015U.UOO±\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA3-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA3-Personal\r\n    Cipher                 : GCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlID8/Pz8gb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogPz8/Pw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJPFVUuVU9P8SINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTMtUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IENDTVANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMy1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBHQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "4idiots",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"4idiots\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"4idiots\"",
+          "started_utc": "2026-12-03T05:30:39.149092+00:00",
+          "completed_utc": "2026-12-03T05:30:39.274086+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile 4idiots on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : 4idiots\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"4idiots\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIDRpZGlvdHMgb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogNGlkaW90cw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICI0aWRpb3RzIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "First floor 263-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"First floor 263-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"First floor 263-5G\"",
+          "started_utc": "2026-12-03T05:30:39.274086+00:00",
+          "completed_utc": "2026-12-03T05:30:39.399085+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile First floor 263-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : First floor 263-5G\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"First floor 263-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZpcnN0IGZsb29yIDI2My01RyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGaXJzdCBmbG9vciAyNjMtNUcNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgbWFudWFsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkZpcnN0IGZsb29yIDI2My01RyINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBTZWN1cml0eSBrZXkgICAgICAgICAgIDogUHJlc2VudA0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Second Floor 263",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Second Floor 263\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Second Floor 263\"",
+          "started_utc": "2026-12-03T05:30:39.399085+00:00",
+          "completed_utc": "2026-12-03T05:30:39.524083+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Second Floor 263 on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Second Floor 263\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Second Floor 263\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFNlY29uZCBGbG9vciAyNjMgb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogU2Vjb25kIEZsb29yIDI2Mw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBtYW51YWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiU2Vjb25kIEZsb29yIDI2MyINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBTZWN1cml0eSBrZXkgICAgICAgICAgIDogUHJlc2VudA0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "First floor 263",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"First floor 263\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"First floor 263\"",
+          "started_utc": "2026-12-03T05:30:39.524083+00:00",
+          "completed_utc": "2026-12-03T05:30:39.649086+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile First floor 263 on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : First floor 263\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"First floor 263\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZpcnN0IGZsb29yIDI2MyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGaXJzdCBmbG9vciAyNjMNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiRmlyc3QgZmxvb3IgMjYzIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Riphah-S",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Riphah-S\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Riphah-S\"",
+          "started_utc": "2026-12-03T05:30:39.649086+00:00",
+          "completed_utc": "2026-12-03T05:30:39.774083+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Riphah-S on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Riphah-S\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Riphah-S\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFJpcGhhaC1TIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IFJpcGhhaC1TDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIlJpcGhhaC1TIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Riphah-G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Riphah-G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Riphah-G\"",
+          "started_utc": "2026-12-03T05:30:39.774083+00:00",
+          "completed_utc": "2026-12-03T05:30:39.899084+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Riphah-G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Riphah-G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Riphah-G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFJpcGhhaC1HIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IFJpcGhhaC1HDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIlJpcGhhaC1HIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "UPPER 263-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"UPPER 263-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"UPPER 263-5G\"",
+          "started_utc": "2026-12-03T05:30:39.899084+00:00",
+          "completed_utc": "2026-12-03T05:30:40.024085+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile UPPER 263-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : UPPER 263-5G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"UPPER 263-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFVQUEVSIDI2My01RyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBVUFBFUiAyNjMtNUcNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiVVBQRVIgMjYzLTVHIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Ghareeboo",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Ghareeboo\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Ghareeboo\"",
+          "started_utc": "2026-12-03T05:30:40.024085+00:00",
+          "completed_utc": "2026-12-03T05:30:40.149084+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Ghareeboo on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Ghareeboo\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Ghareeboo\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEdoYXJlZWJvbyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBHaGFyZWVib28NCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiR2hhcmVlYm9vIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Friend F",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Friend F\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Friend F\"",
+          "started_utc": "2026-12-03T05:30:40.149084+00:00",
+          "completed_utc": "2026-12-03T05:30:40.258457+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Friend F on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Friend F\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Friend F\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZyaWVuZCBGIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IEZyaWVuZCBGDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkZyaWVuZCBGIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Faizan Ground Floor",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Faizan Ground Floor\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Faizan Ground Floor\"",
+          "started_utc": "2026-12-03T05:30:40.258457+00:00",
+          "completed_utc": "2026-12-03T05:30:40.383460+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Faizan Ground Floor on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Faizan Ground Floor\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Faizan Ground Floor\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZhaXphbiBHcm91bmQgRmxvb3Igb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogRmFpemFuIEdyb3VuZCBGbG9vcg0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJGYWl6YW4gR3JvdW5kIEZsb29yIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Redmi 13C",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Redmi 13C\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Redmi 13C\"",
+          "started_utc": "2026-12-03T05:30:40.383460+00:00",
+          "completed_utc": "2026-12-03T05:30:40.508463+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Redmi 13C on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Redmi 13C\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Redmi 13C\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFJlZG1pIDEzQyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBSZWRtaSAxM0MNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgbWFudWFsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIlJlZG1pIDEzQyINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBTZWN1cml0eSBrZXkgICAgICAgICAgIDogUHJlc2VudA0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Shahabs.exe",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Shahabs.exe\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Shahabs.exe\"",
+          "started_utc": "2026-12-03T05:30:40.508463+00:00",
+          "completed_utc": "2026-12-03T05:30:40.633461+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Shahabs.exe on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Shahabs.exe\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Shahabs.exe\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFNoYWhhYnMuZXhlIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IFNoYWhhYnMuZXhlDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIlNoYWhhYnMuZXhlIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Faizan First Floor",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Faizan First Floor\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Faizan First Floor\"",
+          "started_utc": "2026-12-03T05:30:40.633461+00:00",
+          "completed_utc": "2026-12-03T05:30:40.758459+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Faizan First Floor on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Faizan First Floor\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Faizan First Floor\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZhaXphbiBGaXJzdCBGbG9vciBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGYWl6YW4gRmlyc3QgRmxvb3INCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgbWFudWFsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkZhaXphbiBGaXJzdCBGbG9vciINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBTZWN1cml0eSBrZXkgICAgICAgICAgIDogUHJlc2VudA0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "PTCL FLASH FIBER-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"PTCL FLASH FIBER-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"PTCL FLASH FIBER-5G\"",
+          "started_utc": "2026-12-03T05:30:40.758459+00:00",
+          "completed_utc": "2026-12-03T05:30:40.867873+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile PTCL FLASH FIBER-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : PTCL FLASH FIBER-5G\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"PTCL FLASH FIBER-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFBUQ0wgRkxBU0ggRklCRVItNUcgb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogUFRDTCBGTEFTSCBGSUJFUi01Rw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJQVENMIEZMQVNIIEZJQkVSLTVHIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "PTCL FLASH FIBER",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"PTCL FLASH FIBER\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"PTCL FLASH FIBER\"",
+          "started_utc": "2026-12-03T05:30:40.883495+00:00",
+          "completed_utc": "2026-12-03T05:30:40.977241+00:00",
+          "exit_code": 1,
+          "stdout": "Profile \"PTCL FLASH FIBER\" is not found on the system.\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "UHJvZmlsZSAiUFRDTCBGTEFTSCBGSUJFUiIgaXMgbm90IGZvdW5kIG9uIHRoZSBzeXN0ZW0uDQo=",
+          "stderr_raw_base64": "",
+          "status": "COMMAND_FAILED",
+          "errors": [
+            "netsh exited with code 1"
+          ]
+        }
+      },
+      {
+        "profile_name": "redmi 10",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"redmi 10\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"redmi 10\"",
+          "started_utc": "2026-12-03T05:30:40.977241+00:00",
+          "completed_utc": "2026-12-03T05:30:41.102209+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile redmi 10 on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : redmi 10\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"redmi 10\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : Open\r\n    Cipher                 : None\r\n    Security key           : Absent\r\n    Key Index              : 1\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIHJlZG1pIDEwIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IHJlZG1pIDEwDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IG1hbnVhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJyZWRtaSAxMCINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IE9wZW4NCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogTm9uZQ0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBBYnNlbnQNCiAgICBLZXkgSW5kZXggICAgICAgICAgICAgIDogMQ0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "????? ???????",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"????? ???????\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"????? ???????\"",
+          "started_utc": "2026-12-03T05:30:41.102209+00:00",
+          "completed_utc": "2026-12-03T05:30:41.211586+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile ????? ??????? on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : ????? ???????\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"O1O\u0015O▌O'U? U.U,UcdYO,dY?¼\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlID8/Pz8/ID8/Pz8/Pz8gb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogPz8/Pz8gPz8/Pz8/Pw0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICJPMU8VT91PJ1U/IFUuVSxVY2RZTyxkWT+sIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Abbas",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Abbas\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Abbas\"",
+          "started_utc": "2026-12-03T05:30:41.227246+00:00",
+          "completed_utc": "2026-12-03T05:30:41.320959+00:00",
+          "exit_code": 1,
+          "stdout": "Profile \"Abbas\" is not found on the system.\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "UHJvZmlsZSAiQWJiYXMiIGlzIG5vdCBmb3VuZCBvbiB0aGUgc3lzdGVtLg0K",
+          "stderr_raw_base64": "",
+          "status": "COMMAND_FAILED",
+          "errors": [
+            "netsh exited with code 1"
+          ]
+        }
+      },
+      {
+        "profile_name": "PTCL GPON",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"PTCL GPON\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"PTCL GPON\"",
+          "started_utc": "2026-12-03T05:30:41.320959+00:00",
+          "completed_utc": "2026-12-03T05:30:41.445960+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile PTCL GPON on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : PTCL GPON\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"PTCL GPON\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIFBUQ0wgR1BPTiBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBQVENMIEdQT04NCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgYXV0b21hdGljYWxseQ0KICAgICAgICBOZXR3b3JrIGJyb2FkY2FzdCAgOiBDb25uZWN0IG9ubHkgaWYgdGhpcyBuZXR3b3JrIGlzIGJyb2FkY2FzdGluZw0KICAgICAgICBBdXRvU3dpdGNoICAgICAgICAgOiBEbyBub3Qgc3dpdGNoIHRvIG90aGVyIG5ldHdvcmtzDQogICAgICAgIE1BQyBSYW5kb21pemF0aW9uICA6IERpc2FibGVkDQoNCkNvbm5lY3Rpdml0eSBzZXR0aW5ncyANCi0tLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBOdW1iZXIgb2YgU1NJRHMgICAgICAgIDogMQ0KICAgIFNTSUQgbmFtZSAgICAgICAgICAgICAgOiAiUFRDTCBHUE9OIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "128 Tech",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"128 Tech\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"128 Tech\"",
+          "started_utc": "2026-12-03T05:30:41.445960+00:00",
+          "completed_utc": "2026-12-03T05:30:41.570958+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile 128 Tech on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : 128 Tech\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"128 Tech\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIDEyOCBUZWNoIG9uIGludGVyZmFjZSBXaS1GaTogDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSANCg0KQXBwbGllZDogQWxsIFVzZXIgUHJvZmlsZSAgICANCg0KUHJvZmlsZSBpbmZvcm1hdGlvbiANCi0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgVmVyc2lvbiAgICAgICAgICAgICAgICA6IDENCiAgICBUeXBlICAgICAgICAgICAgICAgICAgIDogV2lyZWxlc3MgTEFODQogICAgTmFtZSAgICAgICAgICAgICAgICAgICA6IDEyOCBUZWNoDQogICAgQ29udHJvbCBvcHRpb25zICAgICAgICA6IA0KICAgICAgICBDb25uZWN0aW9uIG1vZGUgICAgOiBDb25uZWN0IGF1dG9tYXRpY2FsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIjEyOCBUZWNoIg0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "128 Tech-5Ghz",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"128 Tech-5Ghz\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"128 Tech-5Ghz\"",
+          "started_utc": "2026-12-03T05:30:41.570958+00:00",
+          "completed_utc": "2026-12-03T05:30:41.680333+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile 128 Tech-5Ghz on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : 128 Tech-5Ghz\r\n    Control options        : \r\n        Connection mode    : Connect automatically\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"128 Tech-5Ghz\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIDEyOCBUZWNoLTVHaHogb24gaW50ZXJmYWNlIFdpLUZpOiANCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IA0KDQpBcHBsaWVkOiBBbGwgVXNlciBQcm9maWxlICAgIA0KDQpQcm9maWxlIGluZm9ybWF0aW9uIA0KLS0tLS0tLS0tLS0tLS0tLS0tLSANCiAgICBWZXJzaW9uICAgICAgICAgICAgICAgIDogMQ0KICAgIFR5cGUgICAgICAgICAgICAgICAgICAgOiBXaXJlbGVzcyBMQU4NCiAgICBOYW1lICAgICAgICAgICAgICAgICAgIDogMTI4IFRlY2gtNUdoeg0KICAgIENvbnRyb2wgb3B0aW9ucyAgICAgICAgOiANCiAgICAgICAgQ29ubmVjdGlvbiBtb2RlICAgIDogQ29ubmVjdCBhdXRvbWF0aWNhbGx5DQogICAgICAgIE5ldHdvcmsgYnJvYWRjYXN0ICA6IENvbm5lY3Qgb25seSBpZiB0aGlzIG5ldHdvcmsgaXMgYnJvYWRjYXN0aW5nDQogICAgICAgIEF1dG9Td2l0Y2ggICAgICAgICA6IERvIG5vdCBzd2l0Y2ggdG8gb3RoZXIgbmV0d29ya3MNCiAgICAgICAgTUFDIFJhbmRvbWl6YXRpb24gIDogRGlzYWJsZWQNCg0KQ29ubmVjdGl2aXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIE51bWJlciBvZiBTU0lEcyAgICAgICAgOiAxDQogICAgU1NJRCBuYW1lICAgICAgICAgICAgICA6ICIxMjggVGVjaC01R2h6Ig0KICAgIE5ldHdvcmsgdHlwZSAgICAgICAgICAgOiBJbmZyYXN0cnVjdHVyZQ0KICAgIFJhZGlvIHR5cGUgICAgICAgICAgICAgOiBbIEFueSBSYWRpbyBUeXBlIF0NCiAgICBWZW5kb3IgZXh0ZW5zaW9uICAgICAgICAgIDogTm90IHByZXNlbnQNCg0KU2VjdXJpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLSANCiAgICBBdXRoZW50aWNhdGlvbiAgICAgICAgIDogV1BBMi1QZXJzb25hbA0KICAgIENpcGhlciAgICAgICAgICAgICAgICAgOiBDQ01QDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogR0NNUA0KICAgIFNlY3VyaXR5IGtleSAgICAgICAgICAgOiBQcmVzZW50DQoNCkNvc3Qgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tIA0KICAgIENvc3QgICAgICAgICAgICAgICAgICAgOiBVbnJlc3RyaWN0ZWQNCiAgICBDb25nZXN0ZWQgICAgICAgICAgICAgIDogTm8NCiAgICBBcHByb2FjaGluZyBEYXRhIExpbWl0IDogTm8NCiAgICBPdmVyIERhdGEgTGltaXQgICAgICAgIDogTm8NCiAgICBSb2FtaW5nICAgICAgICAgICAgICAgIDogTm8NCiAgICBDb3N0IFNvdXJjZSAgICAgICAgICAgIDogRGVmYXVsdA0KDQo=",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Faizan First Floor-5G",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Faizan First Floor-5G\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Faizan First Floor-5G\"",
+          "started_utc": "2026-12-03T05:30:41.695959+00:00",
+          "completed_utc": "2026-12-03T05:30:41.805334+00:00",
+          "exit_code": 0,
+          "stdout": "\r\nProfile Faizan First Floor-5G on interface Wi-Fi: \r\n======================================================================= \r\n\r\nApplied: All User Profile    \r\n\r\nProfile information \r\n------------------- \r\n    Version                : 1\r\n    Type                   : Wireless LAN\r\n    Name                   : Faizan First Floor-5G\r\n    Control options        : \r\n        Connection mode    : Connect manually\r\n        Network broadcast  : Connect only if this network is broadcasting\r\n        AutoSwitch         : Do not switch to other networks\r\n        MAC Randomization  : Disabled\r\n\r\nConnectivity settings \r\n--------------------- \r\n    Number of SSIDs        : 1\r\n    SSID name              : \"Faizan First Floor-5G\"\r\n    Network type           : Infrastructure\r\n    Radio type             : [ Any Radio Type ]\r\n    Vendor extension          : Not present\r\n\r\nSecurity settings \r\n----------------- \r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : GCMP\r\n    Security key           : Present\r\n\r\nCost settings \r\n------------- \r\n    Cost                   : Unrestricted\r\n    Congested              : No\r\n    Approaching Data Limit : No\r\n    Over Data Limit        : No\r\n    Roaming                : No\r\n    Cost Source            : Default\r\n\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "DQpQcm9maWxlIEZhaXphbiBGaXJzdCBGbG9vci01RyBvbiBpbnRlcmZhY2UgV2ktRmk6IA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gDQoNCkFwcGxpZWQ6IEFsbCBVc2VyIFByb2ZpbGUgICAgDQoNClByb2ZpbGUgaW5mb3JtYXRpb24gDQotLS0tLS0tLS0tLS0tLS0tLS0tIA0KICAgIFZlcnNpb24gICAgICAgICAgICAgICAgOiAxDQogICAgVHlwZSAgICAgICAgICAgICAgICAgICA6IFdpcmVsZXNzIExBTg0KICAgIE5hbWUgICAgICAgICAgICAgICAgICAgOiBGYWl6YW4gRmlyc3QgRmxvb3ItNUcNCiAgICBDb250cm9sIG9wdGlvbnMgICAgICAgIDogDQogICAgICAgIENvbm5lY3Rpb24gbW9kZSAgICA6IENvbm5lY3QgbWFudWFsbHkNCiAgICAgICAgTmV0d29yayBicm9hZGNhc3QgIDogQ29ubmVjdCBvbmx5IGlmIHRoaXMgbmV0d29yayBpcyBicm9hZGNhc3RpbmcNCiAgICAgICAgQXV0b1N3aXRjaCAgICAgICAgIDogRG8gbm90IHN3aXRjaCB0byBvdGhlciBuZXR3b3Jrcw0KICAgICAgICBNQUMgUmFuZG9taXphdGlvbiAgOiBEaXNhYmxlZA0KDQpDb25uZWN0aXZpdHkgc2V0dGluZ3MgDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgTnVtYmVyIG9mIFNTSURzICAgICAgICA6IDENCiAgICBTU0lEIG5hbWUgICAgICAgICAgICAgIDogIkZhaXphbiBGaXJzdCBGbG9vci01RyINCiAgICBOZXR3b3JrIHR5cGUgICAgICAgICAgIDogSW5mcmFzdHJ1Y3R1cmUNCiAgICBSYWRpbyB0eXBlICAgICAgICAgICAgIDogWyBBbnkgUmFkaW8gVHlwZSBdDQogICAgVmVuZG9yIGV4dGVuc2lvbiAgICAgICAgICA6IE5vdCBwcmVzZW50DQoNClNlY3VyaXR5IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLS0tLS0gDQogICAgQXV0aGVudGljYXRpb24gICAgICAgICA6IFdQQTItUGVyc29uYWwNCiAgICBDaXBoZXIgICAgICAgICAgICAgICAgIDogQ0NNUA0KICAgIEF1dGhlbnRpY2F0aW9uICAgICAgICAgOiBXUEEyLVBlcnNvbmFsDQogICAgQ2lwaGVyICAgICAgICAgICAgICAgICA6IEdDTVANCiAgICBTZWN1cml0eSBrZXkgICAgICAgICAgIDogUHJlc2VudA0KDQpDb3N0IHNldHRpbmdzIA0KLS0tLS0tLS0tLS0tLSANCiAgICBDb3N0ICAgICAgICAgICAgICAgICAgIDogVW5yZXN0cmljdGVkDQogICAgQ29uZ2VzdGVkICAgICAgICAgICAgICA6IE5vDQogICAgQXBwcm9hY2hpbmcgRGF0YSBMaW1pdCA6IE5vDQogICAgT3ZlciBEYXRhIExpbWl0ICAgICAgICA6IE5vDQogICAgUm9hbWluZyAgICAgICAgICAgICAgICA6IE5vDQogICAgQ29zdCBTb3VyY2UgICAgICAgICAgICA6IERlZmF1bHQNCg0K",
+          "stderr_raw_base64": "",
+          "status": "SUCCESS",
+          "errors": []
+        }
+      },
+      {
+        "profile_name": "Tayyab's iPhone",
+        "details": {
+          "command": [
+            "C:\\Windows\\System32\\netsh.exe",
+            "wlan",
+            "show",
+            "profile",
+            "name=\"Tayyab's iPhone\""
+          ],
+          "command_line_mode": "raw_windows_command_line",
+          "raw_command_line": "\"C:\\Windows\\System32\\netsh.exe\" wlan show profile name=\"Tayyab's iPhone\"",
+          "started_utc": "2026-12-03T05:30:41.805334+00:00",
+          "completed_utc": "2026-12-03T05:30:41.914715+00:00",
+          "exit_code": 1,
+          "stdout": "Profile \"Tayyab's iPhone\" is not found on the system.\r\n",
+          "stderr": "",
+          "stdout_encoding": "cp437",
+          "stderr_encoding": "empty",
+          "stdout_raw_base64": "UHJvZmlsZSAiVGF5eWFiJ3MgaVBob25lIiBpcyBub3QgZm91bmQgb24gdGhlIHN5c3RlbS4NCg==",
+          "stderr_raw_base64": "",
+          "status": "COMMAND_FAILED",
+          "errors": [
+            "netsh exited with code 1"
+          ]
+        }
+      }
+    ]
+  },
+  "profile_names_parsed": 37,
+  "profile_collection": {
+    "status": "PARTIAL",
+    "profiles_discovered": 37,
+    "profiles_collected": 34
+  },
+  "live_interface_query_status": "SUCCESS",
+  "status": "PARTIAL",
+  "limitations": [
+    "Profile-name extraction currently recognizes common English netsh labels. On localized Windows installations, raw command output may be available even if no names are parsed.",
+    "Command output bytes are preserved as Base64 and decoded using the Windows OEM code page where available. If netsh itself emits question marks for unsupported profile-name characters, those original characters cannot be reconstructed from that output.",
+    "Recognized English netsh error messages are checked in addition to the process exit code; localized error messages may not match these patterns.",
+    "A saved profile does not prove that the computer connected to that network at a particular time.",
+    "Current interface output represents acquisition-time state.",
+    "A location-permission classification is based on the explicit netsh message; the underlying reason for permission unavailability is not determined by this collector.",
+    "No plaintext wireless key is requested or intentionally collected by this module.",
+    "The acquisition is a live collection, not an atomic snapshot."
+  ]
+}
