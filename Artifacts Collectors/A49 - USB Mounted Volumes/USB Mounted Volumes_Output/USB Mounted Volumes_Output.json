@@ -1,0 +1,74 @@
+{
+  "status": "collected",
+  "utc": "2026-12-04T11:45:42.457843+00:00",
+  "device_count": 4,
+  "mount_entry_count": 17,
+  "correlation_count": 2,
+  "usb_devices": [
+    {
+      "device_class": "Disk&Ven_Generic&Prod_External&Rev_1.14",
+      "instance_id": "573056385333435120202020&0",
+      "friendly_name": "Generic External USB Device",
+      "container_id": "{1aa09bca-a1ef-5613-9c4c-bde9197b14ab}",
+      "parent_id_prefix": null
+    },
+    {
+      "device_class": "Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00",
+      "instance_id": "1019641206886714052&0",
+      "friendly_name": "VendorCo ProductCode USB Device",
+      "container_id": "{135a7d7f-cc72-5609-87e3-1e6fb2dcd218}",
+      "parent_id_prefix": null
+    },
+    {
+      "device_class": "Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00",
+      "instance_id": "3653121292346495028&0",
+      "friendly_name": "VendorCo ProductCode USB Device",
+      "container_id": "{6701520a-d49e-522c-9e8c-4ddacd3eebca}",
+      "parent_id_prefix": null
+    },
+    {
+      "device_class": "Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00",
+      "instance_id": "4616571261130293913&0",
+      "friendly_name": "VendorCo ProductCode USB Device",
+      "container_id": "{4c80c6f1-496d-562f-8972-7ee19cc86c1d}",
+      "parent_id_prefix": null
+    }
+  ],
+  "links": [
+    {
+      "drive_or_volume": "\\??\\Volume{02a6204b-8650-11f1-8e71-60f262998b2f}",
+      "device_instance_id": "4616571261130293913&0",
+      "device_class": "Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00",
+      "friendly_name": "VendorCo ProductCode USB Device",
+      "container_id": "{4c80c6f1-496d-562f-8972-7ee19cc86c1d}",
+      "association_basis": "serial match in MountedDevices blob",
+      "confidence": "corroborated"
+    },
+    {
+      "drive_or_volume": "\\??\\Volume{ba024c9d-d8e3-11f1-8f1a-3448ed112a12}",
+      "device_instance_id": "1019641206886714052&0",
+      "device_class": "Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00",
+      "friendly_name": "VendorCo ProductCode USB Device",
+      "container_id": "{135a7d7f-cc72-5609-87e3-1e6fb2dcd218}",
+      "association_basis": "serial match in MountedDevices blob",
+      "confidence": "corroborated"
+    }
+  ],
+  "unresolved_usb_volumes": [
+    {
+      "value_name": "\\??\\Volume{e5b7416e-fde5-11ef-8e21-806e6f6e6963}",
+      "raw_len": 252,
+      "decoded": "_??_USBSTOR#Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_0000#E0D55EA573E71611193210DD&0#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}"
+    },
+    {
+      "value_name": "\\??\\Volume{8aa13b77-fd80-11ef-8e26-3448ed112a12}",
+      "raw_len": 232,
+      "decoded": "_??_USBSTOR#Disk&Ven_VendorCo&Prod_ProductCode&Rev_2.00#5510801156447231866&0#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}"
+    },
+    {
+      "value_name": "\\??\\Volume{317e9e7d-8df9-11f0-8e4d-3448ed112a12}",
+      "raw_len": 206,
+      "decoded": "_??_USBSTOR#Disk&Ven_Generic&Prod_Flash_Disk&Rev_8.07#A7E0A0FD&0#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}"
+    }
+  ]
+}
