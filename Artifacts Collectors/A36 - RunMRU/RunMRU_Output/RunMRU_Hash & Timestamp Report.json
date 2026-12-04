@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A36",
+  "artifact_name": "RunMRU",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-04T11:37:45.470063+00:00",
+  "collection_ended_at_utc": "2026-12-04T11:37:45.475444+00:00",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "D:\\11\\Artifacts Collectors\\A36 - RunMRU\\RunMRU_Output",
+  "outputs": [
+    {
+      "path": "RunMRU_Output.json",
+      "size_bytes": 1822,
+      "sha256": "e53f3d3590ebf94229393286a543809712a5266de615230dacb64082957e07e5",
+      "verification_sha256": "e53f3d3590ebf94229393286a543809712a5266de615230dacb64082957e07e5",
+      "last_modified_utc": "2026-12-04T11:37:45.475444+00:00",
+      "hash_timestamp_utc": "2026-12-04T11:37:45.503496+00:00",
+      "verification_timestamp_utc": "2026-12-04T11:37:45.503496+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-04T11:37:45.503496+00:00",
+  "generated_at_local": "2026-12-04T16:37:45.503496+05:00"
+}
