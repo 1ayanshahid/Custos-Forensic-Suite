@@ -1,0 +1,24 @@
+{
+  "status": "collected",
+  "count": 1,
+  "profiles": [
+    {
+      "sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "profile_path": "C:\\Users\\xmfpq",
+      "source_hive": "D:\\11\\Artifacts Collectors\\.custos-backend\\A08 - Registry Hives\\Registry Hives_Files\\NTUSER_xmfpq",
+      "data": {
+        "status": "collected",
+        "source_hive": "D:\\11\\Artifacts Collectors\\.custos-backend\\A08 - Registry Hives\\Registry Hives_Files\\NTUSER_xmfpq",
+        "key_path": "Software\\Microsoft\\Terminal Server Client",
+        "utc": "2026-12-04T11:38:15.088437+00:00",
+        "count": 1,
+        "records": [
+          {
+            "subkey": "Servers",
+            "status": "absent"
+          }
+        ]
+      }
+    }
+  ]
+}
