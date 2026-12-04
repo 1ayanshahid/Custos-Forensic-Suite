@@ -1,0 +1,98 @@
+{
+  "status": "collected",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU",
+  "utc": "2026-12-04T11:37:45.472365+00:00",
+  "count": 18,
+  "records": [
+    {
+      "name": "a",
+      "command": "gpedit.msc\\1",
+      "type": 1
+    },
+    {
+      "name": "MRUList",
+      "command": "qbopflnmkjihgceda",
+      "type": 1
+    },
+    {
+      "name": "b",
+      "command": "regedit\\1",
+      "type": 1
+    },
+    {
+      "name": "c",
+      "command": "services.msc\\1",
+      "type": 1
+    },
+    {
+      "name": "d",
+      "command": "shutdown\\1",
+      "type": 1
+    },
+    {
+      "name": "e",
+      "command": "shell:startup\\1",
+      "type": 1
+    },
+    {
+      "name": "f",
+      "command": "cmd\\1",
+      "type": 1
+    },
+    {
+      "name": "g",
+      "command": "explorer.exe\\1",
+      "type": 1
+    },
+    {
+      "name": "h",
+      "command": "C:\\Windows\\Prefetch\\1",
+      "type": 1
+    },
+    {
+      "name": "i",
+      "command": "eventvwr.msc\\1",
+      "type": 1
+    },
+    {
+      "name": "j",
+      "command": "msinfo32\\1",
+      "type": 1
+    },
+    {
+      "name": "k",
+      "command": "sysdm.cpl\\1",
+      "type": 1
+    },
+    {
+      "name": "l",
+      "command": "%localappdata%\\Microsoft\\Edge\\User Data\\Default\\1",
+      "type": 1
+    },
+    {
+      "name": "m",
+      "command": "cleanmgr\\1",
+      "type": 1
+    },
+    {
+      "name": "n",
+      "command": "cmd /c winget install -e --id Git.Git\\1",
+      "type": 1
+    },
+    {
+      "name": "o",
+      "command": "notepad\\1",
+      "type": 1
+    },
+    {
+      "name": "p",
+      "command": "calc\\1",
+      "type": 1
+    },
+    {
+      "name": "q",
+      "command": "wf.msc\\1",
+      "type": 1
+    }
+  ]
+}
