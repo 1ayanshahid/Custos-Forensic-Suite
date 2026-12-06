@@ -1,0 +1,104 @@
+{
+  "status": "collected",
+  "count": 11,
+  "profiles": [
+    {
+      "sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "profile_path": "C:\\Users\\xmfpq",
+      "source_hive": "D:\\11\\Artifacts Collectors\\.custos-backend\\A08 - Registry Hives\\Registry Hives_Files\\NTUSER_xmfpq",
+      "data": {
+        "status": "collected",
+        "utc": "2026-12-04T11:46:32.148020+00:00",
+        "count": 11,
+        "records": [
+          {
+            "value_name": "SecurityHealth",
+            "value_data": "%windir%\\system32\\SecurityHealthSystray.exe",
+            "value_type": "RegExpandSZ",
+            "hive": "HKLM",
+            "location": "Run (machine)",
+            "key_path": "Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "value_name": "RtkAudUService",
+            "value_data": "\"C:\\Windows\\System32\\DriverStore\\FileRepository\\realtekservice.inf_amd64_c607c18cb15933d8\\RtkAudUService64.exe\" -background",
+            "value_type": "RegSZ",
+            "hive": "HKLM",
+            "location": "Run (machine)",
+            "key_path": "Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "value_name": "WavesSvc",
+            "value_data": "\"C:\\Windows\\System32\\DriverStore\\FileRepository\\wavesapo8de.inf_amd64_b4d0b189ff2aba03\\WavesSvc64.exe\" -Jack",
+            "value_type": "RegSZ",
+            "hive": "HKLM",
+            "location": "Run (machine)",
+            "key_path": "Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "hive": "HKLM",
+            "location": "Run (policy)",
+            "key_path": "Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run",
+            "status": "error",
+            "reason": "Registry key not found: ROOT\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run"
+          },
+          {
+            "value_name": "MicrosoftCopilotAutoLaunch_A8F6A8E61DF7072333C3368AF0A57FB0",
+            "value_data": "\"C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\mscopilot.exe\" --no-startup-window --win-session-start",
+            "value_type": "RegSZ",
+            "hive": "HKCU",
+            "location": "Run (user)",
+            "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "value_name": "IDMan",
+            "value_data": "C:\\Program Files (x86)\\Internet Download Manager\\IDMan.exe /onboot",
+            "value_type": "RegSZ",
+            "hive": "HKCU",
+            "location": "Run (user)",
+            "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "value_name": "org.whispersystems.signal-desktop",
+            "value_data": "\"C:\\Users\\xmfpq\\AppData\\Local\\Programs\\signal-desktop\\Signal.exe\" --start-in-tray",
+            "value_type": "RegSZ",
+            "hive": "HKCU",
+            "location": "Run (user)",
+            "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "value_name": "MicrosoftEdgeAutoLaunch_EE6CF679C1A093CCE38C01745EA226E4",
+            "value_data": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window --win-session-start",
+            "value_type": "RegSZ",
+            "hive": "HKCU",
+            "location": "Run (user)",
+            "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          },
+          {
+            "hive": "HKCU",
+            "location": "Run (user policy)",
+            "key_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run",
+            "status": "error",
+            "reason": "Registry key not found: ROOT\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run"
+          },
+          {
+            "value_name": "Shell",
+            "value_data": "explorer.exe",
+            "value_type": "RegSZ",
+            "hive": "HKLM",
+            "location": "Winlogon",
+            "key_path": "Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+          },
+          {
+            "value_name": "Userinit",
+            "value_data": "C:\\Windows\\system32\\userinit.exe,",
+            "value_type": "RegSZ",
+            "hive": "HKLM",
+            "location": "Winlogon",
+            "key_path": "Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+          }
+        ]
+      }
+    }
+  ]
+}
