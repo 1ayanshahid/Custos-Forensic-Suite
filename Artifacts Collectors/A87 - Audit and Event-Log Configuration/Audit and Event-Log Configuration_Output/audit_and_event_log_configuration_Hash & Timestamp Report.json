@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A87",
+  "artifact_name": "Audit and Event-Log Configuration",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-06T16:38:38.696191Z",
+  "collection_ended_at_utc": "2026-12-06T16:39:11.670430Z",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A87 - Audit and Event-Log Configuration\\Audit and Event-Log Configuration_Output",
+  "outputs": [
+    {
+      "path": "audit_event_log_configuration.json",
+      "size_bytes": 13868907,
+      "sha256": "3da151507e5a848206537ebe96e3bce3336aa749f8500a199e90c70819dfe2f2",
+      "verification_sha256": "3da151507e5a848206537ebe96e3bce3336aa749f8500a199e90c70819dfe2f2",
+      "last_modified_utc": "2026-12-06T16:39:11.461895+00:00",
+      "hash_timestamp_utc": "2026-12-06T16:39:11.795726+00:00",
+      "verification_timestamp_utc": "2026-12-06T16:39:11.840433+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "audit_event_log_configuration_readable.txt",
+      "size_bytes": 11684183,
+      "sha256": "f4eb3ce9541a7a0f826723c0d4fa078ecadf67671f64cacb5f4e9fbba9e67535",
+      "verification_sha256": "f4eb3ce9541a7a0f826723c0d4fa078ecadf67671f64cacb5f4e9fbba9e67535",
+      "last_modified_utc": "2026-12-06T16:39:11.662380+00:00",
+      "hash_timestamp_utc": "2026-12-06T16:39:11.859646+00:00",
+      "verification_timestamp_utc": "2026-12-06T16:39:11.891747+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-06T16:39:11.891747+00:00",
+  "generated_at_local": "2026-12-06T21:39:11.891747+05:00"
+}
