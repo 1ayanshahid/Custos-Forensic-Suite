@@ -1,0 +1,818 @@
+{
+  "artifact_id": "A84",
+  "source_mode": "live local Windows BITS metadata",
+  "host": {
+    "name": "Ayan-Lapy",
+    "architecture": "AMD64",
+    "windows_caption": "Microsoft Windows 11 Pro",
+    "windows_version": "10.0.26300",
+    "windows_build": "26300"
+  },
+  "execution_context": {
+    "powershell_architecture": "x64",
+    "is_administrator": true,
+    "account_sid": "S-1-5-21-3340028459-326566061-2678611993-1000",
+    "account_name": "AYAN-LAPY\\Ayan Shahid"
+  },
+  "enumeration": {
+    "requested_scope": "all local users via Get-BitsTransfer -AllUsers",
+    "actual_scope": "all_users",
+    "all_users_enumeration_succeeded": true,
+    "query_attempts": [
+      {
+        "scope": "all_users",
+        "status": "success",
+        "job_count": 1
+      }
+    ],
+    "provider_method": "Windows PowerShell BitsTransfer module; Get-BitsTransfer -AllUsers, current-user fallback only after all-user failure"
+  },
+  "collection_start_utc": "2026-12-06T16:40:50.281412Z",
+  "collection_end_utc": "2026-12-06T16:40:51.812599Z",
+  "collection_start_local": "2026-12-06T21:40:50.281412+05:00",
+  "collection_end_local": "2026-12-06T21:40:51.812599+05:00",
+  "local_time_zone": "Pakistan Standard Time",
+  "provider": {
+    "windows_caption": "Microsoft Windows 11 Pro",
+    "windows_version": "10.0.26300",
+    "bits_transfer_module_version": "2.0.0.0",
+    "bits_module_status": "available",
+    "powershell_version": "5.1.26100.9818",
+    "all_users_enumeration_succeeded": true,
+    "bits_transfer_module_path": "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BitsTransfer\\BitsTransfer.psd1",
+    "windows_build": "26300",
+    "bits_service_state": "Running"
+  },
+  "per_query_timestamps_utc": {
+    "powershell_query_start": "2026-12-06T16:40:50.6899746+00:00",
+    "powershell_query_end": "2026-12-06T16:40:51.6287067+00:00"
+  },
+  "status": "partial",
+  "enumeration_complete": true,
+  "record_details_complete": false,
+  "coverage": {
+    "job_enumeration": {
+      "status": "complete",
+      "complete": true,
+      "observed_jobs": 1,
+      "query_attempts": [
+        {
+          "scope": "all_users",
+          "status": "success",
+          "job_count": 1
+        }
+      ]
+    },
+    "job_details": {
+      "status": "partial",
+      "complete": false,
+      "jobs_with_complete_details": 0,
+      "jobs_with_incomplete_details": 1
+    }
+  },
+  "field_availability": {
+    "JobId": {
+      "available": 1
+    },
+    "DisplayName": {
+      "available": 1
+    },
+    "Description": {
+      "available": 1
+    },
+    "OwnerAccount": {
+      "available": 1
+    },
+    "OwnerSID": {
+      "unavailable": 1
+    },
+    "TransferType": {
+      "available": 1
+    },
+    "JobState": {
+      "available": 1
+    },
+    "Priority": {
+      "available": 1
+    },
+    "FilesTotal": {
+      "available": 1
+    },
+    "FilesTransferred": {
+      "available": 1
+    },
+    "BytesTotal": {
+      "available": 1
+    },
+    "BytesTransferred": {
+      "available": 1
+    },
+    "CreationTime": {
+      "available": 1
+    },
+    "ModificationTime": {
+      "available": 1
+    },
+    "TransferCompletionTime": {
+      "available": 1
+    },
+    "ErrorCode": {
+      "unavailable": 1
+    },
+    "ErrorContext": {
+      "available": 1
+    },
+    "ErrorDescription": {
+      "available": 1
+    },
+    "ErrorContextDescription": {
+      "available": 1
+    },
+    "ErrorCount": {
+      "unavailable": 1
+    },
+    "MinimumRetryDelay": {
+      "unavailable": 1
+    },
+    "NoProgressTimeout": {
+      "unavailable": 1
+    },
+    "RetryInterval": {
+      "available": 1
+    },
+    "ProxyUsage": {
+      "available": 1
+    },
+    "ProxyList": {
+      "available": 1
+    },
+    "ProxyBypassList": {
+      "available": 1
+    },
+    "NotifyFlags": {
+      "available": 1
+    },
+    "NotifyCmdLine": {
+      "available": 1
+    },
+    "NotifyCmdLineParameters": {
+      "derived": 1
+    },
+    "ReplyFileName": {
+      "not_applicable": 1
+    },
+    "ReplyUrl": {
+      "not_applicable": 1
+    },
+    "provider.HttpMethod": {
+      "available": 1
+    },
+    "provider.Dynamic": {
+      "available": 1
+    },
+    "provider.TransferPolicy": {
+      "available": 1
+    },
+    "provider.ACLFlags": {
+      "available": 1
+    },
+    "provider.SecurityFlags": {
+      "available": 1
+    },
+    "provider.RetryTimeout": {
+      "available": 1
+    },
+    "provider.MaxDownloadTime": {
+      "available": 1
+    },
+    "provider.TransientErrorCount": {
+      "available": 1
+    },
+    "provider.ErrorCondition": {
+      "available": 1
+    },
+    "provider.InternalErrorCode": {
+      "available": 1
+    },
+    "file.RemoteName": {
+      "available": 1
+    },
+    "file.LocalName": {
+      "available": 1
+    },
+    "file.BytesTotal": {
+      "available": 1
+    },
+    "file.BytesTransferred": {
+      "available": 1
+    },
+    "file.IsCompleted": {
+      "unavailable": 1
+    },
+    "file.FileIndex": {
+      "unavailable": 1
+    },
+    "file.FileRanges": {
+      "unavailable": 1
+    }
+  },
+  "normalization_warnings": [
+    {
+      "job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+      "kind": "provider_mapping_unverified",
+      "field": "ErrorCode",
+      "provider_property": "InternalErrorCode",
+      "message": "InternalErrorCode is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to ErrorCode; the standardized field remains unavailable and the provider-specific value is preserved separately."
+    },
+    {
+      "job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+      "kind": "provider_mapping_unverified",
+      "field": "ErrorCount",
+      "provider_property": "TransientErrorCount",
+      "message": "TransientErrorCount is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to ErrorCount; the standardized field remains unavailable and the provider-specific value is preserved separately."
+    },
+    {
+      "job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+      "kind": "provider_mapping_unverified",
+      "field": "NoProgressTimeout",
+      "provider_property": "RetryTimeout",
+      "message": "RetryTimeout is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to NoProgressTimeout; the standardized field remains unavailable and the provider-specific value is preserved separately."
+    },
+    {
+      "job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+      "kind": "provider_mapping_unverified",
+      "field": "MinimumRetryDelay",
+      "provider_property": "RetryInterval",
+      "message": "RetryInterval is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to MinimumRetryDelay; the standardized field remains unavailable and the provider-specific value is preserved separately."
+    }
+  ],
+  "counts": {
+    "observed_job_records": 1,
+    "observed_file_records": 1,
+    "records_with_file_list_failure": 0
+  },
+  "jobs": [
+    {
+      "job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+      "display_name": "Custos BITS Test",
+      "description": "This is a file transfer that uses the Background Intelligent Transfer Service (BITS).",
+      "owner": {
+        "sid": null,
+        "sid_status": "unavailable",
+        "name": "AYAN-LAPY\\Ayan Shahid",
+        "name_status": "available",
+        "status": "available"
+      },
+      "job_type": {
+        "raw": 0,
+        "name": "Download",
+        "status": "available"
+      },
+      "state": {
+        "raw": 6,
+        "name": "Transferred",
+        "status": "available"
+      },
+      "priority": {
+        "raw": 0,
+        "name": "Foreground",
+        "status": "available"
+      },
+      "progress": {
+        "files_total": 1,
+        "files_transferred": 1,
+        "bytes_total": {
+          "raw": 9126,
+          "bytes": 9126,
+          "status": "available"
+        },
+        "bytes_transferred": {
+          "raw": 9126,
+          "bytes": 9126,
+          "status": "available"
+        },
+        "observed_at_utc": "2026-12-06T16:40:51.6214009+00:00"
+      },
+      "times": {
+        "creation_time": {
+          "raw": "/Date(1794352118783)/",
+          "iso": "2026-11-10T23:08:38.783000Z",
+          "utc": "2026-11-10T23:08:38.783000Z",
+          "local": "2026-11-11T04:08:38.783000+05:00",
+          "status": "available_with_offset"
+        },
+        "modification_time": {
+          "raw": "/Date(1794352119290)/",
+          "iso": "2026-11-10T23:08:39.290000Z",
+          "utc": "2026-11-10T23:08:39.290000Z",
+          "local": "2026-11-11T04:08:39.290000+05:00",
+          "status": "available_with_offset"
+        },
+        "transfer_completion_time": {
+          "raw": "/Date(1794352119290)/",
+          "iso": "2026-11-10T23:08:39.290000Z",
+          "utc": "2026-11-10T23:08:39.290000Z",
+          "local": "2026-11-11T04:08:39.290000+05:00",
+          "status": "available_with_offset"
+        },
+        "meanings": {
+          "creation_time": "BITS job creation time.",
+          "modification_time": "BITS job last modified or bytes-transferred time.",
+          "transfer_completion_time": "Time the job entered the Transferred state."
+        }
+      },
+      "error": {
+        "code": null,
+        "context": 0,
+        "description": null,
+        "context_description": null,
+        "count": null
+      },
+      "configuration": {
+        "minimum_retry_delay_seconds": null,
+        "no_progress_timeout_seconds": null,
+        "retry_interval": 600,
+        "proxy_usage": {
+          "raw": 0,
+          "name": "Preconfig",
+          "status": "available"
+        },
+        "proxy_list": null,
+        "proxy_bypass_list": null,
+        "notification_flags": 3,
+        "notification_command": "",
+        "notification_parameters": "",
+        "notification_command_status": "empty",
+        "notification_parameters_status": "empty",
+        "upload_reply_file_name": null,
+        "upload_reply_url": null
+      },
+      "field_status": {
+        "JobId": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "DisplayName": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "Description": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "OwnerAccount": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "OwnerSID": {
+          "status": "unavailable",
+          "error": null,
+          "error_code": null,
+          "provider_status": "unsupported"
+        },
+        "TransferType": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "JobState": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "Priority": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "FilesTotal": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "FilesTransferred": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "BytesTotal": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "BytesTransferred": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "CreationTime": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ModificationTime": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "TransferCompletionTime": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ErrorCode": {
+          "status": "unavailable",
+          "error": null,
+          "error_code": null,
+          "provider_status": "unsupported"
+        },
+        "ErrorContext": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ErrorDescription": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ErrorContextDescription": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ErrorCount": {
+          "status": "unavailable",
+          "error": null,
+          "error_code": null,
+          "provider_status": "unsupported"
+        },
+        "MinimumRetryDelay": {
+          "status": "unavailable",
+          "error": null,
+          "error_code": null,
+          "provider_status": "unsupported"
+        },
+        "NoProgressTimeout": {
+          "status": "unavailable",
+          "error": null,
+          "error_code": null,
+          "provider_status": "unsupported"
+        },
+        "RetryInterval": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ProxyUsage": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ProxyList": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ProxyBypassList": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "NotifyFlags": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "NotifyCmdLine": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "NotifyCmdLineParameters": {
+          "status": "derived",
+          "provider_status": "unsupported",
+          "source": "NotifyCmdLine",
+          "error": null
+        },
+        "ReplyFileName": {
+          "status": "not_applicable",
+          "provider_status": "unsupported",
+          "error": null
+        },
+        "ReplyUrl": {
+          "status": "not_applicable",
+          "provider_status": "unsupported",
+          "error": null
+        }
+      },
+      "available_provider_property_names": [
+        "JobId",
+        "DisplayName",
+        "Description",
+        "HttpMethod",
+        "Dynamic",
+        "TransferType",
+        "JobState",
+        "TransferPolicy",
+        "ACLFlags",
+        "SecurityFlags",
+        "NotifyFlags",
+        "OwnerAccount",
+        "Priority",
+        "RetryInterval",
+        "RetryTimeout",
+        "MaxDownloadTime",
+        "TransientErrorCount",
+        "ProxyUsage",
+        "ErrorContext",
+        "ErrorCondition",
+        "InternalErrorCode",
+        "ErrorDescription",
+        "ErrorContextDescription",
+        "BytesTotal",
+        "BytesTransferred",
+        "FilesTotal",
+        "FilesTransferred",
+        "CreationTime",
+        "ModificationTime",
+        "TransferCompletionTime",
+        "FileList",
+        "ProxyList",
+        "ProxyBypassList",
+        "NotifyCmdLine",
+        "CustomHeaders",
+        "CertificateStoreLocation",
+        "CertificateStoreName",
+        "CertificateHash",
+        "CertificateSubjectName"
+      ],
+      "provider_specific_properties": {
+        "HttpMethod": "GET",
+        "Dynamic": false,
+        "TransferPolicy": -2147483393,
+        "ACLFlags": 0,
+        "SecurityFlags": 0,
+        "RetryTimeout": 1209600,
+        "MaxDownloadTime": 7776000,
+        "TransientErrorCount": 0,
+        "ErrorCondition": 0,
+        "InternalErrorCode": 0
+      },
+      "provider_specific_property_status": {
+        "HttpMethod": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "Dynamic": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "TransferPolicy": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ACLFlags": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "SecurityFlags": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "RetryTimeout": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "MaxDownloadTime": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "TransientErrorCount": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "ErrorCondition": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        },
+        "InternalErrorCode": {
+          "status": "available",
+          "error": null,
+          "error_code": null,
+          "provider_status": "available"
+        }
+      },
+      "files_status": {
+        "status": "available",
+        "error": null,
+        "error_code": null
+      },
+      "files": [
+        {
+          "parent_job_id": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+          "provider_record_index": 0,
+          "remote_name": "https://www.microsoft.com/robots.txt",
+          "local_name": "C:\\Users\\AYANSH~1\\AppData\\Local\\Temp\\bits-test.txt",
+          "bytes_total": {
+            "raw": 9126,
+            "bytes": 9126,
+            "status": "available"
+          },
+          "bytes_transferred": {
+            "raw": 9126,
+            "bytes": 9126,
+            "status": "available"
+          },
+          "is_completed": null,
+          "file_ranges": null,
+          "field_status": {
+            "RemoteName": {
+              "status": "available",
+              "error": null,
+              "error_code": null,
+              "provider_status": "available"
+            },
+            "LocalName": {
+              "status": "available",
+              "error": null,
+              "error_code": null,
+              "provider_status": "available"
+            },
+            "BytesTotal": {
+              "status": "available",
+              "error": null,
+              "error_code": null,
+              "provider_status": "available"
+            },
+            "BytesTransferred": {
+              "status": "available",
+              "error": null,
+              "error_code": null,
+              "provider_status": "available"
+            },
+            "IsCompleted": {
+              "status": "unavailable",
+              "error": null,
+              "error_code": null,
+              "provider_status": "unsupported"
+            },
+            "FileIndex": {
+              "status": "unavailable",
+              "error": null,
+              "error_code": null,
+              "provider_status": "unsupported"
+            },
+            "FileRanges": {
+              "status": "unavailable",
+              "error": null,
+              "error_code": null,
+              "provider_status": "unsupported"
+            }
+          },
+          "provider_fields": {
+            "RemoteName": "https://www.microsoft.com/robots.txt",
+            "LocalName": "C:\\Users\\AYANSH~1\\AppData\\Local\\Temp\\bits-test.txt",
+            "BytesTotal": 9126,
+            "BytesTransferred": 9126,
+            "IsCompleted": null,
+            "FileIndex": null,
+            "FileRanges": null
+          },
+          "observed_at_utc": "2026-12-06T16:40:51.6214009+00:00",
+          "errors": [],
+          "normalization_warnings": []
+        }
+      ],
+      "errors": [],
+      "normalization_warnings": [
+        {
+          "kind": "provider_mapping_unverified",
+          "field": "ErrorCode",
+          "provider_property": "InternalErrorCode",
+          "message": "InternalErrorCode is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to ErrorCode; the standardized field remains unavailable and the provider-specific value is preserved separately."
+        },
+        {
+          "kind": "provider_mapping_unverified",
+          "field": "ErrorCount",
+          "provider_property": "TransientErrorCount",
+          "message": "TransientErrorCount is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to ErrorCount; the standardized field remains unavailable and the provider-specific value is preserved separately."
+        },
+        {
+          "kind": "provider_mapping_unverified",
+          "field": "NoProgressTimeout",
+          "provider_property": "RetryTimeout",
+          "message": "RetryTimeout is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to NoProgressTimeout; the standardized field remains unavailable and the provider-specific value is preserved separately."
+        },
+        {
+          "kind": "provider_mapping_unverified",
+          "field": "MinimumRetryDelay",
+          "provider_property": "RetryInterval",
+          "message": "RetryInterval is exposed by this provider, but no verified Microsoft documentation establishes it as equivalent to MinimumRetryDelay; the standardized field remains unavailable and the provider-specific value is preserved separately."
+        }
+      ],
+      "observed_at_utc": "2026-12-06T16:40:51.6214009+00:00",
+      "provider_fields": {
+        "JobId": "635b57f1-aed6-496e-80c8-9a29eda86f88",
+        "DisplayName": "Custos BITS Test",
+        "Description": "This is a file transfer that uses the Background Intelligent Transfer Service (BITS).",
+        "OwnerAccount": {
+          "Value": "AYAN-LAPY\\Ayan Shahid"
+        },
+        "OwnerSID": null,
+        "TransferType": 0,
+        "JobState": 6,
+        "Priority": 0,
+        "FilesTotal": 1,
+        "FilesTransferred": 1,
+        "BytesTotal": 9126,
+        "BytesTransferred": 9126,
+        "CreationTime": "/Date(1794352118783)/",
+        "ModificationTime": "/Date(1794352119290)/",
+        "TransferCompletionTime": "/Date(1794352119290)/",
+        "ErrorCode": null,
+        "ErrorContext": 0,
+        "ErrorDescription": null,
+        "ErrorContextDescription": null,
+        "ErrorCount": null,
+        "MinimumRetryDelay": null,
+        "NoProgressTimeout": null,
+        "RetryInterval": 600,
+        "ProxyUsage": 0,
+        "ProxyList": null,
+        "ProxyBypassList": null,
+        "NotifyFlags": 3,
+        "NotifyCmdLine": [
+          "",
+          ""
+        ],
+        "NotifyCmdLineParameters": null,
+        "ReplyFileName": null,
+        "ReplyUrl": null
+      }
+    }
+  ],
+  "errors": [],
+  "diagnostics": [],
+  "limitations": [
+    "This is a live inventory of jobs exposed by the current BITS provider, not a historical record of all past transfers.",
+    "Jobs removed from BITS may no longer be available through Get-BitsTransfer.",
+    "Enumeration and job/file enrichment are not an atomic snapshot; jobs may progress, change, or disappear during collection.",
+    "AllUsers requires appropriate administrator access; a current-user fallback is explicitly partial and is never presented as all-user coverage.",
+    "BITS and PowerShell provider behavior is Windows-version dependent. BITS may be activated by provider queries when it is demand-started; A84 does not intentionally start the service and skips enumeration when the service is not already Running.",
+    "A job, URL, byte count, or Transferred state does not establish that a transfer was historically completed, that destination content remains, or that downloaded content was executed or used.",
+    "Owner information identifies a BITS account context, not necessarily the human who created or operated the job.",
+    "Administrator access does not guarantee visibility of every job or property.",
+    "Known explicit secret-bearing provider properties are excluded. Recognized credential-like text values are redacted; arbitrary descriptions, URLs, parameters, and configuration strings may still contain sensitive data.",
+    "No BITS database recovery, deleted-job reconstruction, event-log acquisition, remote query, network probe, DNS lookup, transfer, or file-content access is performed."
+  ],
+  "output_paths": [
+    "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A84 - BITS Transfer Jobs\\BITS Transfer Jobs_Output\\bits_transfer_jobs.json",
+    "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A84 - BITS Transfer Jobs\\BITS Transfer Jobs_Output\\bits_transfer_jobs_readable.txt"
+  ]
+}
