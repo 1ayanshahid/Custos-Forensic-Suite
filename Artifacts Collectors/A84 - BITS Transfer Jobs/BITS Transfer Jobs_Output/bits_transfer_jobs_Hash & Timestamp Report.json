@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A84",
+  "artifact_name": "BITS Transfer Jobs",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-06T16:40:50.281412Z",
+  "collection_ended_at_utc": "2026-12-06T16:40:51.826061Z",
+  "collection_status": "partial",
+  "collection_exit_code": 1,
+  "output_directory": "E:\\FYP Working Individually\\Ayan Shahid\\Artifacts Collectors\\A84 - BITS Transfer Jobs\\BITS Transfer Jobs_Output",
+  "outputs": [
+    {
+      "path": "bits_transfer_jobs.json",
+      "size_bytes": 25780,
+      "sha256": "ed30085b63d4bb4712dd5179e55469399dbc3068a313094ea094c51f6fda03c0",
+      "verification_sha256": "ed30085b63d4bb4712dd5179e55469399dbc3068a313094ea094c51f6fda03c0",
+      "last_modified_utc": "2026-12-06T16:40:51.826061+00:00",
+      "hash_timestamp_utc": "2026-12-06T16:40:51.854125+00:00",
+      "verification_timestamp_utc": "2026-12-06T16:40:51.854125+00:00",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "bits_transfer_jobs_readable.txt",
+      "size_bytes": 21594,
+      "sha256": "a8bd2636881c5e769ddc3e9a215bf4feb0c3607b94a6fd16ed18bf2bbf2c93ae",
+      "verification_sha256": "a8bd2636881c5e769ddc3e9a215bf4feb0c3607b94a6fd16ed18bf2bbf2c93ae",
+      "last_modified_utc": "2026-12-06T16:40:51.826061+00:00",
+      "hash_timestamp_utc": "2026-12-06T16:40:51.859734+00:00",
+      "verification_timestamp_utc": "2026-12-06T16:40:51.859734+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-06T16:40:51.859734+00:00",
+  "generated_at_local": "2026-12-06T21:40:51.859734+05:00"
+}
