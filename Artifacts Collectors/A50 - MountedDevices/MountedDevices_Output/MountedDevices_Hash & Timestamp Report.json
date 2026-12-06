@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A50",
+  "artifact_name": "MountedDevices",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-04T11:46:01.466469+00:00",
+  "collection_ended_at_utc": "2026-12-04T11:46:01.466469+00:00",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "D:\\11\\Artifacts Collectors\\A50 - MountedDevices\\MountedDevices_Output",
+  "outputs": [
+    {
+      "path": "MountedDevices_Output.json",
+      "size_bytes": 6125,
+      "sha256": "102c06bd757eb9cf23e5e12d149b8ce53d406a4b9ac950dce9d2a830623ecd60",
+      "verification_sha256": "102c06bd757eb9cf23e5e12d149b8ce53d406a4b9ac950dce9d2a830623ecd60",
+      "last_modified_utc": "2026-12-04T11:46:01.466469+00:00",
+      "hash_timestamp_utc": "2026-12-04T11:46:01.497679+00:00",
+      "verification_timestamp_utc": "2026-12-04T11:46:01.499857+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-04T11:46:01.499857+00:00",
+  "generated_at_local": "2026-12-04T16:46:01.499857+05:00"
+}
