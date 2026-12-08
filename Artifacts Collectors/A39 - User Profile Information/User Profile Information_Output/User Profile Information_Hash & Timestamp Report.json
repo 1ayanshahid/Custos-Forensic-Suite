@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifact_name": "User Profile Information",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A39 - User Profile Information\\User Profile Information_Output",
+  "outputs": [
+    {
+      "path": "UserProfileInformation_20261208T173605Z_66b6592b.json",
+      "size_bytes": 27223,
+      "sha256": "f3abf9f4990c1d7a469903368b4ad932f5c711e212283c7f06339f791118c753",
+      "verification_sha256": "f3abf9f4990c1d7a469903368b4ad932f5c711e212283c7f06339f791118c753",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-08T17:36:10.522455+00:00"
+}
