@@ -1,0 +1,838 @@
+{
+  "module": "A39_User_Profile_Information",
+  "version": "1.0.0",
+  "artifact": "A39 - User Profile Information",
+  "run_id": "20261208T173605Z_66b6592b",
+  "started_utc": "2026-12-08T17:36:05.306546+00:00",
+  "completed_utc": "2026-12-08T17:36:10.506431+00:00",
+  "case_root": "C:\\Custos\\Case001",
+  "administrator": true,
+  "computer_name": "DESKTOP-59D11IC",
+  "collector_user": "masab",
+  "collector_user_profile": "C:\\Users\\masab",
+  "sources": {
+    "local_accounts": {
+      "source": "Win32_UserAccount CIM",
+      "status": "SUCCESS",
+      "accounts": [
+        {
+          "Name": "Administrator",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-500",
+          "LocalAccount": true,
+          "Disabled": true,
+          "Lockout": false,
+          "PasswordRequired": true,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "Degraded"
+        },
+        {
+          "Name": "CodexSandboxOffline",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-1041",
+          "LocalAccount": true,
+          "Disabled": false,
+          "Lockout": false,
+          "PasswordRequired": true,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "OK"
+        },
+        {
+          "Name": "CodexSandboxOnline",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-1042",
+          "LocalAccount": true,
+          "Disabled": false,
+          "Lockout": false,
+          "PasswordRequired": true,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "OK"
+        },
+        {
+          "Name": "DefaultAccount",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-503",
+          "LocalAccount": true,
+          "Disabled": true,
+          "Lockout": false,
+          "PasswordRequired": false,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "Degraded"
+        },
+        {
+          "Name": "faiza",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-1018",
+          "LocalAccount": true,
+          "Disabled": false,
+          "Lockout": false,
+          "PasswordRequired": true,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "OK"
+        },
+        {
+          "Name": "Guest",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-501",
+          "LocalAccount": true,
+          "Disabled": true,
+          "Lockout": false,
+          "PasswordRequired": false,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "Degraded"
+        },
+        {
+          "Name": "masab",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-1000",
+          "LocalAccount": true,
+          "Disabled": false,
+          "Lockout": false,
+          "PasswordRequired": false,
+          "PasswordExpires": true,
+          "SIDType": 1,
+          "Status": "OK"
+        },
+        {
+          "Name": "Matloob",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-1019",
+          "LocalAccount": true,
+          "Disabled": false,
+          "Lockout": false,
+          "PasswordRequired": false,
+          "PasswordExpires": false,
+          "SIDType": 1,
+          "Status": "OK"
+        },
+        {
+          "Name": "WDAGUtilityAccount",
+          "Domain": "DESKTOP-59D11IC",
+          "SID": "S-1-5-21-1571265256-2295760488-3479019236-504",
+          "LocalAccount": true,
+          "Disabled": true,
+          "Lockout": false,
+          "PasswordRequired": true,
+          "PasswordExpires": true,
+          "SIDType": 1,
+          "Status": "Degraded"
+        }
+      ],
+      "errors": [],
+      "command_exit_code": 0
+    },
+    "profile_list_registry": {
+      "source": "HKLM ProfileList registry",
+      "registry_path": "HKEY_LOCAL_MACHINE\\\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+      "status": "SUCCESS",
+      "profiles": [
+        {
+          "sid": "S-1-5-18",
+          "profile_image_path": "%systemroot%\\system32\\config\\systemprofile",
+          "registry_values": {
+            "Flags": {
+              "value": 12,
+              "registry_type_id": 4
+            },
+            "ProfileImagePath": {
+              "value": "%systemroot%\\system32\\config\\systemprofile",
+              "registry_type_id": 2
+            },
+            "RefCount": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010100000000000512000000"
+              },
+              "registry_type_id": 3
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-19",
+          "profile_image_path": "%systemroot%\\ServiceProfiles\\LocalService",
+          "registry_values": {
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileImagePath": {
+              "value": "%systemroot%\\ServiceProfiles\\LocalService",
+              "registry_type_id": 2
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-20",
+          "profile_image_path": "%systemroot%\\ServiceProfiles\\NetworkService",
+          "registry_values": {
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileImagePath": {
+              "value": "%systemroot%\\ServiceProfiles\\NetworkService",
+              "registry_type_id": 2
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1000",
+          "profile_image_path": "C:\\Users\\masab",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "C:\\Users\\masab",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010500000000000515000000e89aa75d6886d688e49e5dcfe8030000"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 1630840437,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31295278,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "LocalProfileUnloadTimeLow": {
+              "value": 3582822075,
+              "registry_type_id": 4
+            },
+            "LocalProfileUnloadTimeHigh": {
+              "value": 31294696,
+              "registry_type_id": 4
+            },
+            "RunLogonScriptSync": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1019",
+          "profile_image_path": "C:\\Users\\TEMP.DESKTOP-59D11IC.001",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "C:\\Users\\TEMP.DESKTOP-59D11IC.001",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 18948,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010500000000000515000000e89aa75d6886d688e49e5dcffb030000"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 1653972737,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31275084,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1019.bak",
+          "profile_image_path": "C:\\Users\\Matloob",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "C:\\Users\\Matloob",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 32768,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010500000000000515000000e89aa75d6886d688e49e5dcffb030000"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 3577554553,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31189321,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "RunLogonScriptSync": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "LocalProfileUnloadTimeLow": {
+              "value": 1137465851,
+              "registry_type_id": 4
+            },
+            "LocalProfileUnloadTimeHigh": {
+              "value": 31187579,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-1374824361-465945973-1635723809-3190017912-3513974881",
+          "profile_image_path": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1TNSListener",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1TNSListener",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010600000000000550000000a927f25175c5c51b212a7f6178cf23be610073d1"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 670272243,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31276155,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-1464070106-3570761766-2172374724-783153558-1381522724",
+          "profile_image_path": "%SystemRoot%\\ServiceProfiles\\OracleServiceXE",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "%SystemRoot%\\ServiceProfiles\\OracleServiceXE",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010600000000000550000000daef43572680d5d4c4ce7b8196f9ad2e245d5852"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 668748273,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31276155,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-3191021196-3668848460-1609882449-918409182-1203010618",
+          "profile_image_path": "%SystemRoot%\\ServiceProfiles\\Splunkd",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "%SystemRoot%\\ServiceProfiles\\Splunkd",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "0106000000000005500000008c1e33be4c2faeda51dbf45fdecfbd363a7cb447"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 1702174873,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31249136,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-3850495238-697030721-643989029-4057494824-707097437",
+          "profile_image_path": "%SystemRoot%\\ServiceProfiles\\OracleVssWriterXE",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "%SystemRoot%\\ServiceProfiles\\OracleVssWriterXE",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "01060000000000055000000006e581e541d88b29257e62262875d8f15d73252a"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 670496828,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31276155,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-526369210-1730866775-3035121100-1937364911-2593483836",
+          "profile_image_path": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1MTSRecoveryService",
+          "registry_values": {
+            "ProfileImagePath": {
+              "value": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1MTSRecoveryService",
+              "registry_type_id": 2
+            },
+            "Flags": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "FullProfile": {
+              "value": 1,
+              "registry_type_id": 4
+            },
+            "State": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "Sid": {
+              "value": {
+                "encoding": "hex",
+                "value": "010600000000000550000000bac15f1f57ee2a67cc45e8b4afd779733c6c959a"
+              },
+              "registry_type_id": 3
+            },
+            "LocalProfileLoadTimeLow": {
+              "value": 669275593,
+              "registry_type_id": 4
+            },
+            "LocalProfileLoadTimeHigh": {
+              "value": 31276155,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileAttemptedProfileDownloadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeLow": {
+              "value": 0,
+              "registry_type_id": 4
+            },
+            "ProfileLoadTimeHigh": {
+              "value": 0,
+              "registry_type_id": 4
+            }
+          },
+          "status": "SUCCESS",
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    "profile_directories": {
+      "source": "Profile directory filesystem metadata",
+      "status": "SUCCESS",
+      "directories": [
+        {
+          "sid": "S-1-5-18",
+          "registry_path_value": "%systemroot%\\system32\\config\\systemprofile",
+          "expanded_path": "C:\\Windows\\system32\\config\\systemprofile",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1651901090873365600,
+            "modified_time_ns": 1651901090873365600,
+            "accessed_time_ns": 1796746275038588000
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-19",
+          "registry_path_value": "%systemroot%\\ServiceProfiles\\LocalService",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\LocalService",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1745819838303923200,
+            "modified_time_ns": 1796570622895825600,
+            "accessed_time_ns": 1796746178389699500
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-20",
+          "registry_path_value": "%systemroot%\\ServiceProfiles\\NetworkService",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\NetworkService",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1745819837638500500,
+            "modified_time_ns": 1796570623002119400,
+            "accessed_time_ns": 1796746105237388900
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1000",
+          "registry_path_value": "C:\\Users\\masab",
+          "expanded_path": "C:\\Users\\masab",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1745777373480814500,
+            "modified_time_ns": 1796570637270562100,
+            "accessed_time_ns": 1796751370068435900
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1019",
+          "registry_path_value": "C:\\Users\\TEMP.DESKTOP-59D11IC.001",
+          "expanded_path": "C:\\Users\\TEMP.DESKTOP-59D11IC.001",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1788072860185052300,
+            "modified_time_ns": 1796746240969013100,
+            "accessed_time_ns": 1796750940833515700
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-21-1571265256-2295760488-3479019236-1019.bak",
+          "registry_path_value": "C:\\Users\\Matloob",
+          "expanded_path": "C:\\Users\\Matloob",
+          "exists": false,
+          "is_directory": false,
+          "metadata": null,
+          "status": "DIRECTORY_MISSING",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-1374824361-465945973-1635723809-3190017912-3513974881",
+          "registry_path_value": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1TNSListener",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\OracleOraDB21Home1TNSListener",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1748626772114624100,
+            "modified_time_ns": 1790018109101490400,
+            "accessed_time_ns": 1796720440235720300
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-1464070106-3570761766-2172374724-783153558-1381522724",
+          "registry_path_value": "%SystemRoot%\\ServiceProfiles\\OracleServiceXE",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\OracleServiceXE",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1748626804896420200,
+            "modified_time_ns": 1790018109233071400,
+            "accessed_time_ns": 1796720440235720300
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-3191021196-3668848460-1609882449-918409182-1203010618",
+          "registry_path_value": "%SystemRoot%\\ServiceProfiles\\Splunkd",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\Splunkd",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1776407368761420400,
+            "modified_time_ns": 1776584586863495800,
+            "accessed_time_ns": 1796720440220096300
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-3850495238-697030721-643989029-4057494824-707097437",
+          "registry_path_value": "%SystemRoot%\\ServiceProfiles\\OracleVssWriterXE",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\OracleVssWriterXE",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1748626817954500300,
+            "modified_time_ns": 1790018109547669400,
+            "accessed_time_ns": 1796720440220096300
+          },
+          "status": "SUCCESS",
+          "errors": []
+        },
+        {
+          "sid": "S-1-5-80-526369210-1730866775-3035121100-1937364911-2593483836",
+          "registry_path_value": "%SystemRoot%\\ServiceProfiles\\OracleOraDB21Home1MTSRecoveryService",
+          "expanded_path": "C:\\Windows\\ServiceProfiles\\OracleOraDB21Home1MTSRecoveryService",
+          "exists": true,
+          "is_directory": true,
+          "metadata": {
+            "created_time_ns": 1748627568063050500,
+            "modified_time_ns": 1790018109705986500,
+            "accessed_time_ns": 1796720440204474800
+          },
+          "status": "SUCCESS",
+          "errors": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "limitations": [
+    "Account inventory reflects the state observed during this run.",
+    "ProfileList registry entries and local account records are different sources and may not map one-to-one.",
+    "Profile directory timestamps are filesystem metadata and may be affected by Windows behavior or access.",
+    "This collector does not acquire user documents or browser data.",
+    "The collection is live and is not an atomic system snapshot."
+  ]
+}
