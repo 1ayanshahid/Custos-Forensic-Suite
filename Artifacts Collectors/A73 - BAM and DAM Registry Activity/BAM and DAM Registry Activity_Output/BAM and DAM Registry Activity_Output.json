@@ -1,0 +1,1819 @@
+{
+  "status": "collected",
+  "source_hive": "D:\\11\\Artifacts Collectors\\.custos-backend\\A08 - Registry Hives\\Registry Hives_Files\\SYSTEM",
+  "control_set": "ControlSet001",
+  "utc": "2026-12-04T11:47:27.096135+00:00",
+  "count": 201,
+  "exec_entries": 63,
+  "records": [
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-18",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-18",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-18",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\csrss.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:18.453076+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-18",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\rundll32.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:37:31.642976+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1000",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1000",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1000",
+      "value_name": "Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-03-10T07:23:44.511826+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1000",
+      "value_name": "Microsoft.Windows.OOBENetworkConnectionFlow_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-03-10T06:36:08.324846+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1000",
+      "value_name": "Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-03-10T07:22:49.677228+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\explorer.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:35.001796+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "MicrosoftWindows.Client.CBS_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:34:11.096072+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:31.926280+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:46:44.300932+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "windows.immersivecontrolpanel_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-19T16:12:03.134334+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:36:06.146504+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.WindowsStore_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:34:40.439112+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "5319275A.WhatsAppDesktop_cv1g1gvanyjgm",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:35:56.722670+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.PowerAutomateDesktop_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-04-14T15:13:45.313498+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-11-18T14:29:27.676084+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.ZuneVideo_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-05-25T07:44:04.083536+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.WindowsTerminal_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:47:14.067648+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.XboxGamingOverlay_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-02-20T14:36:01.804668+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.GamingApp_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-04-08T08:31:59.575150+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.LockApp_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:30:58.391242+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.ScreenSketch_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-01T19:22:46.451064+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.WindowsNotepad_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:11:57.816466+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:31.455292+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.WindowsAlarms_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-18T22:24:49.801242+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Windows.Photos_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:27:15.350616+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.SecHealthUI_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-16T15:11:15.706296+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Windows.Apprep.ChxApp_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-07-18T07:57:43.781980+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "WavesAudio.MaxxAudioProforDell2019_fh4rh281wavaa",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-04-24T00:54:33.103784+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-06T08:56:02.455816+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Clipchamp.Clipchamp_yxz26nhyzhsrt",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-06-14T00:39:10.972400+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.AccountsControl_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-04-09T09:13:09.357172+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.WindowsCalculator_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-28T08:37:59.481732+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.ZuneMusic_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-05-28T04:06:13.656384+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\rundll32.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:37:29.881528+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\dllhost.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:47:10.378668+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.CommandPalette_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-07-09T06:26:49.575064+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Copilot_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-07-15T06:22:20.173260+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\cmd.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:47:18.310386+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.GetHelp_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-11-29T09:52:28.417316+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Edge.GameAssist_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-11-03T04:44:34.583668+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "64360VelerSoftware.WindowSill_j80j2txgjg9dj",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2025-12-04T13:43:00.211868+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.YourPhone_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-02-20T15:32:50.536934+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-08-12T07:52:44.264632+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "MicrosoftWindows.CrossDevice_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-02-16T10:11:31.612192+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.StorePurchaseApp_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:34:48.457462+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "TelegramMessengerLLP.TelegramDesktop_t4vj0pshhgkwm",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-20T05:36:00.044662+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.Paint_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:11:56.865596+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "NathanLabs.DisplayDimmer_56qrq645fksr2",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-08-21T08:00:18.675840+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "28017CharlesMilette.TranslucentTB_v826wp6bftszj",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:39.646698+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Microsoft.BingWeather_8wekyb3d8bbwe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-08-08T02:25:38.683944+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "Windows.PrintDialog_cw5n1h2txyewy",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-08-14T11:13:38.984526+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Internet Download Manager\\IDMan.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:32:06.064212+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Internet Download Manager\\IDMIntegrator64.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:32:05.117440+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\PickerHost.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:26:07.282552+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:47:19.012672+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-30T05:28:34.746936+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\ApplicationFrameHost.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-11-28T08:37:59.450068+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\DataExchangeHost.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:30:57.609556+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\CredentialUIBroker.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T04:38:14.608008+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\Taskmgr.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T04:51:37.297660+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\bdeunlock.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-03T10:10:35.560838+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-21-1639246496-3885758045-511295027-1001",
+      "value_name": "\\Device\\HarddiskVolume3\\Users\\xmfpq\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:46:13.965314+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-1",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-1",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-1",
+      "value_name": "\\Device\\HarddiskVolume3\\Windows\\System32\\dwm.exe",
+      "is_metadata": false,
+      "value_type": "RegBin",
+      "raw_bytes": 24,
+      "supported_execution_time": "2026-12-04T11:31:35.001796+00:00"
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-10",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-10",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-11",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-11",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-12",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-12",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-13",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-13",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-14",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-14",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-15",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-15",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-16",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-16",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-17",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-17",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-18",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-18",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-19",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-19",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-2",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-2",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-20",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-20",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-21",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-21",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-22",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-22",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-23",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-23",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-24",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-24",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-25",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-25",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-26",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-26",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-27",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-27",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-28",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-28",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-29",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-29",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-3",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-3",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-30",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-30",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-31",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-31",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-32",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-32",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-33",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-33",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-34",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-34",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-35",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-35",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-36",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-36",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-37",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-37",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-38",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-38",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-39",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-39",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-4",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-4",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-40",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-40",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-41",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-41",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-42",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-42",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-43",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-43",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-44",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-44",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-45",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-45",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-46",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-46",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-47",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-47",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-48",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-48",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-49",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-49",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-5",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-5",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-50",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-50",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-51",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-51",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-52",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-52",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-53",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-53",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-54",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-54",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-55",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-55",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-56",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-56",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-57",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-57",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-58",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-58",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-59",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-59",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-6",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-6",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-60",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-60",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-61",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-61",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-62",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-62",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-63",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-63",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-64",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-64",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-65",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-65",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-66",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-66",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-7",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-7",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-8",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-8",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-9",
+      "value_name": "Version",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    },
+    {
+      "variant": "bam_state",
+      "user_sid": "S-1-5-90-0-9",
+      "value_name": "SequenceNumber",
+      "is_metadata": true,
+      "value_type": "RegDWord",
+      "raw_bytes": null,
+      "supported_execution_time": null
+    }
+  ]
+}
