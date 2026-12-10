@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A56",
+  "artifact_name": "Windows Services Configuration",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-04T11:46:53.000170+00:00",
+  "collection_ended_at_utc": "2026-12-04T11:47:00.400577+00:00",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "D:\\11\\Artifacts Collectors\\A56 - Windows Services Configuration\\Windows Services Configuration_Output",
+  "outputs": [
+    {
+      "path": "Windows Services Configuration_Output.json",
+      "size_bytes": 217867,
+      "sha256": "9eede6676b489578adf1b0f71e186d18f8a7658724c3e7d8c7fe87ffe8c707ef",
+      "verification_sha256": "9eede6676b489578adf1b0f71e186d18f8a7658724c3e7d8c7fe87ffe8c707ef",
+      "last_modified_utc": "2026-12-04T11:47:00.400578+00:00",
+      "hash_timestamp_utc": "2026-12-04T11:47:00.432281+00:00",
+      "verification_timestamp_utc": "2026-12-04T11:47:00.432281+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-04T11:47:00.432281+00:00",
+  "generated_at_local": "2026-12-04T16:47:00.432281+05:00"
+}
