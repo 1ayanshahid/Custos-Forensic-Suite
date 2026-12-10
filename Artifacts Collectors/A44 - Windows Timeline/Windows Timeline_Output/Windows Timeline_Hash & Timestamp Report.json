@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact_name": "Windows Timeline",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A44 - Windows Timeline\\Windows Timeline_Output",
+  "outputs": [
+    {
+      "path": "Windows Timeline_Files/masab/AppData/Local/ConnectedDevicesPlatform/fc6e09e1ec51e0fe/ActivitiesCache.db",
+      "size_bytes": 8134656,
+      "sha256": "07278d4ac91de085a2e3d5f682a6261b2b0db69cc8408ef0572e493d39c14e94",
+      "verification_sha256": "07278d4ac91de085a2e3d5f682a6261b2b0db69cc8408ef0572e493d39c14e94",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Timeline_Files/masab/AppData/Local/ConnectedDevicesPlatform/fc6e09e1ec51e0fe/ActivitiesCache.db-shm",
+      "size_bytes": 32768,
+      "sha256": "e86128790d0cd4150f0ecc57d125d501ffb44b9f22d95f4275ebff23065b3be1",
+      "verification_sha256": "e86128790d0cd4150f0ecc57d125d501ffb44b9f22d95f4275ebff23065b3be1",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Timeline_Files/masab/AppData/Local/ConnectedDevicesPlatform/fc6e09e1ec51e0fe/ActivitiesCache.db-wal",
+      "size_bytes": 1792232,
+      "sha256": "a5f31bf26390ee783794f9820035f1c2df35bd15e70c811885fc81b90492d38b",
+      "verification_sha256": "a5f31bf26390ee783794f9820035f1c2df35bd15e70c811885fc81b90492d38b",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Timeline_Files/TEMP.DESKTOP-59D11IC.001/AppData/Local/ConnectedDevicesPlatform/L.Matloob/ActivitiesCache.db",
+      "size_bytes": 4096,
+      "sha256": "120fdd159b35fb653bb05c0d410186ae5f8af70c8e4e1d5b1631660bb3159d4f",
+      "verification_sha256": "120fdd159b35fb653bb05c0d410186ae5f8af70c8e4e1d5b1631660bb3159d4f",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Timeline_Files/TEMP.DESKTOP-59D11IC.001/AppData/Local/ConnectedDevicesPlatform/L.Matloob/ActivitiesCache.db-shm",
+      "size_bytes": 32768,
+      "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "verification_sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Windows Timeline_Files/TEMP.DESKTOP-59D11IC.001/AppData/Local/ConnectedDevicesPlatform/L.Matloob/ActivitiesCache.db-wal",
+      "size_bytes": 403792,
+      "sha256": "36fd435b3eca94bdc0aece0e264986b2bb7f693e5603d94be994b8a9205e2a5a",
+      "verification_sha256": "36fd435b3eca94bdc0aece0e264986b2bb7f693e5603d94be994b8a9205e2a5a",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-10T18:33:59.253348+00:00"
+}
