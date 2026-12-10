@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact_id": "A73",
+  "artifact_name": "BAM and DAM Registry Activity",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_started_at_utc": "2026-12-04T11:47:21.127379+00:00",
+  "collection_ended_at_utc": "2026-12-04T11:47:27.096135+00:00",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "D:\\11\\Artifacts Collectors\\A73 - BAM and DAM Registry Activity\\BAM and DAM Registry Activity_Output",
+  "outputs": [
+    {
+      "path": "BAM and DAM Registry Activity_Output.json",
+      "size_bytes": 55567,
+      "sha256": "869b63ed10ab197b342f546f23106b75a2c9cd892a55174606432c4c16b3aaed",
+      "verification_sha256": "869b63ed10ab197b342f546f23106b75a2c9cd892a55174606432c4c16b3aaed",
+      "last_modified_utc": "2026-12-04T11:47:27.096135+00:00",
+      "hash_timestamp_utc": "2026-12-04T11:47:27.127390+00:00",
+      "verification_timestamp_utc": "2026-12-04T11:47:27.127390+00:00",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-04T11:47:27.127390+00:00",
+  "generated_at_local": "2026-12-04T16:47:27.127390+05:00"
+}
