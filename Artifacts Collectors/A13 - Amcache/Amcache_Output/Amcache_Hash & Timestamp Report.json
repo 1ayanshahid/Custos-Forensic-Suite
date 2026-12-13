@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "artifact_name": "Amcache",
+  "collector": "collector.py",
+  "hash_algorithm": "SHA-256",
+  "verification_status": "verified",
+  "verification_method": "Two independent reads of saved output files; SHA-256 comparison and size, mtime, ctime, device and file identity stability checks. Not acquisition-time hashing.",
+  "collection_status": "completed",
+  "collection_exit_code": 0,
+  "output_directory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A13 - Amcache\\Amcache_Output",
+  "outputs": [
+    {
+      "path": "Amcache_Files/Amcache.hve",
+      "size_bytes": 8388608,
+      "sha256": "61d76fd6f68ec93312c03af105142f8fb9ee3a4d6ac9a76e3ca711f95f39db0d",
+      "verification_sha256": "61d76fd6f68ec93312c03af105142f8fb9ee3a4d6ac9a76e3ca711f95f39db0d",
+      "verification_status": "verified",
+      "error": null
+    },
+    {
+      "path": "Amcache_Summary.json",
+      "size_bytes": 1138,
+      "sha256": "9f83579aa94fc6035ff4222a5ee3a3985b688dc20266fa1a96b8eccc95631c33",
+      "verification_sha256": "9f83579aa94fc6035ff4222a5ee3a3985b688dc20266fa1a96b8eccc95631c33",
+      "verification_status": "verified",
+      "error": null
+    }
+  ],
+  "error": null,
+  "errors": [],
+  "generated_at_utc": "2026-12-13T16:27:51.738132+00:00"
+}
