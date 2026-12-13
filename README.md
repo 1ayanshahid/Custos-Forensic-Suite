@@ -215,32 +215,6 @@ These services will be integrated after standalone collection. A hash establishe
 
 ## 🔄 Collection Workflow
 
-### Current Collector Workflow
-
-```text
-Select Artifact
-      │
-      ▼
-Run launch.bat
-      │
-      ▼
-Check Administrator Access
-      │
-      ▼
-Select Output Location
-      │
-      ▼
-Collect Available Data
-      │
-      ▼
-Save Results and Collection Status
-      │
-      ▼
-Review and Validate Output
-```
-
-### Planned Integrated Workflow
-
 ```text
 Open or Create Case
       │
@@ -294,11 +268,12 @@ The following illustrates the collector-oriented organization. Exact folder and 
 Custos/
 │
 ├── docs/
-├── tests/
 ├── setup_environment.bat
-├── requirements.txt
+├── requirements-dev-lock.txt
+├── launch.bat
 └── README.md
-└── artifacts/
+└── GUI
+└── Artifacts Collectors/
     │
     ├── A01 - RAM/
     ├── A02 - Running Processes/
@@ -307,7 +282,7 @@ Custos/
     ├── A05 - ARP Cache/
     ├── A06 - Services/
     │
-    └── ... remaining baseline and additional collectors
+    └── ... remaining collectors
 ```
 
 A collector contains only the files and dependencies it needs:
