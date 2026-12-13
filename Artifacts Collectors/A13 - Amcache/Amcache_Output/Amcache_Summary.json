@@ -1,0 +1,28 @@
+{
+  "Module": "A13_Amcache",
+  "RunId": "20261213_212745_e17dcfe9",
+  "Status": "SUCCESS",
+  "AcquiredFileCount": 1,
+  "FailedOrUnverifiedFileCount": 0,
+  "ErrorCount": 0,
+  "PowerShellStderr": null,
+  "AcquisitionMode": "VSS",
+  "ShadowId": "{7A130034-31CC-4AF2-968A-CC4F8DC08CE1}",
+  "AcquiredFilesDirectory": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A13 - Amcache\\Amcache_Output\\Amcache_Files",
+  "Files": [
+    {
+      "Name": "Amcache.hve",
+      "SourcePath": "\\\\?\\GLOBALROOT\\Device\\HarddiskVolumeShadowCopy2\\Windows\\AppCompat\\Programs\\Amcache.hve",
+      "SourceLength": 8388608,
+      "SourceLastWriteTimeUtc": "2026-12-13T07:19:24.9713017Z",
+      "SourceSHA256": "61D76FD6F68EC93312C03AF105142F8FB9EE3A4D6AC9A76E3CA711F95F39DB0D",
+      "DestinationPath": "E:\\Custos Forensic Suite\\Artifacts Collectors\\A13 - Amcache\\Amcache_Output\\Amcache_Files\\Amcache.hve",
+      "DestinationLength": 8388608,
+      "DestinationSHA256": "61D76FD6F68EC93312C03AF105142F8FB9EE3A4D6AC9A76E3CA711F95F39DB0D",
+      "SourceCopyHashMatch": true,
+      "Status": "VERIFIED",
+      "Error": null
+    }
+  ],
+  "Errors": []
+}
