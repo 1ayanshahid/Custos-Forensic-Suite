@@ -1,0 +1,100 @@
+334fbc9ead14fcd98a88b69d8c665f722b6be35edb8856857f0b14bb952a34e0  Artifacts Collectors/A01 - RAM/collector.py
+a04d760007b1c2f725e37472889b6cd694627cf7c6758cfd11985750198399b9  Artifacts Collectors/A01 - RAM/launch.bat
+ee9f020d5b28507a7259c7e55abbbd2688213d285cd96da2432114adddbb1321  Artifacts Collectors/A02 - Running Processes/collector.py
+dcae0823f33497805a899ed037024bfd06bc7d1c52cff207ec191342e9ed6f0f  Artifacts Collectors/A02 - Running Processes/launch.bat
+c8868acac15f10a27efe540ec7f5c42b661620dd1905f79939d5bf1cccd4e76f  Artifacts Collectors/A03 - Network Connections/collector.py
+71953ef70be286768cbeb60c36ba9a7856805b8aeb24f8a51936cf2827d28103  Artifacts Collectors/A03 - Network Connections/launch.bat
+cdac544318f94bc83aa7f9ea6d474500d13f71523d83ab7f4b15a831c86a4cce  Artifacts Collectors/A04 - DNS Cache/collector.py
+2319acdc522bf2dabc67e01de6fce67f9b60ccf0cdcde2ed99afeb4ff8b39373  Artifacts Collectors/A04 - DNS Cache/launch.bat
+bf8057d242c78d16f1fdc647102d8c0992d0568945ced3dd2f150345aaa91b1c  Artifacts Collectors/A05 - ARP Cache/collector.py
+80c0576ba907636228d8f31befdc783faada9fa2c8ef5315a298b18f4f5a9ac9  Artifacts Collectors/A05 - ARP Cache/launch.bat
+04ab913da274698159e58fe3699e9ae7f18762307fa412a711a49980f59ec619  Artifacts Collectors/A06 - Services/collector.py
+c59b11515d323936c741f32c9be5178e85385715a820734339f01cee94523e3b  Artifacts Collectors/A06 - Services/launch.bat
+1dfce548bca681dd124a796842ca93f1a547a1310f879cff43ce30ac5ec637b4  Artifacts Collectors/A07 - Scheduled Tasks Enumeration/collector.py
+6d30b81ef505f99430705aabc45b16b490577c3da49aeaed3471bf7c95f94c0c  Artifacts Collectors/A07 - Scheduled Tasks Enumeration/launch.bat
+5a5bbff8c9299bf31e76ccb37ab5327fd85431dc061d4e6898ed7631cd812e62  Artifacts Collectors/A08 - Registry Hives/collector.py
+7d169f811d459d2d0f3a6bbd585b967ea6442c28e7a6bd053a03d494a494971a  Artifacts Collectors/A08 - Registry Hives/launch.bat
+8ad83abe0ce6d9ce767be126fc583ce0814dbd86fadaa9ff5ae5d79159359c16  Artifacts Collectors/A09 - Windows Event Logs/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A09 - Windows Event Logs/launch.bat
+20bdf623b9e8a65d9dd0e445b80eccff8de32723ac5aa2f61380fc2257348c63  Artifacts Collectors/A10 - USB History/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A10 - USB History/launch.bat
+fb1041f03d678b3c294e0d1582f0beb160171508545c21162c31bbbee68d9989  Artifacts Collectors/A11 - Prefetch Files/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A11 - Prefetch Files/launch.bat
+086d9c104c2252cb518734dfce7f998eec06367ebab27467cc8e3967b2264854  Artifacts Collectors/A12 - Shimcache and AppCompatCache/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A12 - Shimcache and AppCompatCache/launch.bat
+36dbf8d9ca985cd7213b25bc0e95e4c1359fc88ad049bc36eada79a1cc997e79  Artifacts Collectors/A13 - Amcache/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A13 - Amcache/launch.bat
+2ceb79579db94f4b8bcd0c93a5ef9dfd099498c8f33c29357fa1ec0755283d79  Artifacts Collectors/A14 - Browser Artifacts/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A14 - Browser Artifacts/launch.bat
+7d693df5d6170d031cfacdfd64883c3b54ef6d823dcdd1c7e0a2b73dc2c98171  Artifacts Collectors/A15 - Jump Lists/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A15 - Jump Lists/launch.bat
+62223cc8509621acc181c22c4af815b8ed803a07c5c68a156271a859a48af9ff  Artifacts Collectors/A18 - Recycle Bin/collector.py
+fc55ac5d631bcab45906ca2cb93d8b864a3866edc28ae74e5b7bbeb08d9ae4f6  Artifacts Collectors/A18 - Recycle Bin/launch.bat
+35415a5bee05d9c4b8b2e0239c3a8080e35b773afedd5f53e5318a6928f5f24c  Artifacts Collectors/A19 - LNK Files/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A19 - LNK Files/launch.bat
+417783fa5dc5f29f9c6cfd7ee44d7520629d69c7fbcb6fe92eb6ffc0abf67531  Artifacts Collectors/A20 - Startup Folders/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A20 - Startup Folders/launch.bat
+e4e165d9cbddb2a158a8b935ed8f4561093957052a6e9404595b408295b18aae  Artifacts Collectors/A21 - Firewall Logs/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A21 - Firewall Logs/launch.bat
+6082fb1dbda9a3c6b454f30fe356c2cf226b92dcc64ff195c0690f77b71b3e8b  Artifacts Collectors/A22 - Installed Software/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A22 - Installed Software/launch.bat
+a81ff4a870f3d4ce1dc7e904d09f39a4de5e2fe2286932ebe40e0ac7e39c0381  Artifacts Collectors/A23 - Drivers/collector.py
+da18cd48f2fb8cb28414188430755b93664655955b450e71b6b7a4f0967882dc  Artifacts Collectors/A23 - Drivers/launch.bat
+d95d95bf632f9d6fba88957a0dfe535f00cafdcf3186c6bf3816ce57e967b050  Artifacts Collectors/A25 - BitLocker/collector.py
+57f001969a4b578602332a0c6cd48ee424a1e92716ffbcbebdb29bcd3981d04c  Artifacts Collectors/A25 - BitLocker/launch.bat
+09339ac25e7a24c10e735f502422872deadb80cd1dae925ea8231ff17edb33f9  Artifacts Collectors/A26 - Windows Defender Logs/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A26 - Windows Defender Logs/launch.bat
+4535c3c7f4ae3f9d07686bdc63e890ffe8ac4e3b6a2cf88a17e586f2aeac2cf7  Artifacts Collectors/A27 - PowerShell History/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A27 - PowerShell History/launch.bat
+0e6fed9935e190bd80264e25b797b161a3f70cf8f095f053cabd3542bbadcd27  Artifacts Collectors/A28 - RDP History from Events and Server Context/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A28 - RDP History from Events and Server Context/launch.bat
+1af411c542b92a4d0f1ae25093f4097b37d4863e8953d70e0dea9a5c8f0f53df  Artifacts Collectors/A29 - WiFi Profiles/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A29 - WiFi Profiles/launch.bat
+0541f4da8f88162de3e30e3461cb2047883b5ef52e03402e9386263ece9adb06  Artifacts Collectors/A30 - System Information/collector.py
+5fead3ec19c56cc31748619a449624fea22de06364ca15872b06382e10254581  Artifacts Collectors/A30 - System Information/launch.bat
+b74108dc949bfef8019183ce98c32f9e45f3851b3a8110c2106ca150d47493bc  Artifacts Collectors/A32 - UserAssist/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A32 - UserAssist/launch.bat
+5a809457754039f34e8ad74e89bf3faa85fec4d81e48e0fd3503f0d9313b1d60  Artifacts Collectors/A33 - ShellBags/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A33 - ShellBags/launch.bat
+e674eddf1fb20d910f69144ba69ef7fe30b78af8de744ed39fe10904235440ee  Artifacts Collectors/A34 - RecentDocs/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A34 - RecentDocs/launch.bat
+28a45b4743846fcabbfb100b9a4fb0bdad3842d2ac86410d62dd457359cae7c2  Artifacts Collectors/A35 - OpenSaveMRU/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A35 - OpenSaveMRU/launch.bat
+60f28e9bc6163346dffe9fa15ee535c92e573fa3128aac232e9be0d9b2696f2c  Artifacts Collectors/A36 - RunMRU/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A36 - RunMRU/launch.bat
+486c0d00691245329b0417dc6b6903c2a509c33cf0e2f60bf3f4fb2a9a920ece  Artifacts Collectors/A39 - User Profile Information/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A39 - User Profile Information/launch.bat
+d988fe45f71f16090800b4421dfd1513cd0ab3b554178b7d3c8b329facf11484  Artifacts Collectors/A40 - Local Users/collector.py
+b9a5ff293817e06699aa36f65ec36eaacc93949e433654073c1557ebdf5c632b  Artifacts Collectors/A40 - Local Users/launch.bat
+824ded4b2814f5641233135803d0bcc7af53455095be4889d762508142dae7f8  Artifacts Collectors/A41 - Local Groups/collector.py
+81ef68e8e79c4b819cdb211bda0e0ad2d721d44ac68d8bbcb27c57856c1a5623  Artifacts Collectors/A41 - Local Groups/launch.bat
+6abe07c775c108508ab02046f6c206483e714e1794758c7bf8250fa52a381336  Artifacts Collectors/A42 - Logon Sessions/collector.py
+f859f67d62a70a8bfe8f347e96906170693be2443448e80bd0592e1aa5d4cab9  Artifacts Collectors/A42 - Logon Sessions/launch.bat
+6440f3eedaf3e1aa77f3e6e8445ccb1e1c522f6b77c0bf0b49467a69edab8611  Artifacts Collectors/A43 - RDP Client History/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A43 - RDP Client History/launch.bat
+3e088a0af643c3c8ed183b792b4d683808b3fefbba949b6b4cdcdb27a899e69c  Artifacts Collectors/A49 - USB Mounted Volumes/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A49 - USB Mounted Volumes/launch.bat
+ec66c79808693a599994c7c017a226e5e13250df21df7dd251c504cbefada9f2  Artifacts Collectors/A50 - MountedDevices/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A50 - MountedDevices/launch.bat
+025e963f802f278d13399b3a1c55a51c39863589e1a871d29800e5bd5599f2c5  Artifacts Collectors/A51 - Network Shares/collector.py
+d0b9429ca669276874858e628f348c7bd34e847ceb9e542138adebd75b1f8d51  Artifacts Collectors/A51 - Network Shares/launch.bat
+52c59061705c0108941c04084ffe9984ad0e120b9d1725f4a4de108c3c0f414f  Artifacts Collectors/A52 - Hosts File/collector.py
+8803f08fcfa6eff9902a0d9f494880e8f747b711c75bef26db66ee9e2f78017f  Artifacts Collectors/A52 - Hosts File/launch.bat
+8d2f7229b0ca74d5d525db3db2f4cb2981a3d0a9ad5604bb5ddf1c0a37444b6d  Artifacts Collectors/A54 - Scheduled Task XML Files/collector.py
+924073d6209ae856bcbc68bb48f81606339ec3f7372cfff510c69128b551e9c6  Artifacts Collectors/A54 - Scheduled Task XML Files/launch.bat
+db5311fad04cad5a3c25ada019e7823ba559f9771af033b8772814ba5bd5056c  Artifacts Collectors/A55 - Autoruns Locations/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A55 - Autoruns Locations/launch.bat
+1b0dae9ce791b13b4816f4af3d9c8e9f17a7b13a4cbef301fb967a0ede31e65e  Artifacts Collectors/A56 - Windows Services Configuration/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A56 - Windows Services Configuration/launch.bat
+96edeadb8b4a8818bc75906b98287b35859a0f04c28172a3da57323dd08333d1  Artifacts Collectors/A68 - Network Adapters/collector.py
+aa8ccafaea2af4a527e8b3dbfc8db9097cda659855f9dc57ed5a9a5a42d7873a  Artifacts Collectors/A68 - Network Adapters/launch.bat
+5d10f3e36d8a457740b7ad3ff14c9b6eb2159dbac6984bb407430990bf455107  Artifacts Collectors/A73 - BAM and DAM Registry Activity/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A73 - BAM and DAM Registry Activity/launch.bat
+2cceddae6e0644cfa1acce8a3988005f81e417ad0eb491cac2990c0206116812  Artifacts Collectors/A84 - BITS Transfer Jobs/collector.py
+91e9c42b110f326edc03e30303b796f11df9e2a9ce31c587406b40e2da8ef47e  Artifacts Collectors/A84 - BITS Transfer Jobs/launch.bat
+93e9e93178ac9a4a722c03617f1905854bf88c9ae604e0f449e1c8242edd0bcd  Artifacts Collectors/A86 - Firewall Rules and Profiles/collector.py
+a5a0192dd113b6884a1002d8a061e2534528ec114a771c25e731d7af799c1436  Artifacts Collectors/A86 - Firewall Rules and Profiles/launch.bat
+3f1ba6a60a76d93440c3d16c0e27c73bac7d136e4bd0331120b15fdd47325f13  Artifacts Collectors/A87 - Audit and Event-Log Configuration/collector.py
+14a067d22ac95161ebc2acc02702085029215be14752138f154c9e13e1d4c60d  Artifacts Collectors/A87 - Audit and Event-Log Configuration/launch.bat
+132a6209811b5ec7e0a7080adaada2bcde5c85099a257794c312431bbc617532  Artifacts Collectors/A93 - Microsoft Defender Metadata/collector.py
+e159be53046ee28229794c1446374ac13e17ea7085c55976a124d93ea5b26bb6  Artifacts Collectors/A93 - Microsoft Defender Metadata/launch.bat
