@@ -1,0 +1,9 @@
+[16:05:34.964 INF] AppCompatCache Parser version 2026.10.1
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/AppCompatCacheParser
+[16:05:34.990 INF] Command line: -f D:\11\Artifacts Collectors\.custos-backend\A08 - Registry Hives\Registry Hives_Files\SYSTEM --csv D:\11\Artifacts Collectors\A12 - Shimcache and AppCompatCache\Shimcache and AppCompatCache_Output\Shimcache and AppCompatCache_Files -t
+[16:05:34.990 INF] Console log: D:\11\Artifacts Collectors\A12 - Shimcache and AppCompatCache\Shimcache and AppCompatCache_Output\Shimcache and AppCompatCache_Files\20261214110534_AppCompatCacheParser_2026.10.1_ConsoleLog.txt
+[16:05:35.106 INF] Processing hive 'D:\11\Artifacts Collectors\.custos-backend\A08 - Registry Hives\Registry Hives_Files\SYSTEM'
+[16:05:36.693 INF] Found 1,024 cache entries for Windows10C_11 in ControlSet001
+[16:05:36.743 WRN] Results saved to 'D:\11\Artifacts Collectors\A12 - Shimcache and AppCompatCache\Shimcache and AppCompatCache_Output\Shimcache and AppCompatCache_Files\20261214110534_Windows10C_11_SYSTEM_AppCompatCache.csv'
