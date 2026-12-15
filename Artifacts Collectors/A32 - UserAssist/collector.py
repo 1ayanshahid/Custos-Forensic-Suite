@@ -25,6 +25,8 @@ DST = os.environ.get("CUSTOS_OUTPUT_DIR", "UserAssist_Output")
 def collect():
     try:
         os.makedirs(DST, exist_ok=True)
+        files_dir = os.path.join(DST, "UserAssist_Files")
+        os.makedirs(files_dir, exist_ok=True)
     except OSError as exc:
         return {"status": "error", "reason": f"Could not create output dir: {exc}", "count": 0}
 
@@ -45,19 +47,19 @@ def collect():
         except (OSError, PrerequisiteError) as exc:
             return {"status": "error", "reason": f"Could not stage verified A08 hives: {exc}", "count": 0}
 
-        # Clean old CSVs
-        for f in glob.glob(os.path.join(DST, "*_RECmd_Batch_*.csv")):
+        # Clean old CSVs inside nested files folder
+        for f in glob.glob(os.path.join(files_dir, "*_RECmd_Batch_*.csv")):
             try: os.remove(f)
             except OSError: pass
 
-        # Run RECmd against only the verified A08 user hives.
+        # Run RECmd against only the verified A08 user hives, outputting to files_dir
         r = subprocess.run(
             [TOOL, "-d", hives, "--bn", BATCH,
-             "--csv", os.path.abspath(DST), "--nl"],
+             "--csv", os.path.abspath(files_dir), "--nl"],
             capture_output=True, text=True
         )
         
-        csvs = glob.glob(os.path.join(DST, "*_RECmd_Batch_*.csv"))
+        csvs = glob.glob(os.path.join(files_dir, "*_RECmd_Batch_*.csv"))
         if not csvs:
             return {"status": "error", "reason": f"RECmd produced no CSVs. Exit code: {r.returncode}. Stderr: {r.stderr.strip()}", "count": 0}
 
@@ -87,6 +89,10 @@ def collect():
 
 def _reporting_main():
     d = collect()
+    try:
+        os.makedirs(DST, exist_ok=True)
+    except OSError:
+        pass
     with open(os.path.join(DST, 'UserAssist_Output.json'), 'w', encoding='utf-8') as _result_stream:
         json.dump(d, _result_stream, indent=2, ensure_ascii=False)
     print(d.get("status", "error"), d.get("count", 0))
