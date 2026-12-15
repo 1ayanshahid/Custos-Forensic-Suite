@@ -1,0 +1,18 @@
+﻿ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,OpenedOn
+q,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,0,q,wf.msc,2026-10-14 07:55:21.4933708
+b,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,1,b,regedit,
+o,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,2,o,notepad,
+p,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,3,p,calc,
+f,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,4,f,cmd,
+l,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,5,l,%localappdata%\Microsoft\Edge\User Data\Default,
+n,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,6,n,cmd /c winget install -e --id Git.Git,
+m,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,7,m,cleanmgr,
+k,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,8,k,sysdm.cpl,
+j,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,9,j,msinfo32,
+i,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,10,i,eventvwr.msc,
+h,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,11,h,C:\Windows\Prefetch,
+g,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,12,g,explorer.exe,
+c,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,13,c,services.msc,
+e,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,14,e,shell:startup,
+d,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,15,d,shutdown,
+a,ROOT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,16,a,gpedit.msc,
