@@ -1,0 +1,240 @@
+{
+  "status": "collected",
+  "evtx_exports": [
+    {
+      "channel": "Security",
+      "saved_as": "D:\\11\\Artifacts Collectors\\A28 - RDP History from Events and Server Context\\RDP History from Events and Server Context_Output\\RDP History from Events and Server Context_Files\\Security.evtx",
+      "scope": "full source channel",
+      "method": "wevtutil epl",
+      "status": "collected",
+      "size": 21041152,
+      "sha256": "75e836490aae083918c64518f3520700bffb48a226cd0f838b64872c2a926446",
+      "collected_at": "2026-12-14T10:39:31.663012+00:00"
+    },
+    {
+      "channel": "System",
+      "saved_as": "D:\\11\\Artifacts Collectors\\A28 - RDP History from Events and Server Context\\RDP History from Events and Server Context_Output\\RDP History from Events and Server Context_Files\\System.evtx",
+      "scope": "full source channel",
+      "method": "wevtutil epl",
+      "status": "collected",
+      "size": 21041152,
+      "sha256": "a02186016e4ac3896e7fb518a0496a5c4dc551418310595c183ff8e400c65580",
+      "collected_at": "2026-12-14T10:39:32.159201+00:00"
+    }
+  ],
+  "utc": "2026-12-14T10:39:32.779057+00:00",
+  "sources": [
+    {
+      "source": "Security.evtx",
+      "count": 17,
+      "events": [
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:43:13.2207435Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:35:37.6120064Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:28:35.9909755Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:28:32.9901049Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:28:20.4073044Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:28:16.6284735Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:28:03.5888373Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:27:52.2500731Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:27:52.1911536Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:27:34.0155950Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:26:30.0689608Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:24:05.2360781Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:11:40.1216061Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:11:07.9200298Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:11:06.8651320Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:10:59.4805087Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        },
+        {
+          "event_id": 4624,
+          "time_created_utc": "2026-11-22T13:09:06.0594629Z",
+          "logon_type": "5",
+          "target_user": "SYSTEM",
+          "ip_address": "-",
+          "source_host": "-"
+        }
+      ]
+    },
+    {
+      "source": "System.evtx",
+      "count": 8,
+      "events": [
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-22T12:55:40.4892124Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-22T09:54:58.4922222Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-21T12:08:28.6651502Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-20T03:47:00.3289446Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-19T10:12:41.3318486Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-18T21:48:41.4944036Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-17T13:42:14.4887110Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        },
+        {
+          "event_id": 25,
+          "time_created_utc": "2026-11-17T10:37:37.3254928Z",
+          "logon_type": null,
+          "target_user": null,
+          "ip_address": null,
+          "source_host": null
+        }
+      ]
+    }
+  ]
+}
