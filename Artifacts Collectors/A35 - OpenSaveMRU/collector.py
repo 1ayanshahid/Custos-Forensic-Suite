@@ -25,6 +25,9 @@ DST = os.environ.get("CUSTOS_OUTPUT_DIR", "OpenSaveMRU_Output")
 def collect():
     try:
         os.makedirs(DST, exist_ok=True)
+        # Create the nested folder for all raw/generated RECmd files
+        files_dir = os.path.join(DST, "OpenSaveMRU_Files")
+        os.makedirs(files_dir, exist_ok=True)
     except OSError as exc:
         return {"status": "error", "reason": f"Could not create output dir: {exc}", "count": 0}
 
@@ -45,19 +48,20 @@ def collect():
         except (OSError, PrerequisiteError) as exc:
             return {"status": "error", "reason": f"Could not stage verified A08 hives: {exc}", "count": 0}
 
-        # Clean old CSVs
-        for f in glob.glob(os.path.join(DST, "*_RECmd_Batch_*.csv")):
+        # Clean old CSVs from the files_dir
+        for f in glob.glob(os.path.join(files_dir, "*_RECmd_Batch_*.csv")):
             try: os.remove(f)
             except OSError: pass
 
-        # Run RECmd against only the verified A08 user hives.
+        # Run RECmd against the verified A08 user hives, outputting to files_dir
         r = subprocess.run(
             [TOOL, "-d", hives, "--bn", BATCH,
-             "--csv", os.path.abspath(DST), "--nl"],
+             "--csv", os.path.abspath(files_dir), "--nl"],
             capture_output=True, text=True
         )
         
-        csvs = glob.glob(os.path.join(DST, "*_RECmd_Batch_*.csv"))
+        # Look for the CSV inside files_dir
+        csvs = glob.glob(os.path.join(files_dir, "*_RECmd_Batch_*.csv"))
         if not csvs:
             return {"status": "error", "reason": f"RECmd produced no CSVs. Exit code: {r.returncode}. Stderr: {r.stderr.strip()}", "count": 0}
 
