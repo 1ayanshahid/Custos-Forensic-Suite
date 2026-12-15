@@ -44,6 +44,8 @@ def read_csv(path):
 def collect():
     try:
         os.makedirs(DST, exist_ok=True)
+        files_dir = os.path.join(DST, "ShellBags_Files")
+        os.makedirs(files_dir, exist_ok=True)
     except OSError as exc:
         return {"status": "error", "reason": f"Could not create output dir: {exc}", "count": 0}
 
@@ -67,35 +69,42 @@ def collect():
         except (OSError, PrerequisiteError) as exc:
             return {"status": "error", "reason": f"Could not stage verified A08 hives: {exc}", "count": 0}
 
-        # clean old CSV outputs
-        for f in glob.glob(os.path.join(DST, "*_UsrClass.csv")) + \
-                 glob.glob(os.path.join(DST, "*_NTUSER.csv")) + \
-                 glob.glob(os.path.join(DST, "UsrClass.csv")) + \
-                 glob.glob(os.path.join(DST, "NTUSER.csv")):
-            try: os.remove(f)
-            except OSError: pass
+        # Clean old generated CSVs/logs from main root and nested files folder
+        for root_dir in (DST, files_dir):
+            for f in (glob.glob(os.path.join(root_dir, "*_UsrClass.csv")) +
+                      glob.glob(os.path.join(root_dir, "*_NTUSER.csv")) +
+                      glob.glob(os.path.join(root_dir, "UsrClass.csv")) +
+                      glob.glob(os.path.join(root_dir, "NTUSER.csv")) +
+                      glob.glob(os.path.join(root_dir, "*ConsoleLog*"))):
+                try: os.remove(f)
+                except OSError: pass
 
         r = subprocess.run(
-            [TOOL, "-d", hives, "--csv", os.path.abspath(DST), "--nl"],
+            [TOOL, "-d", hives, "--csv", os.path.abspath(files_dir), "--nl"],
             capture_output=True, text=True
         )
 
-        csvs = glob.glob(os.path.join(DST, "*_UsrClass.csv")) + \
-               glob.glob(os.path.join(DST, "*_NTUSER.csv")) + \
-               glob.glob(os.path.join(DST, "UsrClass.csv")) + \
-               glob.glob(os.path.join(DST, "NTUSER.csv"))
+        csvs = (glob.glob(os.path.join(files_dir, "*_UsrClass.csv")) +
+                glob.glob(os.path.join(files_dir, "*_NTUSER.csv")) +
+                glob.glob(os.path.join(files_dir, "UsrClass.csv")) +
+                glob.glob(os.path.join(files_dir, "NTUSER.csv")))
 
         if not csvs:
             return {"status": "error", "reason": f"SBECmd produced no CSVs. Exit code: {r.returncode}. Stderr: {r.stderr.strip()}", "count": 0}
 
         all_rows = []
+        seen_paths = set()
         for pattern, source_hive in (
             ("UsrClass.csv", "UsrClass"),
             ("*_UsrClass.csv", "UsrClass"),
             ("NTUSER.csv", "NTUSER"),
             ("*_NTUSER.csv", "NTUSER"),
         ):
-            for path in glob.glob(os.path.join(DST, pattern)):
+            for path in glob.glob(os.path.join(files_dir, pattern)):
+                norm_path = os.path.normcase(os.path.abspath(path))
+                if norm_path in seen_paths:
+                    continue
+                seen_paths.add(norm_path)
                 try:
                     for row in read_csv(path):
                         row["source_hive"] = source_hive
@@ -114,6 +123,10 @@ def collect():
 
 def _reporting_main():
     d = collect()
+    try:
+        os.makedirs(DST, exist_ok=True)
+    except OSError:
+        pass
     with open(os.path.join(DST, 'ShellBags_Output.json'), 'w', encoding='utf-8') as _result_stream:
         json.dump(d, _result_stream, indent=2, ensure_ascii=False)
     print(d.get("status", "error"), d.get("count", 0))
