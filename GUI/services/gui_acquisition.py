@@ -196,7 +196,7 @@ def _layout_case_root(storage_parent: Path, case: CaseRecord) -> tuple[Path, boo
 
 def _inventory_output_file(artifact: Artifact, purpose: str) -> Path:
     filename = sanitize_windows_component(
-        f"{artifact.artifact_id}_{artifact.name}_{purpose}"
+        f"{artifact.name}_{purpose}"
     )
     return Path(filename + ".json")
 
