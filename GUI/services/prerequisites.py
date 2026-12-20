@@ -8,10 +8,12 @@ from typing import Iterable
 
 from GUI.services.core import ArtifactRegistry, ServiceError
 
+
 @dataclass(frozen=True)
 class DependencyLink:
     dependent_id: str
     prerequisite_id: str
+
 
 @dataclass(frozen=True)
 class PrerequisiteAssessment:
