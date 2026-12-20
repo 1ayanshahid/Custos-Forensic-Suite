@@ -30,8 +30,12 @@ class PrerequisiteReviewDialog(QDialog):
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setSizeGripEnabled(True)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 16, 18, 14)
-        layout.setSpacing(10)
+        layout.setContentsMargins(20, 18, 20, 14)
+        layout.setSpacing(12)
+
+        heading = QLabel("Review prerequisites")
+        heading.setObjectName("sectionTitle")
+        layout.addWidget(heading)
 
         self.status_label = QLabel(blocker)
         self.status_label.setWordWrap(True)
@@ -42,14 +46,19 @@ class PrerequisiteReviewDialog(QDialog):
         self.details_text = QPlainTextEdit()
         self.details_text.setReadOnly(True)
         self.details_text.setPlainText(details)
-        headings = {"SELECTED DEPENDENTS", "REQUIRED PREREQUISITES"}
+        headings = {
+            "PREREQUISITE SUMMARY",
+            "SELECTED DEPENDENTS",
+            "REQUIRED PREREQUISITES",
+            "IMPORTANT INFORMATION",
+        }
         cursor = self.details_text.textCursor()
         block = self.details_text.document().firstBlock()
         while block.isValid():
             text = block.text().strip()
             if text:
                 block_format = QTextBlockFormat()
-                block_format.setBottomMargin(4)
+                block_format.setBottomMargin(6)
                 cursor.setPosition(block.position())
                 cursor.mergeBlockFormat(block_format)
                 if text in headings:
@@ -57,6 +66,23 @@ class PrerequisiteReviewDialog(QDialog):
                     char_format.setFontWeight(QFont.Weight.Bold)
                     cursor.select(QTextCursor.SelectionType.LineUnderCursor)
                     cursor.mergeCharFormat(char_format)
+                    cursor.clearSelection()
+                elif ": " in text and not text.startswith(("• ", "A08", "A09")):
+                    field, value = text.split(": ", 1)
+                    char_format = QTextCharFormat()
+                    char_format.setFontWeight(QFont.Weight.Bold)
+                    cursor.setPosition(block.position())
+                    cursor.setPosition(block.position() + len(field), QTextCursor.MoveMode.KeepAnchor)
+                    cursor.mergeCharFormat(char_format)
+                    cursor.clearSelection()
+                elif text.startswith("Required by:") or text.startswith("Output location:"):
+                    char_format = QTextCharFormat()
+                    char_format.setFontWeight(QFont.Weight.Bold)
+                    label = "Required by:" if text.startswith("Required by:") else "Output location:"
+                    cursor.setPosition(block.position())
+                    cursor.setPosition(block.position() + len(label), QTextCursor.MoveMode.KeepAnchor)
+                    cursor.mergeCharFormat(char_format)
+                    cursor.clearSelection()
             block = block.next()
         self.details_text.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
         self.details_text.setWordWrapMode(
@@ -73,6 +99,7 @@ class PrerequisiteReviewDialog(QDialog):
         self.collect_button = QPushButton("Collect Prerequisites")
         self.collect_button.setObjectName("btnConfirmCollectPrerequisites")
         self.collect_button.setEnabled(can_collect)
+        self.collect_button.setProperty("buttonRole", "primary")
         self.collect_button.setToolTip(
             "Collect the required jobs in the background."
             if can_collect
@@ -81,6 +108,11 @@ class PrerequisiteReviewDialog(QDialog):
         self.cancel_button = QPushButton("Cancel")
         self.cancel_button.setObjectName("btnCancelCollectPrerequisites")
         self.cancel_button.setDefault(True)
+        self.cancel_button.setProperty("buttonRole", "secondary")
+        for button in (self.collect_button, self.cancel_button):
+            button.style().unpolish(button)
+            button.style().polish(button)
+            button.update()
         self.button_box.addButton(self.collect_button, QDialogButtonBox.ButtonRole.AcceptRole)
         self.button_box.addButton(self.cancel_button, QDialogButtonBox.ButtonRole.RejectRole)
         self.collect_button.clicked.connect(self.accept)
