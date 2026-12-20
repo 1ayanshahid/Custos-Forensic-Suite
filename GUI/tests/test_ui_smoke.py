@@ -8,18 +8,20 @@ import tempfile
 import time
 import unittest
 from dataclasses import replace
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QProcess, QTimer, Qt
+from PySide6.QtCore import QPoint, QProcess, QTimer, Qt
 from PySide6.QtGui import QFont, QPalette, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QDialogButtonBox,
+    QLabel,
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
@@ -49,6 +51,7 @@ from GUI.services.case_details import load_case_details
 from GUI.services.readiness import ReadinessService
 from GUI.ui.design_tokens import DARK, GRAPHITE, LIGHT, color_for, stylesheet
 from GUI.ui.case_details_dialog import CaseDetailsDialog
+from GUI.ui.components import StatusPill, _graph_timestamp
 from GUI.ui.help_dialogs import CustosUseGuideDialog, PrerequisitePolicyDialog
 from GUI.ui.main_window import AcquisitionPlanDialog, MainWindow
 from GUI.ui.prerequisite_dialog import PrerequisiteReviewDialog
@@ -56,6 +59,60 @@ from GUI.ui.prerequisite_dialog import PrerequisiteReviewDialog
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = PROJECT_ROOT / "GUI" / "integrations" / "registry" / "artifacts.yaml"
+
+
+class MenuActionFixture:
+    def __init__(self, text: str) -> None:
+        self._text = text
+        self._data = None
+        self.checked = False
+
+    def text(self) -> str:
+        return self._text
+
+    def setCheckable(self, _checkable: bool) -> None:
+        pass
+
+    def setChecked(self, checked: bool) -> None:
+        self.checked = checked
+
+    def setData(self, data) -> None:
+        self._data = data
+
+    def data(self):
+        return self._data
+
+
+class MenuFixture:
+    selected: str | None = None
+    last_instance = None
+    last_position = None
+
+    def __init__(self, *_args) -> None:
+        self._actions: list[MenuActionFixture] = []
+        type(self).last_instance = self
+
+    def setObjectName(self, _name: str) -> None:
+        pass
+
+    def addAction(self, *args) -> MenuActionFixture:
+        action = MenuActionFixture(str(args[-1]))
+        self._actions.append(action)
+        return action
+
+    def actions(self) -> list[MenuActionFixture]:
+        return self._actions
+
+    def exec(self, *_args):
+        type(self).last_position = _args[0] if _args else None
+        return next(
+            (
+                action
+                for action in self._actions
+                if action.data() == type(self).selected or action.text() == type(self).selected
+            ),
+            None,
+        )
 
 
 class MainWindowSmokeTests(unittest.TestCase):
@@ -648,6 +705,22 @@ class MainWindowSmokeTests(unittest.TestCase):
                 window.close()
 
     def test_window_builds_all_pages_and_mapped_actions(self) -> None:
+        self.assertEqual(
+            _graph_timestamp(datetime(2026, 1, 1, 19, 0, 0, tzinfo=timezone.utc)),
+            "12:00:00 AM",
+        )
+        self.assertEqual(
+            _graph_timestamp(datetime(2026, 1, 1, 7, 0, 0, tzinfo=timezone.utc)),
+            "12:00:00 PM",
+        )
+        self.assertEqual(
+            _graph_timestamp(datetime(2026, 1, 1, 8, 25, 40, tzinfo=timezone.utc)),
+            "01:25:40 PM",
+        )
+        self.assertEqual(
+            _graph_timestamp(datetime(2026, 1, 1, 18, 59, 59, tzinfo=timezone.utc)),
+            "11:59:59 PM",
+        )
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary_path = Path(temporary_directory)
             os.environ["LOCALAPPDATA"] = str(temporary_path / "local")
@@ -674,13 +747,32 @@ class MainWindowSmokeTests(unittest.TestCase):
             )
             window._resource_timer.stop()
             try:
-                self.assertEqual(window.stack.count(), 10)
+                self.assertEqual(window.stack.count(), 11)
                 self.assertEqual(len(window.artifact_checks), 50)
-                self.assertEqual(window.sidebar_footer.text(), "Desktop Version")
-                self.assertEqual(
-                    window.sidebar_footer.alignment(),
-                    Qt.AlignmentFlag.AlignCenter,
-                )
+                self.assertEqual(window.settings_theme_button.text(), "Choose theme")
+                self.assertEqual(window.resource_interval.count(), 4)
+                self.assertFalse(any(
+                    button.text() == "Collection preferences"
+                    for button in window.pages["settings"].findChildren(QPushButton)
+                ))
+                readiness_labels = [
+                    widget.text() for widget in window.readiness_rows.findChildren(QLabel)
+                ]
+                self.assertIn("Operating system", readiness_labels)
+                self.assertIn("Evidence storage", readiness_labels)
+                self.assertNotIn("Prerequisite input routing", readiness_labels)
+                self.assertNotIn("Validation scope", readiness_labels)
+                self.assertIs(window.help_action_row.parentWidget().layout().itemAt(1).widget(),
+                              window.help_action_row)
+                about_labels = [
+                    widget.text() for widget in window.pages["about"].findChildren(QLabel)
+                ]
+                self.assertIn("05", about_labels)
+                self.assertNotIn("Project", about_labels)
+                self.assertIs(window.collapse_button.parentWidget(), window.sidebar_footer)
+                self.assertIs(window.nav_buttons["about"].parentWidget(), window.sidebar_footer)
+                self.assertFalse(window.sidebar_footer.isVisible())
+                self.assertIn("about", window.pages)
                 window.show()
                 window.navigate("acquisition")
                 self.application.processEvents()
@@ -728,10 +820,8 @@ class MainWindowSmokeTests(unittest.TestCase):
                 window.acquisition.profiles.clear_custom()
                 window._profile_changed("Custom")
                 self.application.processEvents()
-                self.assertEqual(
-                    summary.toPlainText(),
-                    "Select artifacts and click Review Plan.",
-                )
+                self.assertFalse(window.acquisition_plan_panel.isVisible())
+                self.assertEqual(summary.toPlainText(), "Select artifacts and click Review Plan.")
                 self.assertLess(summary.minimumHeight(), 120)
                 for profile in ("Quick", "Standard", "Custom"):
                     window.profile_combo.setCurrentText(profile)
@@ -756,7 +846,11 @@ class MainWindowSmokeTests(unittest.TestCase):
                         f"Output: {long_path}",
                     ]
                 )
+                self.assertTrue(window.collect_prerequisite_button.isHidden())
+                window.acquisition.profiles.set_custom("A10", True)
+                window._profile_changed("Custom")
                 summary.setPlainText(long_summary)
+                window.acquisition_plan_panel.show()
                 self.application.processEvents()
                 self.assertEqual(summary.toPlainText(), long_summary)
                 self.assertGreater(summary.verticalScrollBar().maximum(), 0)
@@ -764,7 +858,7 @@ class MainWindowSmokeTests(unittest.TestCase):
                     summary.textInteractionFlags()
                     & Qt.TextInteractionFlag.TextSelectableByMouse
                 )
-                self.assertEqual(window.review_plan_button.text(), "Review Plan")
+                self.assertEqual(window.review_plan_button.text(), "Review plan")
                 self.assertEqual(window.collect_prerequisite_button.text(), "Collect Prerequisite Artifacts")
                 self.assertEqual(window.start_acquisition_button.text(), "Start Acquisition")
                 self.assertTrue(window.review_plan_button.isVisible())
@@ -773,17 +867,23 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.assertFalse(window.prerequisite_status.isVisible())
                 self.assertFalse(window.acquisition_start_reason.isVisible())
                 select_all_y = window.select_all_button.mapTo(
-                    window.acquisition_plan_panel,
+                    window.pages["acquisition"],
                     window.select_all_button.rect().topLeft(),
                 ).y()
                 clear_y = window.clear_selection_button.mapTo(
-                    window.acquisition_plan_panel,
+                    window.pages["acquisition"],
                     window.clear_selection_button.rect().topLeft(),
                 ).y()
+                self.assertEqual(select_all_y, clear_y)
                 review_y = window.review_plan_button.mapTo(
-                    window.acquisition_plan_panel,
+                    window.pages["acquisition"],
                     window.review_plan_button.rect().topLeft(),
                 ).y()
+                self.assertTrue(window.review_plan_button.isVisible())
+                self.assertTrue(window.select_all_button.isVisible())
+                self.assertTrue(window.clear_selection_button.isVisible())
+                self.assertTrue(window.collect_prerequisite_button.isVisible())
+                self.assertTrue(window.start_acquisition_button.isVisible())
                 prerequisite_y = window.collect_prerequisite_button.mapTo(
                     window.acquisition_plan_panel,
                     window.collect_prerequisite_button.rect().topLeft(),
@@ -792,10 +892,10 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.acquisition_plan_panel,
                     window.start_acquisition_button.rect().topLeft(),
                 ).y()
-                self.assertEqual(select_all_y, clear_y)
-                self.assertLess(select_all_y, review_y)
                 self.assertLess(review_y, prerequisite_y)
                 self.assertLess(prerequisite_y, start_y)
+                acquisition_scroll = window.pages["acquisition"].findChild(QScrollArea)
+                self.assertIsNotNone(acquisition_scroll)
                 for button in (
                     window.select_all_button,
                     window.clear_selection_button,
@@ -803,17 +903,13 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.collect_prerequisite_button,
                     window.start_acquisition_button,
                 ):
-                    top = button.mapTo(
-                        window.acquisition_plan_panel,
-                        button.rect().topLeft(),
-                    )
-                    bottom = button.mapTo(
-                        window.acquisition_plan_panel,
-                        button.rect().bottomRight(),
-                    )
+                    acquisition_scroll.ensureWidgetVisible(button, 4, 4)
+                    self.application.processEvents()
+                    top = button.mapTo(acquisition_scroll.viewport(), button.rect().topLeft())
+                    bottom = button.mapTo(acquisition_scroll.viewport(), button.rect().bottomRight())
                     self.assertGreaterEqual(top.y(), 0)
-                    self.assertLessEqual(bottom.y(), window.acquisition_plan_panel.height())
-                for theme in ("Light", "Dark", "Graphite"):
+                    self.assertLessEqual(bottom.y(), acquisition_scroll.viewport().height())
+                for theme in ("Light", "Dark", "Ember Glass"):
                     window.theme_combo.setCurrentText(theme)
                     self.application.processEvents()
                     self.assertTrue(summary.isVisible())
@@ -829,17 +925,13 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.collect_prerequisite_button,
                     window.start_acquisition_button,
                 ):
-                    top = button.mapTo(
-                        window.acquisition_plan_panel,
-                        button.rect().topLeft(),
-                    )
-                    bottom = button.mapTo(
-                        window.acquisition_plan_panel,
-                        button.rect().bottomRight(),
-                    )
+                    acquisition_scroll.ensureWidgetVisible(button, 4, 4)
+                    self.application.processEvents()
+                    top = button.mapTo(acquisition_scroll.viewport(), button.rect().topLeft())
+                    bottom = button.mapTo(acquisition_scroll.viewport(), button.rect().bottomRight())
                     self.assertTrue(button.isVisible())
                     self.assertGreaterEqual(top.y(), 0)
-                    self.assertLessEqual(bottom.y(), window.acquisition_plan_panel.height())
+                    self.assertLessEqual(bottom.y(), acquisition_scroll.viewport().height())
                 self.assertEqual(
                     window.findChildren(QPushButton, "btnStartAcquisition"),
                     [window.start_acquisition_button],
@@ -863,7 +955,8 @@ class MainWindowSmokeTests(unittest.TestCase):
                         "btnSettingsPrerequisitePolicy",
                     }.issubset(documented_names)
                 )
-                self.assertFalse(window.findChild(QPushButton, "btnFullProfile").isEnabled())
+                self.assertIsNone(window.findChild(QPushButton, "btnFullProfile"))
+                self.assertEqual(set(window.profile_buttons), {"Quick", "Standard", "Custom"})
                 window.profile_combo.setCurrentText("Quick")
                 self.application.processEvents()
                 self.assertEqual(
@@ -886,10 +979,10 @@ class MainWindowSmokeTests(unittest.TestCase):
                     for row, artifact in enumerate(registry.artifacts)
                     if artifact.artifact_id == "A10"
                 )
-                self.assertTrue(window.artifact_table.cellWidget(a10_row, 4).wordWrap())
+                self.assertTrue(window.artifact_table.cellWidget(a10_row, 3).wordWrap())
                 self.assertIn(
                     "Required prerequisite A08 has not been collected and validated",
-                    window.artifact_table.cellWidget(a10_row, 4).toolTip(),
+                    window.artifact_table.cellWidget(a10_row, 3).toolTip(),
                 )
 
                 window.profile_combo.setCurrentText("Quick")
@@ -969,8 +1062,12 @@ class MainWindowSmokeTests(unittest.TestCase):
 
                 snapshot = load_case_details(database, window.case_service, case.case_id)
                 details_dialog = CaseDetailsDialog(window, snapshot)
-                self.assertIn("Examiner entered in case metadata: GUI test", details_dialog.details_text.toPlainText())
-                self.assertIn("Acquisition runs: 0", details_dialog.details_text.toPlainText())
+                visible_case_details = "\n".join(
+                    item.text() for item in details_dialog.findChildren(QLabel)
+                )
+                self.assertIn("Examiner entered in case metadata", visible_case_details)
+                self.assertIn("GUI test", visible_case_details)
+                self.assertEqual(details_dialog.run_count_label.text(), "Acquisition runs: 0")
                 missing_output_dialog = CaseDetailsDialog(
                     window,
                     replace(snapshot, output_available=False),
@@ -984,15 +1081,22 @@ class MainWindowSmokeTests(unittest.TestCase):
                 long_case_details = "\n".join(
                     f"Recorded path: {long_case_path}" for _ in range(60)
                 )
-                details_dialog.details_text.setPlainText(long_case_details)
-                details_dialog.show()
+                long_snapshot = replace(
+                    snapshot,
+                    case=replace(snapshot.case, description=long_case_details),
+                )
+                long_details_dialog = CaseDetailsDialog(window, long_snapshot)
+                long_details_dialog.show()
                 self.application.processEvents()
-                self.assertGreater(details_dialog.details_text.verticalScrollBar().maximum(), 0)
+                self.assertGreater(
+                    long_details_dialog.details_scroll.verticalScrollBar().maximum(), 0
+                )
                 self.assertEqual(
-                    details_dialog.details_text.horizontalScrollBarPolicy(),
+                    long_details_dialog.details_scroll.horizontalScrollBarPolicy(),
                     Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
                 )
                 details_dialog.close()
+                long_details_dialog.close()
                 guide_dialog = CustosUseGuideDialog(window)
                 policy_dialog = PrerequisitePolicyDialog(window)
                 self.assertTrue(guide_dialog.content_text.isReadOnly())
@@ -1037,29 +1141,36 @@ class MainWindowSmokeTests(unittest.TestCase):
                 guide_dialog.close()
                 policy_dialog.close()
                 window._set_active_case(None)
-                case_label = f"{case.name} · {case.reference} [{case.case_id[:8]}]"
-                with (
-                    patch(
-                        "GUI.ui.main_window.QInputDialog.getItem",
-                        return_value=(case_label, True),
-                    ),
-                    patch("GUI.ui.main_window.CaseDetailsDialog") as closed_details,
-                ):
-                    closed_details.return_value.action = "close"
-                    closed_details.return_value.exec.return_value = QDialog.DialogCode.Rejected
-                    window._open_case_selector()
-                    self.assertIsNone(window.active_case)
-                with (
-                    patch(
-                        "GUI.ui.main_window.QInputDialog.getItem",
-                        return_value=(case_label, True),
-                    ),
-                    patch("GUI.ui.main_window.CaseDetailsDialog") as opened_details,
-                ):
-                    opened_details.return_value.action = "open"
-                    opened_details.return_value.exec.return_value = QDialog.DialogCode.Accepted
-                    window._open_case_selector()
-                    self.assertEqual(window.active_case.case_id, case.case_id)
+
+                def select_without_opening():
+                    dialog = QApplication.activeModalWidget()
+                    if dialog and dialog.objectName() == "caseSelectionDialog":
+                        dialog.search_edit.setText(case.reference.casefold())
+                        dialog.case_list.setCurrentRow(0)
+                        dialog.reject()
+
+                QTimer.singleShot(0, select_without_opening)
+                window._open_case_selector()
+                self.assertIsNone(window.active_case)
+
+                def choose_case_from_dialog():
+                    dialog = QApplication.activeModalWidget()
+                    if dialog and dialog.objectName() == "caseSelectionDialog":
+                        dialog.search_edit.setText(case.reference.casefold())
+                        dialog.open_button.click()
+
+                QTimer.singleShot(0, choose_case_from_dialog)
+                window._open_case_selector()
+                self.assertEqual(window.active_case.case_id, case.case_id)
+
+                def cancel_case_dialog():
+                    dialog = QApplication.activeModalWidget()
+                    if dialog and dialog.objectName() == "caseSelectionDialog":
+                        QTest.keyClick(dialog.search_edit, Qt.Key.Key_Escape)
+
+                QTimer.singleShot(0, cancel_case_dialog)
+                window._open_case_selector()
+                self.assertEqual(window.active_case.case_id, case.case_id)
                 window.profile_combo.setCurrentText("Quick")
 
                 for profile, custom_ids, expected_selected in (
@@ -1146,7 +1257,8 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.assertTrue(window.cancel_run_button.isEnabled())
 
                 window._sample_resources()
-                self.assertEqual(window._resource_samples["cpu"].maxlen, 90)
+                # 90 seconds at V3.7's fastest 500 ms interval, including both endpoints.
+                self.assertGreaterEqual(window._resource_samples["cpu"].maxlen, 181)
                 self.assertEqual(len(window._resource_samples["cpu"]), 1)
                 self.assertGreater(window.monitor_charts["cpu"].series.count(), 0)
                 self.assertGreater(window.monitor_charts["disk"].series.count(), 0)
@@ -1159,17 +1271,52 @@ class MainWindowSmokeTests(unittest.TestCase):
                 window.catalogue_search.setText("A02")
                 window.catalogue_table.setCurrentCell(1, 0)
                 window._show_catalogue_details()
+                self.assertEqual(window.catalogue_detail_status.text(), "Unchecked")
                 artifact_description = window.catalogue_detail_description.toPlainText()
-                self.assertIn("What it collects:", artifact_description)
+                self.assertIn("What it collects", artifact_description)
                 self.assertIn("Windows Toolhelp", artifact_description)
                 self.assertIn("system threads", artifact_description)
                 self.assertNotIn("primary_kind", artifact_description)
-                self.assertLess(window.catalogue_detail_description.height(), 160)
-                for heading in ("What it collects:", "Source:", "Output:", "Requirements:"):
+                self.assertLessEqual(window.catalogue_detail_description.height(), 160)
+                for heading in ("What it collects", "Source", "Output", "Requirements"):
                     cursor = window.catalogue_detail_description.document().find(heading)
                     self.assertFalse(cursor.isNull())
-                    self.assertEqual(cursor.charFormat().fontWeight(), QFont.Weight.Bold)
-                self.assertIn("primary_kind", window.catalogue_technical_text.toPlainText())
+                    self.assertEqual(cursor.charFormat().fontWeight(), QFont.Weight.DemiBold)
+                technical_text = window.catalogue_technical_text.toPlainText()
+                self.assertNotIn("Registered output contract", technical_text)
+                self.assertNotIn("primary_kind", technical_text)
+                self.assertIn("Collection source", technical_text)
+                self.assertTrue(window.catalogue_technical_text.isReadOnly())
+                self.assertEqual(
+                    window.catalogue_technical_text.horizontalScrollBarPolicy(),
+                    Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+                )
+
+                def close_artifact_details():
+                    dialog = QApplication.activeModalWidget()
+                    if dialog is window.catalogue_details:
+                        dialog.reject()
+
+                artifact_check_before_review = window._artifact_check_status["A02"]
+                QTimer.singleShot(0, close_artifact_details)
+                window._inspect_artifact()
+                self.assertEqual(
+                    window.catalogue_table.cellWidget(1, 3).text(),
+                    "Checked",
+                )
+                self.assertIn("does not certify technical validation",
+                              window.catalogue_table.cellWidget(1, 3).toolTip())
+                output_description = window.output_info.toPlainText()
+                self.assertIn("RUN-{run-id}", output_description)
+                self.assertIn("Collection report", output_description)
+                self.assertIn("Integrity report", output_description)
+                self.assertNotIn("Registered contract:", output_description)
+                self.assertNotIn("Destination interface:", output_description)
+                self.assertTrue(window.output_info.isReadOnly())
+                self.assertEqual(
+                    window._artifact_check_status["A02"],
+                    artifact_check_before_review,
+                )
                 window.catalogue_search.clear()
                 window.navigate("dashboard")
                 window.refresh_activity_timeline()
@@ -1184,7 +1331,7 @@ class MainWindowSmokeTests(unittest.TestCase):
                         [page],
                     )
                 self.assertTrue(window.nav_buttons["dashboard"].isCheckable())
-                self.assertFalse(window.full_profile_button.isEnabled())
+                self.assertEqual(set(window.profile_buttons), {"Quick", "Standard", "Custom"})
                 stack_layout = window.stack.layout()
                 self.assertIsInstance(stack_layout, QStackedLayout)
                 assert isinstance(stack_layout, QStackedLayout)
@@ -1198,6 +1345,10 @@ class MainWindowSmokeTests(unittest.TestCase):
                         [page],
                     )
                 window.refresh_output_cases()
+                # Complete the explicit refresh before testing that navigation reuses it.
+                self.assertTrue(window._reader.pool.waitForDone(5000))
+                self.application.processEvents()
+                self.assertIsNotNone(window._listing_key)
                 with patch.object(
                     window.output_discovery,
                     "list_files",
@@ -1217,13 +1368,13 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.assertEqual(window.dashboard_charts["cpu"].series.count(), dashboard_samples)
                 window.resize(1100, 700)
                 window.toggle_sidebar()
-                self.assertEqual(window.sidebar.width(), 70)
+                self.assertEqual(window.sidebar.width(), 66)
                 self.assertEqual(window.collapse_button.toolTip(), "Expand sidebar")
                 self.assertEqual(window.collapse_button.accessibleName(), "Expand sidebar")
                 self.assertFalse(window.collapse_button.icon().isNull())
-                self.assertFalse(window.sidebar_footer.isVisible())
+                self.assertTrue(window.sidebar_footer.isVisible())
                 window.toggle_sidebar()
-                self.assertEqual(window.sidebar.width(), 238)
+                self.assertEqual(window.sidebar.width(), 218)
                 self.assertEqual(window.collapse_button.toolTip(), "Collapse sidebar")
                 self.assertEqual(window.collapse_button.accessibleName(), "Collapse sidebar")
                 self.assertTrue(window.sidebar_footer.isVisible())
@@ -1241,83 +1392,91 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.assertEqual(window.theme_combo.count(), 3)
                 self.assertEqual(
                     [window.theme_combo.itemText(index) for index in range(window.theme_combo.count())],
-                    ["Light", "Dark", "Graphite"],
+                    ["Light", "Dark", "Ember Glass"],
                 )
-                self.assertEqual(window.theme_button.text(), "Switch to Graphite")
+                self.assertEqual(window.theme_button.text(), "Dark")
 
-                window.theme_combo.setCurrentText("Light")
+                window.set_theme("Light")
                 self.assertEqual(preferences.get("theme"), "light")
-                self.assertEqual(window.theme_button.text(), "Switch to Dark")
-                window.theme_button.click()
+                self.assertEqual(window.theme_button.text(), "Light")
+                MenuFixture.selected = "Light"
+                with patch("GUI.ui.main_window.QMenu", MenuFixture):
+                    window.settings_theme_button.click()
+                self.assertEqual(
+                    MenuFixture.last_position,
+                    window.settings_theme_button.mapToGlobal(
+                        QPoint(0, window.settings_theme_button.height())
+                    ),
+                )
+                MenuFixture.selected = "Dark"
+                with patch("GUI.ui.main_window.QMenu", MenuFixture):
+                    window.theme_button.click()
+                theme_menu = MenuFixture.last_instance
+                self.assertIsNotNone(theme_menu)
+                self.assertEqual(
+                    [item.text() for item in theme_menu.actions()],
+                    ["Light", "Dark", "Ember Glass"],
+                )
                 self.assertEqual(preferences.get("theme"), "dark")
                 self.assertEqual(window.theme_combo.currentText(), "Dark")
-                self.assertEqual(window.theme_button.text(), "Switch to Graphite")
-                window.theme_button.click()
+                self.assertTrue(theme_menu.actions()[0].checked)
+                self.assertFalse(theme_menu.actions()[1].checked)
+                self.assertEqual(window.theme_button.text(), "Dark")
+                window.set_theme("Ember Glass")
                 self.assertEqual(preferences.get("theme"), "graphite")
-                self.assertEqual(window.theme_combo.currentText(), "Graphite")
-                self.assertEqual(window.theme_button.text(), "Switch to Light")
-                window.theme_button.click()
-                self.assertEqual(preferences.get("theme"), "light")
-                self.assertEqual(window.theme_combo.currentText(), "Light")
-                self.assertEqual(window.theme_button.text(), "Switch to Dark")
-                window.theme_combo.setCurrentText("Dark")
-                self.assertEqual(window.theme_button.text(), "Switch to Graphite")
-                window.theme_combo.setCurrentText("Graphite")
-                self.assertEqual(window.theme_button.text(), "Switch to Light")
-                window.theme_button.click()
-                self.assertEqual(preferences.get("theme"), "light")
-                self.assertEqual(window.theme_combo.currentText(), "Light")
-                self.assertEqual(window.theme_button.text(), "Switch to Dark")
-                self.assertEqual(window._palette.background, "#F1F5FA")
+                self.assertEqual(window.theme_combo.currentText(), "Ember Glass")
+                self.assertEqual(window.theme_button.text(), "Ember Glass")
+                window.set_theme("Light")
+                self.assertEqual(window._palette.background, "#F3F6FB")
                 self.assertEqual(window._palette.sidebar, "#FFFFFF")
-                self.assertEqual(window._palette.raised, "#E8EFF7")
+                self.assertEqual(window._palette.raised, "#F6F8FC")
                 self.assertEqual(window._palette.surface, "#FFFFFF")
-                self.assertEqual(window._palette.accent, "#0F766E")
-                self.assertEqual(window._palette.info, "#1D4ED8")
-                self.assertEqual(window._palette.purple, "#6D28D9")
-                self.assertEqual(window._palette.amber, "#92400E")
-                self.assertEqual(window._palette.success, "#166534")
-                self.assertEqual(window._palette.error, "#BE123C")
-                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#1d4ed8")
+                self.assertEqual(window._palette.accent, "#245ADB")
+                self.assertEqual(window._palette.info, "#245ADB")
+                self.assertEqual(window._palette.purple, "#7543CF")
+                self.assertEqual(window._palette.amber, "#8A5A13")
+                self.assertEqual(window._palette.success, "#078474")
+                self.assertEqual(window._palette.error, "#C74752")
+                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#245adb")
                 self.assertEqual(
                     window.dashboard_charts["memory"].series.pen().color().name(),
-                    "#6d28d9",
+                    "#078474",
                 )
-                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#92400e")
+                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#7543cf")
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Window).name(),
-                    "#f1f5fa",
+                    "#f3f6fb",
                 )
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Base).name(),
-                    "#ffffff",
+                    "#f6f8fc",
                 )
 
-                window.theme_combo.setCurrentText("Graphite")
+                window.set_theme("Ember Glass")
                 self.assertEqual(preferences.get("theme"), "graphite")
                 self.assertEqual(window._palette, GRAPHITE)
-                self.assertEqual(window._palette.background, "#292825")
-                self.assertEqual(window._palette.sidebar, "#302F2C")
-                self.assertEqual(window._palette.content_background, "#34332F")
-                self.assertEqual(window._palette.surface, "#403F3B")
-                self.assertEqual(window._palette.raised, "#494843")
-                self.assertEqual(window._palette.input_background, "#373632")
-                self.assertEqual(window._palette.border, "#5B5952")
-                self.assertEqual(window._palette.accent, "#F4774F")
-                self.assertEqual(window._palette.focus, "#FFB547")
-                self.assertEqual(window._palette.cpu, "#FFB547")
-                self.assertEqual(window._palette.memory, "#64CD70")
-                self.assertEqual(window._palette.storage, "#F4774F")
-                self.assertEqual(window._palette.success, "#64CD70")
-                self.assertEqual(window._palette.warning, "#FFB547")
-                self.assertEqual(window._palette.error, "#F08080")
+                self.assertEqual(window._palette.background, "#302C2C")
+                self.assertEqual(window._palette.sidebar, "#2B2929")
+                self.assertEqual(window._palette.content_background, "#34312F")
+                self.assertEqual(window._palette.surface, "#393635")
+                self.assertEqual(window._palette.raised, "#4A4543")
+                self.assertEqual(window._palette.input_background, "#4A4543")
+                self.assertEqual(window._palette.border, "#655C56")
+                self.assertEqual(window._palette.accent, "#FF916C")
+                self.assertEqual(window._palette.focus, "#FFB39A")
+                self.assertEqual(window._palette.cpu, "#FFAB80")
+                self.assertEqual(window._palette.memory, "#70E0BA")
+                self.assertEqual(window._palette.storage, "#F7CD74")
+                self.assertEqual(window._palette.success, "#70E0BA")
+                self.assertEqual(window._palette.warning, "#F7CD74")
+                self.assertEqual(window._palette.error, "#FF9A8D")
                 graphite_stylesheet = stylesheet("graphite")
                 self.assertIn(
-                    "QPushButton:disabled {\n            background: #383733;",
+                    "QPushButton:disabled {\n            background: #393635;",
                     graphite_stylesheet,
                 )
                 self.assertIn(
-                    'QPushButton[buttonRole="primary"]:disabled {\n            background: #383733;',
+                    'QPushButton[buttonRole="primary"]:disabled {\n            background: #393635;',
                     graphite_stylesheet,
                 )
                 self.assertIn(
@@ -1325,68 +1484,68 @@ class MainWindowSmokeTests(unittest.TestCase):
                     stylesheet("light"),
                 )
                 self.assertIn(
-                    'QPushButton[buttonRole="primary"]:disabled {\n            background: #E8EFF7;',
+                    'QPushButton[buttonRole="primary"]:disabled {\n            background: #F6F8FC;',
                     stylesheet("light"),
                 )
                 self.assertIn(
-                    "QPushButton:focus {\n            border-color: #FFB547;",
+                    "QPushButton:focus {\n            border-color: #FFB39A;",
                     graphite_stylesheet,
                 )
-                self.assertNotIn("QPushButton:focus", stylesheet("light"))
-                self.assertNotIn("QPushButton:focus", stylesheet("dark"))
+                self.assertIn("QPushButton:focus", stylesheet("light"))
+                self.assertIn("QPushButton:focus", stylesheet("dark"))
                 self.assertIn(
-                    "QPlainTextEdit QWidget#qt_scrollarea_viewport {\n            background: #373632;",
+                    "QPlainTextEdit QWidget#qt_scrollarea_viewport {\n            background: #4A4543;",
                     graphite_stylesheet,
                 )
                 self.assertIn(
-                    "QPlainTextEdit:disabled QWidget#qt_scrollarea_viewport {\n            background: #383733;",
+                    "QPlainTextEdit:disabled QWidget#qt_scrollarea_viewport {\n            background: #393635;",
                     graphite_stylesheet,
                 )
-                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#ffb547")
-                self.assertEqual(window.dashboard_charts["memory"].series.pen().color().name(), "#64cd70")
-                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#f4774f")
+                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#ffab80")
+                self.assertEqual(window.dashboard_charts["memory"].series.pen().color().name(), "#70e0ba")
+                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#f7cd74")
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Window).name(),
-                    "#292825",
+                    "#302c2c",
                 )
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Base).name(),
-                    "#373632",
+                    "#4a4543",
                 )
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Base).name(),
-                    "#383733",
+                    "#393635",
                 )
 
-                window.theme_combo.setCurrentText("Dark")
+                window.set_theme("Dark")
                 self.assertEqual(preferences.get("theme"), "dark")
-                self.assertEqual(window._palette.background, "#0B1220")
-                self.assertEqual(window._palette.sidebar, "#101A2B")
-                self.assertEqual(window._palette.surface, "#162338")
-                self.assertEqual(window._palette.raised, "#1D2E45")
-                self.assertEqual(window._palette.accent, "#2DD4BF")
-                self.assertEqual(window._palette.info, "#60A5FA")
-                self.assertEqual(window._palette.purple, "#A78BFA")
-                self.assertEqual(window._palette.amber, "#FBBF24")
-                self.assertEqual(window._palette.success, "#4ADE80")
-                self.assertEqual(window._palette.error, "#FB7185")
-                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#60a5fa")
+                self.assertEqual(window._palette.background, "#101827")
+                self.assertEqual(window._palette.sidebar, "#101827")
+                self.assertEqual(window._palette.surface, "#192438")
+                self.assertEqual(window._palette.raised, "#233149")
+                self.assertEqual(window._palette.accent, "#245ADB")
+                self.assertEqual(window._palette.info, "#76BCFF")
+                self.assertEqual(window._palette.purple, "#C5A1FF")
+                self.assertEqual(window._palette.amber, "#F7CD74")
+                self.assertEqual(window._palette.success, "#41D2BC")
+                self.assertEqual(window._palette.error, "#FF8B83")
+                self.assertEqual(window.dashboard_charts["cpu"].series.pen().color().name(), "#71afff")
                 self.assertEqual(
                     window.dashboard_charts["memory"].series.pen().color().name(),
-                    "#a78bfa",
+                    "#41d2bc",
                 )
-                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#fbbf24")
+                self.assertEqual(window.dashboard_charts["disk"].series.pen().color().name(), "#c5a1ff")
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Window).name(),
-                    "#0b1220",
+                    "#101827",
                 )
                 self.assertEqual(
                     self.application.palette().color(QPalette.ColorRole.Base).name(),
-                    "#162338",
+                    "#233149",
                 )
-                window.theme_combo.setCurrentText("Graphite")
+                window.set_theme("Ember Glass")
                 self.assertEqual(preferences.get("theme"), "graphite")
-                self.assertEqual(window.theme_combo.currentText(), "Graphite")
+                self.assertEqual(window.theme_combo.currentText(), "Ember Glass")
                 self.assertIs(window.active_case, case_before_theme_change)
                 self.assertEqual(
                     {
@@ -1413,14 +1572,14 @@ class MainWindowSmokeTests(unittest.TestCase):
                 )
                 try:
                     self.assertEqual(preferences.get("theme"), "graphite")
-                    self.assertEqual(restarted_window.theme_combo.currentText(), "Graphite")
-                    self.assertEqual(restarted_window.theme_button.text(), "Switch to Light")
+                    self.assertEqual(restarted_window.theme_combo.currentText(), "Ember Glass")
+                    self.assertEqual(restarted_window.theme_button.text(), "Ember Glass")
                 finally:
                     restarted_window.close()
-                self.assertEqual(color_for(DARK, "memory"), "#A78BFA")
-                self.assertEqual(color_for(LIGHT, "storage"), "#92400E")
-                self.assertEqual(color_for(GRAPHITE, "cpu"), "#FFB547")
-                self.assertEqual(color_for(window._palette, "success"), "#64CD70")
+                self.assertEqual(color_for(DARK, "memory"), "#41D2BC")
+                self.assertEqual(color_for(LIGHT, "storage"), "#7543CF")
+                self.assertEqual(color_for(GRAPHITE, "cpu"), "#FFAB80")
+                self.assertEqual(color_for(window._palette, "success"), "#70E0BA")
             finally:
                 window.close()
 
@@ -1471,18 +1630,18 @@ class MainWindowSmokeTests(unittest.TestCase):
 
                 def row_status(artifact_id: str) -> str:
                     row = window._artifact_table_rows[artifact_id]
-                    badge = window.artifact_table.cellWidget(row, 4)
-                    return badge.text()
+                    badge = window.artifact_table.cellWidget(row, 3)
+                    return badge.property("checkStatus")
 
-                self.assertEqual(window.artifact_table.horizontalHeaderItem(4).text(), "Check Status")
-                self.assertEqual(window.catalogue_table.horizontalHeaderItem(3).text(), "Check Status")
+                self.assertEqual(window.artifact_table.horizontalHeaderItem(3).text(), "Plan status")
+                self.assertEqual(window.catalogue_table.horizontalHeaderItem(3).text(), "Readiness")
                 self.assertEqual(row_status("A08"), "Not checked")
                 self.assertEqual(row_status("A10"), "Not checked")
                 self.assertEqual(
                     window.catalogue_table.cellWidget(
                         window._artifact_table_rows["A10"], 3
                     ).text(),
-                    "Not checked",
+                    "Pending",
                 )
 
                 observed_states: dict[str, str] = {}
@@ -1761,6 +1920,113 @@ class MainWindowSmokeTests(unittest.TestCase):
             finally:
                 window.close()
 
+    def test_status_pill_reserves_readable_padding_for_full_status_text(self) -> None:
+        badge = StatusPill("Partial results", "warning")
+        metrics = badge.fontMetrics()
+        self.assertGreaterEqual(
+            badge.sizeHint().width(),
+            metrics.horizontalAdvance("Partial results") + 28,
+        )
+        self.assertGreaterEqual(badge.sizeHint().height(), 32)
+        self.assertEqual(badge.sizePolicy().horizontalPolicy(), QSizePolicy.Policy.Fixed)
+        badge.set_status("Successful", "ready")
+        self.assertGreaterEqual(
+            badge.sizeHint().width(),
+            metrics.horizontalAdvance("Successful") + 28,
+        )
+        badge.show()
+        self.application.processEvents()
+        self.assertTrue(badge.isVisible())
+        badge.close()
+
+    def test_output_browser_tracks_active_case_and_explicit_historical_browse(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            storage_parent = temporary_path / "cases"
+            storage_parent.mkdir()
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            preferences = PreferenceService(database)
+            preferences.set("storage_parent", str(storage_parent))
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                preferences,
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                cases = []
+                for index in range(3):
+                    case = window.case_service.create(
+                        f"Output context {index}",
+                        f"OUT-{index}",
+                        "GUI test",
+                        "",
+                        storage_parent,
+                    )
+                    cases.append(
+                        finalize_new_case_layout(
+                            case,
+                            storage_parent,
+                            database,
+                            audit,
+                            window.case_service,
+                        )
+                    )
+
+                window._set_active_case(cases[0])
+                self.assertEqual(window.output_case_combo.currentData(), cases[0].case_id)
+                window._set_active_case(cases[1])
+                self.assertEqual(window.output_case_combo.currentData(), cases[1].case_id)
+
+                window.output_case_combo.setCurrentIndex(
+                    window.output_case_combo.findData(cases[0].case_id)
+                )
+                window._output_case_activated()
+                self.assertTrue(window._output_context_pinned)
+                window._set_active_case(cases[2])
+                self.assertEqual(window.output_case_combo.currentData(), cases[0].case_id)
+
+                window.output_case_combo.setCurrentIndex(
+                    window.output_case_combo.findData(cases[2].case_id)
+                )
+                window._output_case_activated()
+                self.assertFalse(window._output_context_pinned)
+                window._set_active_case(cases[1])
+                self.assertEqual(window.output_case_combo.currentData(), cases[1].case_id)
+                self.assertEqual(window.output_run_combo.count(), 0)
+                self.assertEqual(
+                    window.outputs_empty.title_label.text(),
+                    "No acquisitions recorded for this case",
+                )
+                missing_run_path = temporary_path / "historical" / "RUN-missing"
+                missing_directory = window.output_discovery.list_files(missing_run_path)
+                window._listing_key = (cases[1].case_id, "fixture-run")
+                window._listing_summary = "Run status: Partial."
+                window._outputs_ready(missing_directory, "")
+                self.assertEqual(window.output_table.rowCount(), 1)
+                self.assertEqual(window.output_table.item(0, 0).text(), "—")
+                self.assertEqual(
+                    window.output_table.item(0, 4).text(),
+                    "Recorded directory unavailable",
+                )
+                self.assertEqual(
+                    window.output_record_details.fields[1][2].text(),
+                    "Recorded output directory",
+                )
+            finally:
+                window.close()
+
     def test_monitor_reports_failed_run_and_reason(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary_path = Path(temporary_directory)
@@ -1894,6 +2160,47 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.monitor_run_badge.property("badgeTone"),
                     "warning",
                 )
+                window.navigate("dashboard")
+                window._update_dashboard_metrics()
+                self.application.processEvents()
+                self.assertEqual(window.dashboard_latest_summary.text(), "Custom")
+                self.assertEqual(window.dashboard_total.text(), "2")
+                self.assertTrue(window.dashboard_duration.text())
+                info_labels = [
+                    widget.text()
+                    for widget in window.dashboard_acquisition_info.findChildren(QLabel)
+                ]
+                self.assertEqual(
+                    info_labels,
+                    [
+                        "Acquisition profile",
+                        "Custom",
+                        "Duration",
+                        window.dashboard_duration.text(),
+                        "Total artifacts",
+                        "2",
+                    ],
+                )
+                chart_size = window.dashboard_outcome_chart.size()
+                chart_counts = dict(window.dashboard_outcome_chart._counts)
+                for theme in ("Light", "Dark", "Ember Glass"):
+                    window.set_theme(theme)
+                    self.application.processEvents()
+                    self.assertEqual(window.dashboard_latest_summary.text(), "Custom")
+                    self.assertEqual(window.dashboard_total.text(), "2")
+                    self.assertEqual(window.dashboard_outcome_chart.size(), chart_size)
+                    self.assertEqual(window.dashboard_outcome_chart._counts, chart_counts)
+                for collapsed in (False, True):
+                    if window._sidebar_collapsed != collapsed:
+                        window.toggle_sidebar()
+                    window.resize(640, 540)
+                    self.application.processEvents()
+                    self.assertEqual(window.dashboard_latest_summary.text(), "Custom")
+                    self.assertEqual(window.dashboard_total.text(), "2")
+                    self.assertGreater(
+                        window.dashboard_latest_summary.width(),
+                        0,
+                    )
             finally:
                 window.close()
 
