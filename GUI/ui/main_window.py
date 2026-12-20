@@ -3,20 +3,21 @@ from __future__ import annotations
 import json
 import html
 import logging
-import math
 import os
 import sqlite3
 from collections import deque
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import psutil
 from PySide6.QtCore import (
-    QEasingCurve,
+    QEvent,
     QProcess,
     QProcessEnvironment,
     QPropertyAnimation,
+    QPoint,
+    QRect,
     QSize,
     QTimer,
     Qt,
@@ -24,50 +25,44 @@ from PySide6.QtCore import (
 )
 from PySide6.QtGui import (
     QDesktopServices,
-    QFont,
+    QIcon,
     QKeySequence,
+    QPainter,
+    QPixmap,
     QShortcut,
-    QTextCharFormat,
+    QTextCursor,
     QTextOption,
 )
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication,
-    QAbstractItemView,
+    QBoxLayout,
     QCheckBox,
-    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFileDialog,
     QFormLayout,
-    QFrame,
-    QGraphicsOpacityEffect,
-    QGroupBox,
-    QHeaderView,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMessageBox,
-    QInputDialog,
-    QProgressBar,
+    QMenu,
     QPlainTextEdit,
     QPushButton,
     QScrollArea,
-    QSplitter,
-    QSpinBox,
     QSizePolicy,
-    QStackedLayout,
-    QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
     QTextBrowser,
-    QToolButton,
     QVBoxLayout,
     QWidget,
 )
 from GUI.services.acquisition import AcquisitionPlan, AcquisitionService, PlannedBlock
 from GUI.services.core import (
+    Artifact,
     ArtifactRegistry,
     AuditService,
     CaseRecord,
@@ -88,6 +83,7 @@ from GUI.services.prerequisite_inputs import (
 )
 from GUI.services.readiness import ReadinessService
 from GUI.services.elevated_collector import ElevationError, is_windows_administrator
+from GUI.services.json_v2 import build_output_filename
 from GUI.services.gui_acquisition import (
     ArtifactDestination,
     GuiCollectorAdapter,
@@ -95,22 +91,16 @@ from GUI.services.gui_acquisition import (
     RunLayout,
     build_run_layout,
     finalize_new_case_layout,
+    sanitize_windows_component,
 )
-from GUI.ui.components import (
-    ActivityTimeline,
-    EmptyState,
-    ForensicBanner,
-    MetricCard,
-    NotificationToast,
-    ResourceChart,
-    StatusBadge,
-)
+from GUI.ui.components import RecordDetailsPanel, ResourceChart, StatusBadge, StatusDelegate
+from GUI.ui.studio_pages import StudioPages, OutcomeDonut
+from GUI.ui.inspection import FileInspection, OutputReader
 from GUI.ui.case_details_dialog import CaseDetailsDialog
 from GUI.ui.design_tokens import (
     DARK,
-    NAV_ROW_HEIGHT,
+    GRAPHITE,
     SAMPLE_HISTORY,
-    SAMPLE_INTERVAL_MS,
     Palette,
     apply_theme,
     color_for,
@@ -130,12 +120,13 @@ class CaseDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("Edit Case" if case else "Create Case")
-        self.setMinimumWidth(520)
+        self.setMinimumWidth(500)
+        self.resize(min(620, parent.width() - 32), 460)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 22, 24, 20)
         layout.setSpacing(14)
-        heading = QLabel("Case details")
-        heading.setObjectName("sectionTitle")
+        heading = QLabel("Edit case" if case else "Create case")
+        heading.setObjectName("title")
         layout.addWidget(heading)
         form = QFormLayout()
         form.setVerticalSpacing(12)
@@ -146,6 +137,7 @@ class CaseDialog(QDialog):
         self.examiner = QLineEdit(case.examiner if case else os.environ.get("USERNAME", ""))
         self.examiner.setObjectName("editDialogCaseExaminer")
         self.description = QPlainTextEdit(case.description if case else "")
+        self.description.setPlaceholderText("Investigation notes (optional)")
         self.description.setMinimumHeight(78)
         self.description.setMaximumHeight(130)
         form.addRow("Case name", self.name)
@@ -169,7 +161,11 @@ class CaseDialog(QDialog):
         form.addRow("Evidence destination", storage_container)
         self.storage_preview = QLabel()
         self.storage_preview.setObjectName("secondaryText")
+        self.storage_preview.setTextFormat(Qt.PlainText)
+        self.storage_preview.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
         self.storage_preview.setWordWrap(True)
+        self.storage_preview.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.storage_preview.setMaximumHeight(70)
         form.addRow("Destination preview", self.storage_preview)
         self._update_destination_preview(case)
         self.validation_message = QLabel("")
@@ -194,6 +190,8 @@ class CaseDialog(QDialog):
                 if self.storage_parent_edit.text()
                 else "Choose a destination to preview the new case folder."
             )
+
+        self.storage_preview.setToolTip(self.storage_preview.text())
 
     def _choose_storage_parent(self) -> None:
         selected = QFileDialog.getExistingDirectory(
@@ -234,6 +232,177 @@ class CaseDialog(QDialog):
         return Path(self.storage_parent_edit.text())
 
 
+class CaseSelectionDialog(QDialog):
+    def __init__(
+        self,
+        parent: QWidget,
+        cases: list[CaseRecord],
+        active_case_id: str | None,
+        open_case: Callable[[str], bool],
+        palette: Palette,
+    ) -> None:
+        super().__init__(parent)
+        self.setObjectName("caseSelectionDialog")
+        self.setWindowTitle("Choose a case")
+        self.setModal(True)
+        self._cases = cases
+        self._open_case = open_case
+        self._items: list[QListWidgetItem] = []
+
+        screen = parent.screen() or QApplication.primaryScreen()
+        available = screen.availableGeometry() if screen else QRect(0, 0, 660, 520)
+        width = max(1, min(660, available.width() - 40))
+        height = max(1, min(520, available.height() - 40))
+        self.resize(width, height)
+        centered = QRect(0, 0, width, height)
+        centered.moveCenter(parent.frameGeometry().center())
+        centered.moveLeft(max(available.left(), min(centered.left(), available.right() - width + 1)))
+        centered.moveTop(max(available.top(), min(centered.top(), available.bottom() - height + 1)))
+        self.move(centered.topLeft())
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 22, 24, 20)
+        layout.setSpacing(12)
+        heading = QLabel("Choose a case")
+        heading.setObjectName("title")
+        description = QLabel("Select an existing case to open its investigation workspace.")
+        description.setObjectName("secondaryText")
+        description.setWordWrap(True)
+        layout.addWidget(heading)
+        layout.addWidget(description)
+
+        self.search_edit = QLineEdit()
+        self.search_edit.setObjectName("editCaseSelectionSearch")
+        self.search_edit.setClearButtonEnabled(True)
+        self.search_edit.setPlaceholderText("Search cases by name, reference or examiner...")
+        self.search_edit.setAccessibleName("Search cases by name, reference or examiner")
+        layout.addWidget(self.search_edit)
+
+        self.case_list = QListWidget()
+        self.case_list.setObjectName("caseSelectionList")
+        self.case_list.setAccessibleName("Available cases")
+        self.case_list.setSelectionMode(QListWidget.SelectionMode.SingleSelection)
+        self.case_list.setUniformItemSizes(True)
+        self.case_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        for case in cases:
+            updated = self._updated_date(case.updated_at)
+            active = "  ·  Currently active" if case.case_id == active_case_id else ""
+            examiner = case.examiner or "Examiner not recorded"
+            text = (
+                f"{case.reference}  /  {case.name}\n"
+                f"{examiner}  ·  {case.status.title()}  ·  Updated {updated}{active}"
+            )
+            item = QListWidgetItem(svg_icon("folder", palette.accent, 18), text)
+            item.setData(Qt.ItemDataRole.UserRole, case.case_id)
+            item.setToolTip(
+                f"{case.reference} · {case.name}\n"
+                f"Examiner: {examiner}\nStatus: {case.status.title()}\n"
+                f"Last updated: {case.updated_at}\n{case.storage_path}"
+            )
+            item.setSizeHint(QSize(0, 62))
+            self.case_list.addItem(item)
+            self._items.append(item)
+        layout.addWidget(self.case_list, 1)
+
+        self.empty_result = QLabel("No cases match your search.")
+        self.empty_result.setObjectName("secondaryText")
+        self.empty_result.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.empty_result.hide()
+        layout.addWidget(self.empty_result)
+
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        cancel = QPushButton("Cancel")
+        cancel.setObjectName("btnCaseSelectionCancel")
+        self.open_button = QPushButton("Open case")
+        self.open_button.setObjectName("btnCaseSelectionOpen")
+        self.open_button.setProperty("buttonRole", "primary")
+        self.open_button.setDefault(True)
+        self.open_button.setEnabled(False)
+        buttons.addWidget(cancel)
+        buttons.addWidget(self.open_button)
+        layout.addLayout(buttons)
+
+        self.search_edit.textChanged.connect(self._filter_cases)
+        self.case_list.currentRowChanged.connect(self._update_open_button)
+        self.search_edit.returnPressed.connect(self._confirm_selection)
+        self.open_button.clicked.connect(self._confirm_selection)
+        cancel.clicked.connect(self.reject)
+        self.search_edit.installEventFilter(self)
+        self.case_list.installEventFilter(self)
+
+        active_row = next(
+            (index for index, case in enumerate(cases) if case.case_id == active_case_id),
+            -1,
+        )
+        if active_row >= 0:
+            self.case_list.setCurrentRow(active_row)
+
+    @staticmethod
+    def _updated_date(value: str) -> str:
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%b %d, %Y")
+        except (TypeError, ValueError):
+            return value[:10] or "Not recorded"
+
+    def _filter_cases(self, query: str) -> None:
+        needle = query.strip().casefold()
+        visible = []
+        for item, case in zip(self._items, self._cases):
+            matches = not needle or needle in " ".join(
+                (case.name, case.reference, case.examiner)
+            ).casefold()
+            item.setHidden(not matches)
+            if matches:
+                visible.append(item)
+        self.empty_result.setVisible(not visible)
+        current = self.case_list.currentItem()
+        if current is None or current.isHidden():
+            self.case_list.setCurrentItem(visible[0] if visible else None)
+        self._update_open_button()
+
+    def _update_open_button(self, *_args: Any) -> None:
+        item = self.case_list.currentItem()
+        self.open_button.setEnabled(item is not None and not item.isHidden())
+
+    def _confirm_selection(self) -> None:
+        item = self.case_list.currentItem()
+        if item is None or item.isHidden():
+            return
+        case_id = str(item.data(Qt.ItemDataRole.UserRole))
+        if self._open_case(case_id):
+            self.accept()
+
+    def _move_selection(self, step: int) -> None:
+        visible_rows = [
+            row for row in range(self.case_list.count())
+            if not self.case_list.item(row).isHidden()
+        ]
+        if not visible_rows:
+            return
+        current = self.case_list.currentRow()
+        if current not in visible_rows:
+            row = visible_rows[0] if step > 0 else visible_rows[-1]
+        else:
+            index = visible_rows.index(current)
+            row = visible_rows[max(0, min(len(visible_rows) - 1, index + step))]
+        self.case_list.setCurrentRow(row)
+        self.case_list.setFocus()
+
+    def eventFilter(self, watched: QWidget, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.KeyPress:
+            if watched is self.search_edit and event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+                self._move_selection(-1 if event.key() == Qt.Key.Key_Up else 1)
+                return True
+            if event.key() == Qt.Key.Key_Escape:
+                self.reject()
+                return True
+            if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                self._confirm_selection()
+                return True
+        return super().eventFilter(watched, event)
+
+
 class AcquisitionPlanDialog(QDialog):
     def __init__(
         self,
@@ -249,8 +418,11 @@ class AcquisitionPlanDialog(QDialog):
         self.setSizeGripEnabled(True)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 16, 18, 14)
+        layout.setContentsMargins(20, 16, 20, 16)
         layout.setSpacing(10)
+        heading = QLabel("Review acquisition")
+        heading.setObjectName("title")
+        layout.addWidget(heading)
 
         self.details_text = QTextBrowser()
         self.details_text.setReadOnly(True)
@@ -284,8 +456,39 @@ class AcquisitionPlanDialog(QDialog):
             yes_button.setAutoDefault(False)
             no_button.setAutoDefault(False)
             no_button.setDefault(True)
+            no_button.setText("Back")
+            yes_button.setText("Confirm destination")
+            self._set_button_role(yes_button, "secondary")
+            self._set_button_role(no_button, "secondary")
+        else:
+            keep_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
+            keep_button.setText("Keep plan")
+            self._set_button_role(keep_button, "secondary")
+            back = buttons.addButton("Back", QDialogButtonBox.RejectRole)
+            back.setDefault(True)
+            self._set_button_role(back, "secondary")
+        self.requested_action = None
         layout.addWidget(buttons)
         self.button_box = buttons
+
+    @staticmethod
+    def _set_button_role(button: QPushButton, role: str) -> None:
+        button.setProperty("buttonRole", role)
+        button.style().unpolish(button)
+        button.style().polish(button)
+        button.update()
+
+    def offer_action(self, caption, key):
+        action = self.button_box.addButton(caption, QDialogButtonBox.ActionRole)
+        action.setAutoDefault(False)
+        action.setDefault(False)
+        self._set_button_role(action, "primary")
+
+        def request():
+            self.requested_action = key
+            self.accept()
+
+        action.clicked.connect(request)
 
     def showEvent(self, event: Any) -> None:
         super().showEvent(event)
@@ -335,97 +538,28 @@ class AcquisitionPlanDialog(QDialog):
             self.move(x, y)
 
 
-class PlanSummaryTextEdit(QPlainTextEdit):
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
-        self.setWordWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self.setTextInteractionFlags(
-            Qt.TextInteractionFlag.TextSelectableByMouse
-            | Qt.TextInteractionFlag.TextSelectableByKeyboard
-        )
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-
-
-class CatalogueDetailTextEdit(QPlainTextEdit):
-    HEIGHT_LIMIT = 160
-    FIELD_HEADINGS = ("What it collects:", "Source:", "Output:", "Requirements:")
-
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setMaximumHeight(self.HEIGHT_LIMIT)
-        self.textChanged.connect(self._adjust_height)
-
-    def setPlainText(self, text: str) -> None:
-        super().setPlainText(text)
-        self._format_field_headings()
-        self._adjust_height()
-
-    def resizeEvent(self, event: Any) -> None:
-        super().resizeEvent(event)
-        self._adjust_height()
-
-    def _format_field_headings(self) -> None:
-        char_format = QTextCharFormat()
-        char_format.setFontWeight(QFont.Weight.Bold)
-        for heading in self.FIELD_HEADINGS:
-            cursor = self.document().find(heading)
-            if not cursor.isNull():
-                cursor.mergeCharFormat(char_format)
-
-    def _adjust_height(self) -> None:
-        content_height = 0.0
-        block = self.document().firstBlock()
-        while block.isValid():
-            height = block.layout().boundingRect().height()
-            content_height += height or self.fontMetrics().lineSpacing()
-            content_height += (
-                block.blockFormat().topMargin()
-                + block.blockFormat().bottomMargin()
-            )
-            block = block.next()
-        if self.document().isEmpty():
-            content_height = self.fontMetrics().lineSpacing() * 3
-
-        padding = (
-            2 * self.document().documentMargin()
-            + 2 * self.frameWidth()
-            + 4
-        )
-        desired_height = math.ceil(content_height + padding)
-        desired_height = min(self.HEIGHT_LIMIT, desired_height)
-        self.setMinimumHeight(desired_height)
-        self.setMaximumHeight(desired_height)
-
-
-class MainWindow(QMainWindow):
-    THEME_CYCLE = ("light", "dark", "graphite")
+class MainWindow(StudioPages, QMainWindow):
+    THEME_CYCLE = ("light", "dark", "ember_glass")
     NAV_GROUPS = (
         ("WORKSPACE", (("navDashboard", "Dashboard", "dashboard", "dashboard"), ("navCases", "Cases", "cases", "folder"))),
         (
             "ACQUISITION",
             (
                 ("navAcquisition", "Acquisition", "acquisition", "download"),
-                ("navArtifactCatalogue", "Artifact Catalogue", "catalogue", "archive"),
                 ("navCollectionMonitor", "Collection Monitor", "monitor", "activity"),
-                ("navCollectedArtifacts", "Collected Artifacts", "outputs", "folder_check"),
             ),
+        ),
+        (
+            "EVIDENCE",
+            (("navCollectedArtifacts", "Collected Artifacts", "outputs", "layers"), ("navArtifactCatalogue", "Artifact Catalogue", "catalogue", "book")),
         ),
         (
             "RECORDS",
             (("navAcquisitionHistory", "Acquisition History", "history", "history"), ("navAuditLogs", "Audit Logs", "audit", "audit")),
         ),
-        ("APPLICATION", (("navSettings", "Settings", "settings", "settings"), ("navHelpAbout", "Help & About", "help", "help"))),
+        ("", (("navSettings", "Settings", "settings", "settings"), ("navHelp", "Help", "help", "help"), ("navAbout", "About", "about", "info"))),
     )
-    FUTURE_MODULES = (
-        ("btnFutureReports", "Reports"),
-        ("btnFutureIntegrity", "Integrity Verification"),
-        ("btnFutureEncryption", "Evidence Encryption"),
-        ("btnFutureCustody", "Chain of Custody"),
-        ("btnFutureTimeline", "Forensic Timeline"),
-    )
+    FUTURE_MODULES: tuple[tuple[str, str], ...] = ()
     PAGE_TITLES = {
         "dashboard": "Dashboard",
         "cases": "Cases",
@@ -436,7 +570,8 @@ class MainWindow(QMainWindow):
         "history": "Acquisition History",
         "audit": "Audit Logs",
         "settings": "Settings",
-        "help": "Help & About",
+        "help": "Help",
+        "about": "About",
     }
     CATEGORIES: dict[str, set[str]] = {
         "Memory": {"A01"},
@@ -515,6 +650,7 @@ class MainWindow(QMainWindow):
         self.a09_confirmed = False
         self._process_handled = False
         self._output_files: list[OutputFile] = []
+        self._output_context_pinned = False
         self._monitor_run_id: str | None = None
         self._monitor_rows: list[Any] = []
         self._monitor_started_at: datetime | None = None
@@ -533,6 +669,7 @@ class MainWindow(QMainWindow):
         self._artifact_check_status = {
             artifact.artifact_id: "Not checked" for artifact in self.registry.artifacts
         }
+        self._reviewed_artifact_ids: set[str] = set()
         self._artifact_check_details = {
             artifact.artifact_id: "No completed check for the current acquisition context."
             for artifact in self.registry.artifacts
@@ -542,239 +679,20 @@ class MainWindow(QMainWindow):
         }
         self._monitor_run_active = False
         self._sidebar_collapsed = False
+        self._compact_width = False
         self._palette: Palette
         self._build_shell()
         self._connect_actions()
         self._install_shortcuts()
         self._profile_changed(self.profile_combo.currentText())
         self._apply_theme()
-        self.refresh_all()
+        self._refresh_settings_readiness()
+        self._load_preferences()
+        self._refresh_case_selector()
+        self._history_loaded = False
         self.navigate("dashboard")
         psutil.cpu_percent(interval=None)
 
-    def _build_shell(self) -> None:
-        self.setWindowTitle("Custos Forensic Suite")
-        self.setMinimumSize(960, 620)
-        self.resize(1366, 768)
-        self.setWindowIcon(svg_icon("shield", DARK.accent, 32))
-        central = QWidget()
-        central.setObjectName("appCanvas")
-        shell = QHBoxLayout(central)
-        shell.setContentsMargins(0, 0, 0, 0)
-        shell.setSpacing(0)
-        self.sidebar = QFrame()
-        self.sidebar.setObjectName("sidebar")
-        self.sidebar.setFixedWidth(238)
-        side_layout = QVBoxLayout(self.sidebar)
-        side_layout.setContentsMargins(12, 14, 12, 6)
-        side_layout.setSpacing(6)
-        brand_row = QHBoxLayout()
-        self.brand_icon = QLabel()
-        self.brand_icon.setFixedSize(32, 32)
-        self.brand_text = QLabel("Custos Forensic\nSuite")
-        self.brand_text.setObjectName("brandTitle")
-        brand_row.addWidget(self.brand_icon)
-        brand_row.addWidget(self.brand_text, 1)
-        self.collapse_button = QToolButton()
-        self.collapse_button.setObjectName("btnCollapseSidebar")
-        self.collapse_button.setProperty("iconName", "collapse")
-        self.collapse_button.setAccessibleName("Collapse sidebar")
-        self.collapse_button.setToolTip("Collapse sidebar")
-        self.collapse_button.setIcon(svg_icon("collapse"))
-        brand_row.addWidget(self.collapse_button)
-        side_layout.addLayout(brand_row)
-        navigation_scroll = QScrollArea()
-        navigation_scroll.setWidgetResizable(True)
-        navigation_scroll.setFrameShape(QFrame.Shape.NoFrame)
-        navigation_content = QWidget()
-        self.navigation_layout = QVBoxLayout(navigation_content)
-        self.navigation_layout.setContentsMargins(0, 8, 0, 8)
-        self.navigation_layout.setSpacing(4)
-        self.nav_buttons: dict[str, QPushButton] = {}
-        self._nav_group_labels: list[QLabel] = []
-        for group_title, items in self.NAV_GROUPS:
-            group_label = QLabel(group_title)
-            group_label.setObjectName("eyebrow")
-            group_label.setContentsMargins(10, 10, 0, 3)
-            self.navigation_layout.addWidget(group_label)
-            self._nav_group_labels.append(group_label)
-            for object_name, label, page, icon_name in items:
-                button = QPushButton(label)
-                button.setObjectName(object_name)
-                button.setProperty("iconName", icon_name)
-                button.setProperty("navText", label)
-                button.setIcon(svg_icon(icon_name))
-                button.setIconSize(QSize(18, 18))
-                button.setMinimumHeight(NAV_ROW_HEIGHT)
-                button.setCheckable(True)
-                button.setProperty("navPage", page)
-                button.setToolTip(label)
-                button.clicked.connect(lambda checked=False, target=page: self.navigate(target))
-                self.nav_buttons[page] = button
-                self.navigation_layout.addWidget(button)
-        future_label = QLabel("FUTURE MODULES")
-        future_label.setObjectName("eyebrow")
-        future_label.setContentsMargins(10, 10, 0, 3)
-        self.navigation_layout.addWidget(future_label)
-        self._nav_group_labels.append(future_label)
-        self.future_buttons: list[QPushButton] = []
-        for object_name, label in self.FUTURE_MODULES:
-            button = QPushButton(f"{label}  ·  Future")
-            button.setObjectName(object_name)
-            button.setProperty("navText", f"{label}  ·  Future")
-            button.setProperty("iconName", "info")
-            button.setIcon(svg_icon("info"))
-            button.setIconSize(QSize(16, 16))
-            button.setMinimumHeight(NAV_ROW_HEIGHT)
-            button.setEnabled(False)
-            button.setAccessibleDescription("Future")
-            button.setToolTip("Future module — unavailable in this release")
-            self.navigation_layout.addWidget(button)
-            self.future_buttons.append(button)
-        self.navigation_layout.addStretch(1)
-        navigation_scroll.setWidget(navigation_content)
-        side_layout.addWidget(navigation_scroll, 1)
-        self.sidebar_footer = QLabel("Desktop Version")
-        self.sidebar_footer.setObjectName("secondaryText")
-        self.sidebar_footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.sidebar_footer.setStyleSheet("font-size: 13px; font-weight: 500;")
-        self.sidebar_footer.setContentsMargins(0, 4, 0, 4)
-        self.sidebar_footer.setMinimumHeight(0)
-        self.sidebar_footer.setToolTip("Desktop Version")
-        side_layout.addWidget(self.sidebar_footer)
-        content = QWidget()
-        content.setObjectName("contentPanel")
-        content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(22, 14, 22, 12)
-        content_layout.setSpacing(12)
-        top = QHBoxLayout()
-        top.setSpacing(10)
-        title_block = QVBoxLayout()
-        title_block.setSpacing(0)
-        self.page_title = QLabel("Dashboard")
-        self.page_title.setObjectName("pageTitle")
-        self.active_case_label = QLabel("No active case")
-        self.active_case_label.setObjectName("secondaryText")
-        title_block.addWidget(self.page_title)
-        title_block.addWidget(self.active_case_label)
-        top.addLayout(title_block, 1)
-        self.case_selector = QComboBox()
-        self.case_selector.setObjectName("comboActiveCase")
-        self.case_selector.setMinimumWidth(170)
-        self.case_selector.setMaximumWidth(260)
-        top.addWidget(self.case_selector)
-        self.readiness_chip = StatusBadge("Not checked", "neutral")
-        self.readiness_chip.setObjectName("chipReadiness")
-        self.readiness_button = QPushButton("Readiness")
-        self.readiness_button.setObjectName("btnCheckReadiness")
-        self.readiness_button.setProperty("iconName", "shield_check")
-        self.readiness_button.setIcon(svg_icon("shield_check"))
-        top.addWidget(self.readiness_chip)
-        top.addWidget(self.readiness_button)
-        self.command_button = QPushButton("Search")
-        self.command_button.setObjectName("btnCommandPalette")
-        self.command_button.setProperty("iconName", "search")
-        self.command_button.setIcon(svg_icon("search"))
-        top.addWidget(self.command_button)
-        self.theme_button = QPushButton("Switch to Graphite")
-        self.theme_button.setObjectName("btnToggleTheme")
-        self.theme_button.setToolTip("Switch to Graphite theme")
-        top.addWidget(self.theme_button)
-        content_layout.addLayout(top)
-        divider = QFrame()
-        divider.setFrameShape(QFrame.Shape.HLine)
-        divider.setObjectName("topDivider")
-        content_layout.addWidget(divider)
-        self.stack = QStackedWidget()
-        stack_layout = self.stack.layout()
-        if not isinstance(stack_layout, QStackedLayout):
-            raise RuntimeError("The page stack must use a QStackedLayout.")
-        stack_layout.setStackingMode(QStackedLayout.StackingMode.StackOne)
-        self.pages: dict[str, QWidget] = {}
-        self.page_descriptions: dict[str, QLabel] = {}
-        for key, builder in (
-            ("dashboard", self._build_dashboard),
-            ("cases", self._build_cases),
-            ("acquisition", self._build_acquisition),
-            ("catalogue", self._build_catalogue),
-            ("monitor", self._build_monitor),
-            ("outputs", self._build_outputs),
-            ("history", self._build_history),
-            ("audit", self._build_audit),
-            ("settings", self._build_settings),
-            ("help", self._build_help),
-        ):
-            page = builder()
-            self.pages[key] = page
-            self.stack.addWidget(page)
-        content_layout.addWidget(self.stack, 1)
-        shell.addWidget(self.sidebar)
-        shell.addWidget(content, 1)
-        self.setCentralWidget(central)
-        self.statusBar().showMessage("Ready")
-        self.toast = NotificationToast(self)
-        self._resource_timer = QTimer(self)
-        self._resource_timer.setInterval(SAMPLE_INTERVAL_MS)
-        self._resource_timer.timeout.connect(self._sample_resources)
-        self._resource_timer.start()
-
-    def _page(self, title: str, description: str) -> tuple[QWidget, QVBoxLayout]:
-        page = QWidget()
-        root_layout = QVBoxLayout(page)
-        root_layout.setContentsMargins(0, 0, 0, 0)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        content = QWidget()
-        content.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        layout = QVBoxLayout(content)
-        layout.setContentsMargins(0, 2, 0, 0)
-        layout.setSpacing(12)
-        page.setProperty("pageTitle", title)
-        subtitle = QLabel(description)
-        subtitle.setWordWrap(True)
-        subtitle.setObjectName("pageDescription")
-        self.page_descriptions[title] = subtitle
-        layout.addWidget(subtitle)
-        scroll.setWidget(content)
-        root_layout.addWidget(scroll)
-        return page, layout
-
-    @staticmethod
-    def _button(text: str, object_name: str, icon_name: str | None = None, role: str | None = None) -> QPushButton:
-        button = QPushButton(text)
-        button.setObjectName(object_name)
-        if icon_name:
-            button.setIcon(svg_icon(icon_name))
-            button.setProperty("iconName", icon_name)
-        if role:
-            button.setProperty("buttonRole", role)
-        return button
-
-    @staticmethod
-    def _line_edit(object_name: str, placeholder: str = "") -> QLineEdit:
-        edit = QLineEdit()
-        edit.setObjectName(object_name)
-        edit.setPlaceholderText(placeholder)
-        return edit
-
-    @staticmethod
-    def _table(headers: list[str], object_name: str = "") -> QTableWidget:
-        table = QTableWidget(0, len(headers))
-        if object_name:
-            table.setObjectName(object_name)
-        table.setHorizontalHeaderLabels(headers)
-        table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-        table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        table.setAlternatingRowColors(True)
-        table.setShowGrid(False)
-        table.verticalHeader().setVisible(False)
-        table.verticalHeader().setDefaultSectionSize(38)
-        table.horizontalHeader().setMinimumSectionSize(55)
-        table.horizontalHeader().setStretchLastSection(True)
-        return table
 
     @staticmethod
     def _set_table_item(
@@ -798,13 +716,6 @@ class MainWindow(QMainWindow):
 
     def _artifact_presentation(self, artifact_id: str) -> tuple[str, str, str]:
         return self.prerequisite_service.presentation(artifact_id)
-
-    @staticmethod
-    def _check_status_tone(status: str) -> str:
-        return {
-            "Checking…": "warning",
-            "Checked": "info",
-        }.get(status, "neutral")
 
     def _artifact_check_tooltip(self, artifact_id: str) -> str:
         details = [self._artifact_check_details[artifact_id]]
@@ -883,18 +794,62 @@ class MainWindow(QMainWindow):
         self._refresh_artifact_check_display()
 
     def _refresh_artifact_check_display(self) -> None:
-        for table_name, status_column in (("artifact_table", 4), ("catalogue_table", 3)):
-            table = getattr(self, table_name, None)
-            if not isinstance(table, QTableWidget):
-                continue
-            for artifact_id, row in self._artifact_table_rows.items():
-                badge = table.cellWidget(row, status_column)
-                if isinstance(badge, StatusBadge):
-                    status = self._artifact_check_status[artifact_id]
-                    badge.set_status(status, self._check_status_tone(status))
-                    badge.setToolTip(self._artifact_check_tooltip(artifact_id))
-        if hasattr(self, "catalogue_table"):
-            self._show_catalogue_details()
+        for code in self._artifact_table_rows:
+            self._display_artifact_status(code)
+        self._show_catalogue_details()
+
+    def _catalogue_review_status(self, code: str) -> tuple[str, str]:
+        artifact = self.registry.by_id[code]
+        if self._artifact_check_status[code] == "Checking…":
+            return "Checking…", "warning"
+        if artifact.readiness_status == "blocked" and not artifact.prerequisites:
+            return "Unavailable", "error"
+        pending = bool(artifact.prerequisites) and not self._validated_prerequisite_inputs.get(code)
+        reviewed = code in self._reviewed_artifact_ids
+        if pending:
+            return ("Checked / Pending", "warning") if reviewed else ("Pending", "warning")
+        return ("Checked", "info") if reviewed else ("Unchecked", "plain")
+
+    def _display_artifact_status(self, code):
+        artifact = self.registry.by_id[code]
+        status = self._artifact_check_status[code]
+        reviewed = code in self._reviewed_artifact_ids
+        pending = bool(artifact.prerequisites) and not self._validated_prerequisite_inputs.get(code)
+        blocked = artifact.readiness_status == "blocked" and not artifact.prerequisites
+        for table in (self.artifact_table, self.catalogue_table):
+            badge = table.cellWidget(self._artifact_table_rows[code], 3)
+            if table is self.catalogue_table:
+                caption, tone = self._catalogue_review_status(code)
+            else:
+                if status == "Checking…":
+                    caption, tone = status, "warning"
+                elif blocked:
+                    caption, tone = "Unavailable", "error"
+                elif pending:
+                    caption, tone = ("Checked / Pending" if status == "Checked" else "Pending"), "warning"
+                elif status == "Checked":
+                    caption, tone = "Checked", "info"
+                else:
+                    caption, tone = "Eligible", "ready"
+            badge.setProperty("checkStatus", status)
+            badge.set_status(caption, tone)
+            if table is self.catalogue_table:
+                review_note = (
+                    "Checked indicates the artifact information was reviewed; "
+                    "it does not certify technical validation or collection eligibility."
+                )
+                tip = (
+                    f"{'Reviewed' if reviewed else 'Not reviewed'} · {review_note}\n\n"
+                    f"{self._artifact_check_tooltip(code)}"
+                )
+            else:
+                tip = f"{status} · {self._artifact_check_tooltip(code)}"
+            badge.setToolTip(tip)
+            table.item(self._artifact_table_rows[code], 1).setToolTip(f"{artifact.name}\n{tip}")
+
+    def _mark_artifact_reviewed(self, artifact_id: str) -> None:
+        self._reviewed_artifact_ids.add(artifact_id)
+        self._display_artifact_status(artifact_id)
 
     def _set_artifact_check_status(
         self,
@@ -904,15 +859,7 @@ class MainWindow(QMainWindow):
     ) -> None:
         self._artifact_check_status[artifact_id] = status
         self._artifact_check_details[artifact_id] = detail
-        row = self._artifact_table_rows[artifact_id]
-        for table_name, status_column in (("artifact_table", 4), ("catalogue_table", 3)):
-            table = getattr(self, table_name, None)
-            if not isinstance(table, QTableWidget):
-                continue
-            badge = table.cellWidget(row, status_column)
-            if isinstance(badge, StatusBadge):
-                badge.set_status(status, self._check_status_tone(status))
-                badge.setToolTip(self._artifact_check_tooltip(artifact_id))
+        self._display_artifact_status(artifact_id)
         if hasattr(self, "catalogue_table"):
             item = self.catalogue_table.item(self.catalogue_table.currentRow(), 0)
             if item is not None and item.data(Qt.ItemDataRole.UserRole) == artifact_id:
@@ -924,799 +871,56 @@ class MainWindow(QMainWindow):
             parsed = datetime.fromisoformat(value)
         except ValueError:
             return value, value
-        local = parsed.astimezone().strftime("%b %d, %Y · %I:%M %p %Z")
-        return local, value
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        utc_text = parsed.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        return utc_text, value
+
+    @staticmethod
+    def _pakistan_timestamp(value: str) -> str:
+        try:
+            parsed = datetime.fromisoformat(value)
+        except ValueError:
+            return value
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone(timedelta(hours=5))).strftime("%Y-%m-%d %H:%M:%S")
+
+    @staticmethod
+    def _human_size(size: int) -> str:
+        value = float(max(0, size))
+        for unit in ("bytes", "KiB", "MiB", "GiB", "TiB"):
+            if value < 1024 or unit == "TiB":
+                return f"{int(value):,} bytes" if unit == "bytes" else f"{value:.1f} {unit}"
+            value /= 1024
 
     @staticmethod
     def _local_file_timestamp(value: float) -> tuple[str, str]:
-        parsed = datetime.fromtimestamp(value).astimezone()
+        if not value:
+            return "Unavailable", "No file timestamp recorded"
+        try:
+            parsed = datetime.fromtimestamp(value, timezone.utc).astimezone()
+        except (ValueError, OverflowError, OSError):
+            return "Unavailable", f"Stored file timestamp: {value}"
         return parsed.strftime("%b %d, %Y · %I:%M %p %Z"), f"Unix timestamp: {value:.3f}"
 
-    def _build_dashboard(self) -> QWidget:
-        page, layout = self._page("Dashboard", "Windows Forensic Acquisition · Case overview and live system readiness.")
-        self.welcome_banner = ForensicBanner()
-        banner_layout = QHBoxLayout(self.welcome_banner)
-        banner_layout.setContentsMargins(22, 18, 22, 18)
-        welcome_copy = QVBoxLayout()
-        eyebrow = QLabel("CUSTOS FORENSIC SUITE")
-        eyebrow.setObjectName("eyebrow")
-        headline = QLabel("Windows Forensic Acquisition")
-        headline.setStyleSheet("font-size: 23px; font-weight: 650;")
-        self.welcome_case = QLabel("Create or open a case to begin an investigation.")
-        self.welcome_case.setObjectName("secondaryText")
-        banner_actions = QHBoxLayout()
-        banner_actions.addWidget(self._button("Create Case", "btnCreateCase", "plus", "primary"))
-        banner_actions.addWidget(self._button("Open Case", "btnOpenCase", "open"))
-        banner_actions.addWidget(self._button("Custos Use Guide", "btnCustosUseGuide", "info"))
-        banner_actions.addWidget(self._button("Refresh", "btnRefreshDashboard", "refresh"))
-        welcome_copy.addWidget(eyebrow)
-        welcome_copy.addWidget(headline)
-        welcome_copy.addWidget(self.welcome_case)
-        welcome_copy.addLayout(banner_actions)
-        banner_layout.addLayout(welcome_copy, 1)
-        self.welcome_mark = QLabel()
-        self.welcome_mark.setFixedSize(72, 72)
-        banner_layout.addWidget(self.welcome_mark)
-        layout.addWidget(self.welcome_banner)
-
-        metrics = QHBoxLayout()
-        self.metric_active_case = MetricCard("ACTIVE CASE", "None", "No case selected", "folder")
-        self.metric_catalogue = MetricCard("ARTIFACT CATALOGUE", "50", "12 require prerequisite review", "archive")
-        self.metric_acquisition = MetricCard("ACQUISITION", "Idle", "No run in progress", "activity")
-        self.metric_destination = MetricCard("DESTINATION FREE", "—", "Selected evidence destination", "disk")
-        for card in (
-            self.metric_active_case,
-            self.metric_catalogue,
-            self.metric_acquisition,
-            self.metric_destination,
-        ):
-            card.setMinimumHeight(98)
-            metrics.addWidget(card, 1)
-        layout.addLayout(metrics)
-
-        resource_heading = QLabel("Live system resources")
-        resource_heading.setObjectName("sectionTitle")
-        layout.addWidget(resource_heading)
-        charts = QHBoxLayout()
-        self.dashboard_charts = {
-            "cpu": ResourceChart("System CPU", "cpu", "%", (0, 100)),
-            "memory": ResourceChart("System memory used", "memory", "%", (0, 100)),
-            "disk": ResourceChart("Destination free space", "disk", " GiB"),
-        }
-        for chart in self.dashboard_charts.values():
-            chart.setMinimumWidth(195)
-            chart.setMinimumHeight(150)
-            charts.addWidget(chart, 1)
-        layout.addLayout(charts)
-
-        self.dashboard_run_panel = QFrame()
-        self.dashboard_run_panel.setObjectName("surfaceCard")
-        run_row = QHBoxLayout(self.dashboard_run_panel)
-        run_copy = QVBoxLayout()
-        self.dashboard_run_label = QLabel("No acquisition is running.")
-        self.dashboard_run_label.setObjectName("sectionTitle")
-        self.dashboard_run_detail = QLabel("")
-        self.dashboard_run_detail.setObjectName("secondaryText")
-        self.dashboard_run_detail.setWordWrap(True)
-        self.dashboard_run_progress = QProgressBar()
-        self.dashboard_run_progress.setRange(0, 100)
-        self.dashboard_run_link = self._button("Monitor run", "btnDashboardMonitorRun", "activity")
-        run_copy.addWidget(self.dashboard_run_label)
-        run_copy.addWidget(self.dashboard_run_detail)
-        run_row.addLayout(run_copy, 2)
-        run_row.addWidget(self.dashboard_run_progress, 2)
-        run_row.addWidget(self.dashboard_run_link)
-        self.dashboard_run_panel.hide()
-        layout.addWidget(self.dashboard_run_panel)
-
-        lower = QSplitter(Qt.Orientation.Horizontal)
-        recent_panel = QFrame()
-        recent_panel.setObjectName("surfaceCard")
-        recent_layout = QVBoxLayout(recent_panel)
-        recent_header = QHBoxLayout()
-        recent_title = QLabel("Recent cases")
-        recent_title.setObjectName("sectionTitle")
-        self.dashboard_open_case_button = self._button("Open selected", "btnDashboardOpenRecent", "open")
-        recent_header.addWidget(recent_title, 1)
-        recent_header.addWidget(self.dashboard_open_case_button)
-        recent_layout.addLayout(recent_header)
-        self.recent_cases = self._table(["Case", "Reference", "Status"], "listRecentCases")
-        self.recent_cases.setMinimumHeight(132)
-        self.recent_cases.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.recent_cases.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.recent_cases.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        recent_layout.addWidget(self.recent_cases, 1)
-        self.dashboard_cases_empty = EmptyState(
-            "folder", "No cases yet", "Create a case to start a new investigation.",
-            self._button("Create Case", "btnDashboardCreateEmptyCase", "plus", "primary"),
-        )
-        recent_layout.addWidget(self.dashboard_cases_empty)
-        self.activity_timeline = ActivityTimeline("Application activity")
-        lower.addWidget(recent_panel)
-        lower.addWidget(self.activity_timeline)
-        lower.setMinimumHeight(220)
-        lower.setStretchFactor(0, 6)
-        lower.setStretchFactor(1, 5)
-        layout.addWidget(lower, 1)
-
-        self.dashboard_status = QLabel("Readiness has not been checked.")
-        self.dashboard_status.setWordWrap(True)
-        self.dashboard_status.hide()
-        self.resource_label = QLabel("")
-        self.resource_label.hide()
-        return page
-
-    def _build_cases(self) -> QWidget:
-        page, layout = self._page("Cases", "Organize investigations and review their current status.")
-        header_actions = QHBoxLayout()
-        header_actions.addStretch(1)
-        header_actions.addWidget(self._button("New Case", "btnCaseCreate", "plus", "primary"))
-        header_actions.addWidget(self._button("Open Selected", "btnCaseOpen", "open"))
-        layout.addLayout(header_actions)
-        filters = QHBoxLayout()
-        self.case_search = self._line_edit("editCaseSearch", "Search cases")
-        self.case_status_filter = QComboBox()
-        self.case_status_filter.setObjectName("comboCaseStatus")
-        self.case_status_filter.addItems(["All statuses", "Open", "Closed"])
-        filters.addWidget(self.case_search, 1)
-        filters.addWidget(self.case_status_filter)
-        layout.addLayout(filters)
-        self.case_table = self._table(["Case", "Reference", "Examiner", "Status", "Last updated"], "tableCases")
-        self.case_table.setMinimumHeight(230)
-        header = self.case_table.horizontalHeader()
-        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
-        layout.addWidget(self.case_table, 1)
-        self.case_empty = EmptyState("folder", "No matching cases", "Create a case or clear the current filters.")
-        layout.addWidget(self.case_empty)
-        self.case_detail_panel = QFrame()
-        self.case_detail_panel.setObjectName("detailPanel")
-        detail_layout = QHBoxLayout(self.case_detail_panel)
-        self.case_detail_label = QLabel("Select a case to see its details and actions.")
-        self.case_detail_label.setObjectName("secondaryText")
-        self.case_detail_label.setWordWrap(True)
-        detail_layout.addWidget(self.case_detail_label, 1)
-        self.case_edit_button = self._button("Edit", "btnCaseEdit")
-        self.case_close_button = self._button("Close Case", "btnCaseClose")
-        self.case_reopen_button = self._button("Reopen", "btnCaseReopen")
-        self.case_history_button = self._button("View History", "btnCaseHistory")
-        for button in (self.case_edit_button, self.case_close_button, self.case_reopen_button, self.case_history_button):
-            detail_layout.addWidget(button)
-        layout.addWidget(self.case_detail_panel)
-        return page
-
-    def _build_acquisition(self) -> QWidget:
-        page, layout = self._page("Acquisition", "Choose a profile, refine the artifact selection, and review the plan.")
-        self.profile_combo = QComboBox()
-        self.profile_combo.setObjectName("comboProfile")
-        self.profile_combo.addItems(["Quick", "Standard", "Custom"])
-        self.profile_combo.hide()
-        profile_row = QHBoxLayout()
-        profile_row.setSpacing(10)
-        self.profile_buttons: dict[str, QPushButton] = {}
-        for profile, count, description, icon_name in (
-            ("Quick", "12 artifacts", "Focused initial triage", "activity"),
-            ("Standard", "50 artifacts", "Broad catalogue selection", "archive"),
-            ("Custom", "Chosen selection", "Select specific artifacts", "filter"),
-        ):
-            button = QPushButton(f"{profile}\n{count} · {description}")
-            button.setObjectName(f"profileCard{profile}")
-            button.setProperty("buttonRole", "profile")
-            button.setProperty("iconName", icon_name)
-            button.setCheckable(True)
-            button.setMinimumHeight(76)
-            button.setIcon(svg_icon(icon_name))
-            button.setToolTip(description)
-            button.clicked.connect(lambda checked=False, value=profile: self.profile_combo.setCurrentText(value))
-            self.profile_buttons[profile] = button
-            profile_row.addWidget(button, 1)
-        self.full_profile_button = self._button("Full\nFuture Release", "btnFullProfile", "info")
-        self.full_profile_button.setEnabled(False)
-        self.full_profile_button.setToolTip("Future Release — disabled in this release")
-        self.full_profile_button.setAccessibleDescription("Future Release")
-        profile_row.addWidget(self.full_profile_button, 1)
-        layout.addLayout(profile_row)
-
-        filters = QHBoxLayout()
-        self.artifact_search = self._line_edit("editArtifactSearch", "Search by artifact ID or name")
-        self.artifact_search.addAction(svg_icon("search"), QLineEdit.ActionPosition.LeadingPosition)
-        self.category_combo = QComboBox()
-        self.category_combo.setObjectName("comboArtifactCategory")
-        self.category_combo.addItems(["All categories", *self.CATEGORIES.keys(), "Other"])
-        self.readiness_filter = QComboBox()
-        self.readiness_filter.setObjectName("comboArtifactReadiness")
-        self.readiness_filter.addItems(
-            ["All check statuses", "Not checked", "Checking…", "Checked"]
-        )
-        filters.addWidget(self.artifact_search, 2)
-        filters.addWidget(self.category_combo, 1)
-        filters.addWidget(self.readiness_filter, 1)
-        layout.addLayout(filters)
-
-        self.artifact_table = self._table(
-            ["", "ID", "Artifact", "Category", "Check Status", "Prerequisites"],
-            "tableAcquisitionArtifacts",
-        )
-        self.artifact_table.setMinimumHeight(260)
-        self.artifact_table.setColumnWidth(0, 38)
-        self.artifact_table.setColumnWidth(1, 62)
-        self.artifact_table.setColumnWidth(2, 300)
-        self.artifact_table.setColumnWidth(3, 125)
-        self.artifact_table.setColumnWidth(4, 190)
-        self.artifact_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self.artifact_table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
-        self.artifact_checks: dict[str, QCheckBox] = {}
-        self.artifact_table.setRowCount(len(self.registry.artifacts))
-        for row, artifact in enumerate(self.registry.artifacts):
-            checkbox = QCheckBox()
-            checkbox.setObjectName(f"artifactCheck_{artifact.artifact_id}")
-            checkbox.setAccessibleName(f"Select {artifact.artifact_id} {artifact.name}")
-            checkbox.setToolTip(artifact.readiness_reason or "\n".join(artifact.blockers))
-            checkbox.setEnabled(False)
-            self.artifact_checks[artifact.artifact_id] = checkbox
-            self.artifact_table.setCellWidget(row, 0, checkbox)
-            self._set_table_item(self.artifact_table, row, 1, artifact.artifact_id, artifact.artifact_id)
-            self._set_table_item(self.artifact_table, row, 2, artifact.name, artifact.artifact_id)
-            self._set_table_item(
-                self.artifact_table, row, 3, self._artifact_category(artifact.artifact_id), artifact.artifact_id
-            )
-            badge = StatusBadge(self._artifact_check_status[artifact.artifact_id], "neutral")
-            badge.setToolTip(self._artifact_check_tooltip(artifact.artifact_id))
-            self.artifact_table.setCellWidget(row, 4, badge)
-            self._set_table_item(
-                self.artifact_table,
-                row,
-                5,
-                ", ".join(artifact.prerequisites) or "—",
-                artifact.artifact_id,
-                (
-                    "\n".join(
-                        f"{prerequisite_id}: {self.prerequisite_service.dependency_reason(artifact.artifact_id, prerequisite_id)}"
-                        for prerequisite_id in artifact.prerequisites
-                    )
-                    or "No prerequisites"
-                ),
-            )
-            self.artifact_table.item(row, 2).setToolTip(
-                f"{artifact.artifact_id} · {artifact.name}\n"
-                f"{self._artifact_check_tooltip(artifact.artifact_id)}"
-            )
-        self.artifact_table.setSortingEnabled(False)
-
-        body = QSplitter(Qt.Orientation.Horizontal)
-        body.addWidget(self.artifact_table)
-        summary_container = QFrame()
-        summary_container.setObjectName("detailPanel")
-        self.acquisition_plan_panel = summary_container
-        summary_container.setMinimumWidth(245)
-        summary_container.setMaximumWidth(340)
-        summary_layout = QVBoxLayout(summary_container)
-        summary_layout.setContentsMargins(8, 8, 8, 8)
-        summary_layout.setSpacing(6)
-        summary_title = QLabel("Acquisition Plan")
-        summary_title.setObjectName("sectionTitle")
-        title_font = summary_title.font()
-        title_font.setBold(True)
-        summary_title.setFont(title_font)
-        summary_layout.addWidget(summary_title)
-        self.plan_summary = PlanSummaryTextEdit()
-        self.plan_summary.setObjectName("textPlanSummary")
-        self.plan_summary.setReadOnly(True)
-        self.plan_summary.setPlaceholderText("Select artifacts and click Review Plan.")
-        self.plan_summary.setPlainText("Select artifacts and click Review Plan.")
-        summary_layout.addWidget(self.plan_summary, 1)
-
-        action_panel = QFrame()
-        action_layout = QVBoxLayout(action_panel)
-        action_layout.setContentsMargins(8, 4, 8, 6)
-        action_layout.setSpacing(6)
-        selection_actions = QHBoxLayout()
-        self.select_all_button = self._button("Select All", "btnSelectAll")
-        self.clear_selection_button = self._button("Clear", "btnClearSelection")
-        selection_actions.addWidget(self.select_all_button)
-        selection_actions.addWidget(self.clear_selection_button)
-        action_layout.addLayout(selection_actions)
-        self.review_plan_button = self._button("Review Plan", "btnReviewPlan", "file")
-        self.collect_prerequisite_button = self._button(
-            "Collect Prerequisite Artifacts",
-            "btnCollectPrerequisites",
-            "refresh",
-        )
-        self.collect_prerequisite_button.setAccessibleDescription(
-            "Review required prerequisite artifacts and their current integration state."
-        )
-        self.prerequisite_pulse_effect = QGraphicsOpacityEffect(self.collect_prerequisite_button)
-        self.collect_prerequisite_button.setGraphicsEffect(self.prerequisite_pulse_effect)
-        self.prerequisite_pulse = QPropertyAnimation(
-            self.prerequisite_pulse_effect,
-            b"opacity",
-            self,
-        )
-        self.prerequisite_pulse.setDuration(1800)
-        self.prerequisite_pulse.setStartValue(1.0)
-        self.prerequisite_pulse.setKeyValueAt(0.5, 0.88)
-        self.prerequisite_pulse.setEndValue(1.0)
-        self.prerequisite_pulse.setLoopCount(-1)
-        self.prerequisite_pulse.setEasingCurve(QEasingCurve.Type.InOutSine)
-        self.start_acquisition_button = self._button("Start Acquisition", "btnStartAcquisition", "play", "primary")
-        action_layout.addWidget(self.review_plan_button)
-        action_layout.addWidget(self.collect_prerequisite_button)
-        self.prerequisite_status = QLabel("", action_panel)
-        self.prerequisite_status.setObjectName("secondaryText")
-        self.prerequisite_status.setWordWrap(True)
-        self.prerequisite_status.hide()
-        action_layout.addWidget(self.start_acquisition_button)
-        self.acquisition_start_reason = QLabel(
-            "Open an active case to start an acquisition.",
-            action_panel,
-        )
-        self.acquisition_start_reason.setObjectName("secondaryText")
-        self.acquisition_start_reason.setWordWrap(True)
-        self.acquisition_start_reason.hide()
-        summary_layout.addWidget(action_panel)
-        body.addWidget(summary_container)
-        body.setStretchFactor(0, 7)
-        body.setStretchFactor(1, 3)
-        layout.addWidget(body, 1)
-        self.artifact_empty = EmptyState(
-            "archive",
-            "No matching artifacts",
-            "Clear the search or filters to see the catalogue.",
-            self._button("Clear filters", "btnClearArtifactFilters", "refresh"),
-        )
-        layout.addWidget(self.artifact_empty)
-        return page
-
-    def _build_catalogue(self) -> QWidget:
-        page, layout = self._page("Artifact Catalogue", "Browse the 50 registered artifacts and their current readiness state.")
-        filters = QHBoxLayout()
-        self.catalogue_search = self._line_edit("editCatalogueSearch", "Search artifact ID or name")
-        self.catalogue_category = QComboBox()
-        self.catalogue_category.setObjectName("comboCatalogueCategory")
-        self.catalogue_category.addItems(["All categories", *self.CATEGORIES.keys(), "Other"])
-        self.catalogue_readiness = QComboBox()
-        self.catalogue_readiness.setObjectName("comboCatalogueReadiness")
-        self.catalogue_readiness.addItems(
-            ["All check statuses", "Not checked", "Checking…", "Checked"]
-        )
-        filters.addWidget(self.catalogue_search, 2)
-        filters.addWidget(self.catalogue_category, 1)
-        filters.addWidget(self.catalogue_readiness, 1)
-        layout.addLayout(filters)
-        self.catalogue_count = QLabel("50 registered artifacts")
-        self.catalogue_count.setObjectName("secondaryText")
-        layout.addWidget(self.catalogue_count)
-        self.catalogue_table = self._table(
-            ["ID", "Artifact", "Category", "Check Status", "Prerequisites"],
-            "tableCatalogue",
-        )
-        self.catalogue_table.setMinimumHeight(300)
-        self.catalogue_table.setColumnWidth(0, 72)
-        self.catalogue_table.setColumnWidth(2, 150)
-        self.catalogue_table.setColumnWidth(3, 170)
-        self.catalogue_table.setColumnWidth(4, 170)
-        self.catalogue_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        layout.addWidget(self.catalogue_table, 1)
-        self.catalogue_empty = EmptyState(
-            "archive",
-            "No matching artifacts",
-            "Clear the search or filters.",
-            self._button("Clear filters", "btnClearCatalogueFilters", "refresh"),
-        )
-        layout.addWidget(self.catalogue_empty)
-        self.catalogue_details = QFrame()
-        self.catalogue_details.setObjectName("detailPanel")
-        detail_layout = QVBoxLayout(self.catalogue_details)
-        detail_heading = QHBoxLayout()
-        self.catalogue_detail_name = QLabel("Artifact Details")
-        self.catalogue_detail_name.setObjectName("sectionTitle")
-        self.catalogue_detail_status = StatusBadge()
-        detail_heading.addWidget(self.catalogue_detail_name, 1)
-        detail_heading.addWidget(self.catalogue_detail_status)
-        detail_layout.addLayout(detail_heading)
-        self.catalogue_detail_description = CatalogueDetailTextEdit()
-        self.catalogue_detail_description.setReadOnly(True)
-        self.catalogue_detail_description.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
-        self.catalogue_detail_description.setObjectName("secondaryText")
-        self.catalogue_detail_description.setPlaceholderText(
-            "Select an artifact to see what it collects, its source, outputs, and requirements."
-        )
-        detail_layout.addWidget(self.catalogue_detail_description)
-        self.catalogue_readiness_notes = QLabel("Readiness notes appear here.")
-        self.catalogue_readiness_notes.setWordWrap(True)
-        self.catalogue_readiness_notes.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.catalogue_readiness_notes.setObjectName("secondaryText")
-        detail_layout.addWidget(self.catalogue_readiness_notes)
-        self.catalogue_technical = QGroupBox("Technical details")
-        self.catalogue_technical.setCheckable(True)
-        self.catalogue_technical.setChecked(False)
-        technical_layout = QVBoxLayout(self.catalogue_technical)
-        self.catalogue_technical_text = QPlainTextEdit()
-        self.catalogue_technical_text.setReadOnly(True)
-        self.catalogue_technical_text.setMaximumHeight(90)
-        technical_layout.addWidget(self.catalogue_technical_text)
-        detail_layout.addWidget(self.catalogue_technical)
-        layout.addWidget(self.catalogue_details)
-        return page
-
-    def _build_monitor(self) -> QWidget:
-        page, layout = self._page("Collection Monitor", "Track acquisition progress and review collection results.")
-        layout.setSpacing(6)
-        self.monitor_scroll = page.findChild(QScrollArea)
-        if self.monitor_scroll is None:
-            raise RuntimeError("The Collection Monitor page requires its scroll area.")
-        self.monitor_scroll.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
-        )
-        self.monitor_empty = EmptyState(
-            "activity",
-            "No acquisition is running",
-            "Start an acquisition to see its queue, resource usage, and activity.",
-            self._button("Go to Acquisition", "btnMonitorGoAcquisition", "download", "primary"),
-        )
-        layout.addWidget(self.monitor_empty, 1)
-        self.monitor_content = QWidget()
-        monitor_layout = QVBoxLayout(self.monitor_content)
-        monitor_layout.setContentsMargins(0, 0, 0, 0)
-        monitor_layout.setSpacing(4)
-        run_header = QFrame()
-        run_header.setObjectName("surfaceCard")
-        run_header_layout = QHBoxLayout(run_header)
-        run_text = QVBoxLayout()
-        self.monitor_status = QLabel("No active run.")
-        self.monitor_status.setObjectName("sectionTitle")
-        self.monitor_status.setWordWrap(True)
-        self.monitor_run_meta = QLabel("Run details will appear here.")
-        self.monitor_run_meta.setObjectName("secondaryText")
-        self.monitor_run_meta.setWordWrap(True)
-        self.monitor_run_meta.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        run_text.addWidget(self.monitor_status)
-        run_text.addWidget(self.monitor_run_meta)
-        self.monitor_run_badge = StatusBadge("Idle", "neutral")
-        self.monitor_elapsed = QLabel("Elapsed —")
-        self.monitor_elapsed.setObjectName("secondaryText")
-        run_header_layout.addLayout(run_text, 1)
-        run_header_layout.addWidget(self.monitor_elapsed)
-        run_header_layout.addWidget(self.monitor_run_badge)
-        monitor_layout.addWidget(run_header)
-
-        self.monitor_metrics: dict[str, MetricCard] = {}
-        metric_row = QHBoxLayout()
-        for key, title, icon_name in (
-            ("queued", "QUEUED", "clock"),
-            ("running", "RUNNING", "activity"),
-            ("succeeded", "SUCCESSFUL", "check"),
-            ("partial", "PARTIAL", "info"),
-            ("failed", "FAILED", "info"),
-            ("skipped", "SKIPPED", "info"),
-            ("cancelled", "CANCELLED", "stop"),
-        ):
-            card = MetricCard(title, "0", "", icon_name)
-            card.setMinimumHeight(64)
-            card.setMinimumWidth(0)
-            card.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Preferred,
-            )
-            card.layout().setContentsMargins(10, 7, 10, 7)
-            card.layout().setSpacing(3)
-            card.title_label.setWordWrap(True)
-            card.title_label.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Preferred,
-            )
-            card.detail_label.hide()
-            self.monitor_metrics[key] = card
-            metric_row.addWidget(card, 1)
-        monitor_layout.addLayout(metric_row)
-
-        current_panel = QFrame()
-        current_panel.setObjectName("surfaceCard")
-        current_layout = QVBoxLayout(current_panel)
-        current_header = QHBoxLayout()
-        self.monitor_current_artifact = QLabel("Waiting for acquisition")
-        self.monitor_current_artifact.setObjectName("sectionTitle")
-        self.monitor_current_artifact.setWordWrap(True)
-        self.monitor_current_artifact.setToolTip("Current collector")
-        self.monitor_current_detail = QLabel("The current artifact and progress will appear here.")
-        self.monitor_current_detail.setObjectName("secondaryText")
-        self.monitor_current_detail.setWordWrap(True)
-        self.monitor_current_progress = QProgressBar()
-        self.monitor_current_progress.setRange(0, 100)
-        self.monitor_current_progress.setValue(0)
-        current_header.addWidget(self.monitor_current_artifact, 1)
-        current_header.addWidget(self.monitor_current_progress)
-        current_layout.addLayout(current_header)
-        current_layout.addWidget(self.monitor_current_detail)
-        monitor_layout.addWidget(current_panel)
-
-        charts_row = QHBoxLayout()
-        self.monitor_charts = {
-            "cpu": ResourceChart("System CPU", "cpu", "%", (0, 100)),
-            "memory": ResourceChart("System memory used", "memory", "%", (0, 100)),
-            "disk": ResourceChart("Destination free space", "disk", " GiB"),
-        }
-        for chart in self.monitor_charts.values():
-            chart.setMinimumHeight(100)
-            chart.setMinimumWidth(0)
-            chart.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Preferred,
-            )
-            chart.chart_view.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Expanding,
-            )
-            chart.value_label.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Preferred,
-            )
-            chart.title_label.setWordWrap(True)
-            chart.title_label.setSizePolicy(
-                QSizePolicy.Policy.Ignored,
-                QSizePolicy.Policy.Preferred,
-            )
-            chart.chart_view.setMinimumHeight(44)
-            chart.chart_view.setMaximumHeight(60)
-            charts_row.addWidget(chart, 1)
-        monitor_layout.addLayout(charts_row)
-
-        lower = QHBoxLayout()
-        lower.setSpacing(10)
-        self.monitor_table = self._table(["Artifact", "State", "Started", "Duration"], "tableMonitorQueue")
-        self.monitor_table.setMinimumHeight(120)
-        self.monitor_table.setMaximumHeight(190)
-        self.monitor_table.verticalHeader().setDefaultSectionSize(26)
-        self.monitor_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.monitor_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.monitor_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.monitor_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
-        self.run_timeline = ActivityTimeline("Run activity")
-        self.run_timeline.setMaximumHeight(190)
-        lower.addWidget(self.monitor_table, 6)
-        lower.addWidget(self.run_timeline, 4)
-        monitor_layout.addLayout(lower, 1)
-
-        controls = QVBoxLayout()
-        run_controls = QHBoxLayout()
-        self.cancel_current_button = self._button("Cancel current job", "btnCancelCurrentJob", "stop", "danger")
-        self.cancel_run_button = self._button("Cancel entire run", "btnCancelEntireRun", "stop", "danger")
-        run_controls.addWidget(self.cancel_current_button)
-        run_controls.addWidget(self.cancel_run_button)
-        run_controls.addStretch(1)
-        controls.addLayout(run_controls)
-
-        diagnostic_controls = QHBoxLayout()
-        self.diagnostics_toggle = QCheckBox("Technical details")
-        self.diagnostics_toggle.setObjectName("toggleDiagnostics")
-        diagnostic_controls.addWidget(self.diagnostics_toggle)
-        self.diagnostics_search = self._line_edit("editDiagnosticsSearch", "Filter diagnostics")
-        self.diagnostics_search.setMinimumWidth(0)
-        self.diagnostics_search.setMaximumWidth(220)
-        diagnostic_controls.addWidget(self.diagnostics_search, 1)
-        self.diagnostics_autoscroll = QCheckBox("Auto-scroll")
-        self.diagnostics_autoscroll.setChecked(True)
-        diagnostic_controls.addWidget(self.diagnostics_autoscroll)
-        diagnostic_controls.addWidget(self._button("Copy Details", "btnCopyDiagnostics", "file"))
-        controls.addLayout(diagnostic_controls)
-        monitor_layout.addLayout(controls)
-        self.diagnostics = QPlainTextEdit()
-        self.diagnostics.setObjectName("textDiagnostics")
-        self.diagnostics.setReadOnly(True)
-        self.diagnostics.setMaximumBlockCount(1000)
-        self.diagnostics.setMaximumHeight(150)
-        self.diagnostics.hide()
-        monitor_layout.addWidget(self.diagnostics)
-        layout.addWidget(self.monitor_content, 1)
-        self.monitor_content.hide()
-        return page
-
-    def _build_outputs(self) -> QWidget:
-        page, layout = self._page("Collected Artifacts", "Browse files collected for a case and open the saved evidence folder.")
-        row = QHBoxLayout()
-        self.output_case_combo = QComboBox()
-        self.output_case_combo.setObjectName("comboOutputCase")
-        self.output_run_combo = QComboBox()
-        self.output_run_combo.setObjectName("comboOutputRun")
-        row.addWidget(self.output_case_combo, 1)
-        row.addWidget(self.output_run_combo, 1)
-        layout.addLayout(row)
-        self.output_search = self._line_edit("editOutputSearch", "Search files")
-        layout.addWidget(self.output_search)
-        self.output_run_summary = QLabel("Select an acquisition run to review its outcomes.")
-        self.output_run_summary.setObjectName("secondaryText")
-        self.output_run_summary.setWordWrap(True)
-        self.output_run_summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(self.output_run_summary)
-        self.output_table = self._table(
-            ["Artifact / file", "Full path", "Size", "Created", "Modified", "Status"],
-            "tableOutputs",
-        )
-        self.output_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.output_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        for column in (2, 3, 4, 5):
-            self.output_table.horizontalHeader().setSectionResizeMode(
-                column,
-                QHeaderView.ResizeMode.ResizeToContents,
-            )
-        layout.addWidget(self.output_table, 1)
-        self.outputs_empty = EmptyState(
-            "folder_check",
-            "No output files found",
-            "Choose a case and run, or start an acquisition.",
-            self._button("Go to Acquisition", "btnOutputsGoAcquisition", "download"),
-        )
-        layout.addWidget(self.outputs_empty)
-        row = QHBoxLayout()
-        for text, name in (
-            ("Open Folder", "btnOpenOutputFolder"), ("Preview", "btnPreviewOutput"),
-            ("Copy Path", "btnCopyOutputPath"), ("Refresh", "btnRefreshOutputs"),
-        ):
-            icon_name = {
-                "Open Folder": "open",
-                "Preview": "file",
-                "Copy Path": "file",
-                "Refresh": "refresh",
-            }[text]
-            row.addWidget(self._button(text, name, icon_name))
-        layout.addLayout(row)
-        self.output_preview = QPlainTextEdit()
-        self.output_preview.setObjectName("textOutputPreview")
-        self.output_preview.setReadOnly(True)
-        self.output_preview.setMaximumHeight(160)
-        self.output_preview.setPlaceholderText("Preview supported text and JSON files here.")
-        layout.addWidget(self.output_preview)
-        return page
-
-    def _build_history(self) -> QWidget:
-        page, layout = self._page("Acquisition History", "Review previous acquisition runs and their recorded outcomes.")
-        self.history_search = self._line_edit("editHistorySearch", "Search run ID, profile, or status")
-        layout.addWidget(self.history_search)
-        self.history_table = self._table(["Run", "Case", "Profile", "Status", "Started"], "tableHistory")
-        self.history_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.history_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        layout.addWidget(self.history_table, 1)
-        self.history_empty = EmptyState(
-            "history",
-            "No acquisition runs yet",
-            "Review an acquisition plan and start a run to see its history.",
-            self._button("Go to Acquisition", "btnHistoryGoAcquisition", "download"),
-        )
-        layout.addWidget(self.history_empty)
-        row = QHBoxLayout()
-        for text, name in (
-            ("Open Run", "btnOpenHistoryRun"), ("Open Output", "btnOpenHistoryFolder"),
-            ("Rerun Selection", "btnRerunSelection"), ("Copy Run ID", "btnCopyRunId"),
-        ):
-            icon_name = {
-                "Open Run": "activity",
-                "Open Output": "open",
-                "Rerun Selection": "refresh",
-                "Copy Run ID": "file",
-            }[text]
-            row.addWidget(self._button(text, name, icon_name))
-        layout.addLayout(row)
-        return page
-
-    def _build_audit(self) -> QWidget:
-        page, layout = self._page("Audit Logs", "Review timestamped application and acquisition activity.")
-        row = QHBoxLayout()
-        self.audit_search = self._line_edit("editAuditSearch", "Search audit events")
-        self.audit_severity = QComboBox()
-        self.audit_severity.setObjectName("comboAuditSeverity")
-        self.audit_severity.addItems(["All", "Info", "Warning", "Error"])
-        row.addWidget(self.audit_search, 1)
-        row.addWidget(self.audit_severity)
-        row.addWidget(self._button("Refresh", "btnRefreshAudit", "refresh"))
-        row.addWidget(self._button("Copy Event", "btnCopyAuditEvent", "file"))
-        layout.addLayout(row)
-        self.audit_table = self._table(["Time", "Severity", "Activity", "Case", "Run", "Details"], "tableAudit")
-        self.audit_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self.audit_table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.Stretch)
-        layout.addWidget(self.audit_table, 1)
-        self.audit_empty = EmptyState(
-            "audit", "No activity recorded", "Application events will appear here as you use the suite."
-        )
-        layout.addWidget(self.audit_empty)
-        return page
-
-    def _build_settings(self) -> QWidget:
-        page, layout = self._page("Settings", "Set display preferences and the default evidence destination.")
-        form = QFormLayout()
-        form.setVerticalSpacing(14)
-        self.theme_combo = QComboBox()
-        self.theme_combo.setObjectName("comboTheme")
-        self.theme_combo.addItems(["Light", "Dark", "Graphite"])
-        self.preserve_check = QCheckBox("Preserve auto-collected prerequisites when rerunning")
-        self.preserve_check.setObjectName("checkPreservePrerequisites")
-        self.notifications_check = QCheckBox("Enable notifications")
-        self.notifications_check.setObjectName("checkNotifications")
-        self.reduced_motion_check = QCheckBox("Reduce motion")
-        self.reduced_motion_check.setObjectName("checkReducedMotion")
-        self.resource_interval = QSpinBox()
-        self.resource_interval.setObjectName("spinResourceInterval")
-        self.resource_interval.setRange(1, 60)
-        self.resource_interval.setSuffix(" seconds")
-        self.storage_parent_label = QLabel("")
-        self.storage_parent_label.setWordWrap(True)
-        storage_row = QHBoxLayout()
-        storage_row.addWidget(self.storage_parent_label, 1)
-        storage_row.addWidget(self._button("Choose Storage Parent", "btnChooseStorageParent"))
-        self.prerequisite_policy_button = self._button(
-            "Prerequisite Policy",
-            "btnSettingsPrerequisitePolicy",
-            "info",
-        )
-        storage = QWidget()
-        storage.setLayout(storage_row)
-        form.addRow("Theme", self.theme_combo)
-        form.addRow("Prerequisites", self.preserve_check)
-        form.addRow("Notifications", self.notifications_check)
-        form.addRow("Motion", self.reduced_motion_check)
-        form.addRow("Resource refresh", self.resource_interval)
-        form.addRow("Case storage", storage)
-        form.addRow("Policy details", self.prerequisite_policy_button)
-        settings_panel = QFrame()
-        settings_panel.setObjectName("surfaceCard")
-        settings_layout = QVBoxLayout(settings_panel)
-        settings_layout.setContentsMargins(22, 20, 22, 20)
-        heading = QLabel("Application preferences")
-        heading.setObjectName("sectionTitle")
-        settings_layout.addWidget(heading)
-        settings_layout.addLayout(form)
-        settings_layout.addStretch(1)
-        layout.addWidget(settings_panel)
-        layout.addStretch(1)
-        return page
-
-    def _build_help(self) -> QWidget:
-        page, layout = self._page(
-            "Help & About", "Local collector references, release information, and current limitations."
-        )
-        help_panel = QFrame()
-        help_panel.setObjectName("surfaceCard")
-        help_layout = QVBoxLayout(help_panel)
-        help_layout.setContentsMargins(20, 18, 20, 18)
-        help_title = QLabel("Custos Forensic Suite")
-        help_title.setObjectName("sectionTitle")
-        help_layout.addWidget(help_title)
-        help_layout.addWidget(
-            QLabel(
-                "This provisional desktop release manages cases, reviews acquisition plans, and runs the "
-                "registered Windows collectors. Successful execution does not certify that an acquisition is complete."
-            )
-        )
-        help_actions = QHBoxLayout()
-        help_actions.addWidget(self._button("Collector Guides", "linkCollectorGuides", "folder"))
-        help_actions.addWidget(self._button("Prerequisite policy", "linkPrerequisitePolicy", "info"))
-        help_actions.addWidget(self._button("About Custos", "btnAbout", "shield"))
-        help_layout.addLayout(help_actions)
-        limitations = QLabel(
-            "Registry integrations remain provisional. Twelve A08-dependent artifacts are blocked in Standard. "
-            "Case-level integrity verification, encryption, chain of custody, forensic timelines, and reports are future capabilities."
-        )
-        limitations.setObjectName("secondaryText")
-        limitations.setWordWrap(True)
-        help_layout.addWidget(limitations)
-        layout.addWidget(help_panel)
-        layout.addStretch(1)
-        return page
 
     def _connect_actions(self) -> None:
         self.command_button.clicked.connect(self.open_command_palette)
         self.readiness_button.clicked.connect(self.show_readiness)
         self.collapse_button.clicked.connect(self.toggle_sidebar)
         self.theme_button.clicked.connect(self.toggle_theme)
-        self.case_selector.currentIndexChanged.connect(self._active_case_selection_changed)
+        self.settings_theme_button.clicked.connect(self.toggle_theme)
+        self.case_select_button.clicked.connect(self._open_case_selector)
         self.findChild(QPushButton, "btnCreateCase").clicked.connect(self.create_case)
         self.findChild(QPushButton, "btnCaseCreate").clicked.connect(self.create_case)
-        self.findChild(QPushButton, "btnOpenCase").clicked.connect(self._open_case_selector)
-        self.dashboard_open_case_button.clicked.connect(self._open_case_selector)
+
+        self.dashboard_open_case_button.clicked.connect(lambda: self.navigate("cases"))
         self.dashboard_cases_empty.findChild(QPushButton, "btnDashboardCreateEmptyCase").clicked.connect(self.create_case)
         self.dashboard_run_link.clicked.connect(lambda: self.navigate("monitor"))
+        self.findChild(QPushButton, "btnDashboardViewCases").clicked.connect(lambda: self.navigate("cases"))
+        self.findChild(QPushButton, "btnDashboardRunHistory").clicked.connect(lambda: self.navigate("history"))
+        self.findChild(QPushButton, "btnDashboardPlanAcquisition").clicked.connect(lambda: self.navigate("acquisition"))
         self.findChild(QPushButton, "btnCaseOpen").clicked.connect(self.open_selected_case)
         for button in self.findChildren(QPushButton, "btnStartAcquisition"):
             button.clicked.connect(self.start_acquisition)
@@ -1743,7 +947,6 @@ class MainWindow(QMainWindow):
         )
         self.findChild(QPushButton, "btnCustosUseGuide").clicked.connect(self.show_use_guide)
         self.prerequisite_policy_button.clicked.connect(self.show_prerequisite_policy)
-        self.findChild(QPushButton, "btnFullProfile").clicked.connect(self.explain_full_profile)
         for search in (self.catalogue_search,):
             search.textChanged.connect(self._filter_catalogue)
         self.catalogue_category.currentTextChanged.connect(self._filter_catalogue)
@@ -1755,33 +958,58 @@ class MainWindow(QMainWindow):
         self.findChild(QPushButton, "btnOutputsGoAcquisition").clicked.connect(lambda: self.navigate("acquisition"))
         self.findChild(QPushButton, "btnCancelCurrentJob").clicked.connect(self.cancel_current_job)
         self.findChild(QPushButton, "btnCancelEntireRun").clicked.connect(self.cancel_entire_run)
-        self.diagnostics_toggle.toggled.connect(self.diagnostics.setVisible)
+        self.diagnostics_toggle.toggled.connect(self._set_monitor_diagnostics_visible)
         self.diagnostics_search.textChanged.connect(self._filter_diagnostics)
         self.findChild(QPushButton, "btnCopyDiagnostics").clicked.connect(self.copy_diagnostics)
         self.output_case_combo.currentIndexChanged.connect(self._output_case_changed)
+        self.output_case_combo.activated.connect(self._output_case_activated)
         self.output_run_combo.currentIndexChanged.connect(self.refresh_outputs)
-        self.output_search.textChanged.connect(self.refresh_outputs)
+        self.output_run_combo.activated.connect(self._output_run_activated)
+        for grid, column in ((self.output_table, 2), (self.audit_table, 1), (self.history_table, 2),
+                             (self.recent_cases, 3), (self.case_table, 3)):
+            grid.setItemDelegateForColumn(column, StatusDelegate(grid))
+        self._reader = OutputReader(self, self.output_discovery)
+        self._reader.ready.connect(self._outputs_ready)
+        self._listing_key = None
+        self._all_files = []
+        self._batch_timer = QTimer(self)
+        self._batch_timer.setSingleShot(True)
+        self._batch_timer.timeout.connect(self._next_output_batch)
+        self._debounce(self.output_search, self._filter_outputs)
+        self.output_table.itemSelectionChanged.connect(self._show_output_details)
         self.findChild(QPushButton, "btnOpenOutputFolder").clicked.connect(self.open_output_folder)
         self.findChild(QPushButton, "btnPreviewOutput").clicked.connect(self.preview_output)
         self.findChild(QPushButton, "btnCopyOutputPath").clicked.connect(self.copy_output_path)
         self.findChild(QPushButton, "btnRefreshOutputs").clicked.connect(
             lambda: self.refresh_output_cases()
         )
-        self.history_search.textChanged.connect(self.refresh_history)
+        self._debounce(self.history_search, self.refresh_history)
         self.findChild(QPushButton, "btnHistoryGoAcquisition").clicked.connect(lambda: self.navigate("acquisition"))
         self.findChild(QPushButton, "btnOpenHistoryRun").clicked.connect(self.open_history_run)
         self.findChild(QPushButton, "btnOpenHistoryFolder").clicked.connect(self.open_history_folder)
         self.findChild(QPushButton, "btnRerunSelection").clicked.connect(self.rerun_selection)
         self.findChild(QPushButton, "btnCopyRunId").clicked.connect(self.copy_run_id)
-        self.audit_search.textChanged.connect(self.refresh_audit)
+        self._debounce(self.audit_search, self.refresh_audit)
         self.audit_severity.currentTextChanged.connect(self.refresh_audit)
+        self.audit_table.itemSelectionChanged.connect(self._show_audit_details)
         self.findChild(QPushButton, "btnRefreshAudit").clicked.connect(self.refresh_audit)
+        self.findChild(QPushButton, "btnRefreshReadiness").clicked.connect(
+            lambda: self._refresh_settings_readiness(record=True)
+        )
         self.findChild(QPushButton, "btnCopyAuditEvent").clicked.connect(self.copy_audit_event)
-        self.theme_combo.currentTextChanged.connect(lambda value: self.save_preference("theme", value.lower(), apply_theme=True))
+        self.theme_combo.currentTextChanged.connect(
+            lambda value: self.save_preference(
+                "theme",
+                {"Light": "light", "Dark": "dark", "Ember Glass": "graphite"}.get(value, "light"),
+                apply_theme=True,
+            )
+        )
         self.preserve_check.toggled.connect(lambda value: self.save_preference("preserve_prerequisites", value))
         self.notifications_check.toggled.connect(lambda value: self.save_preference("notifications", value))
         self.reduced_motion_check.toggled.connect(lambda value: self.save_preference("reduced_motion", value))
-        self.resource_interval.valueChanged.connect(self.set_resource_interval)
+        self.resource_interval.currentIndexChanged.connect(
+            lambda *_: self.set_resource_interval(self.resource_interval.currentData())
+        )
         self.findChild(QPushButton, "btnChooseStorageParent").clicked.connect(self.choose_storage_parent)
         self.findChild(QPushButton, "linkCollectorGuides").clicked.connect(
             lambda: self.open_local_path(self.project_root / "Artifacts Collectors")
@@ -1790,6 +1018,19 @@ class MainWindow(QMainWindow):
             self.show_prerequisite_policy
         )
         self.findChild(QPushButton, "btnAbout").clicked.connect(self.show_about)
+
+    def _debounce(self, field, callback):
+        timer = QTimer(self)
+        timer.setSingleShot(True)
+        timer.setInterval(175)
+        timer.timeout.connect(callback)
+        field.textChanged.connect(lambda *_: timer.start())
+
+    def _local_find(self):
+        edit = self.stack.currentWidget().findChild(QLineEdit)
+        if edit and edit.isVisible():
+            edit.setFocus()
+            edit.selectAll()
 
     def _install_shortcuts(self) -> None:
         actions = (
@@ -1804,10 +1045,12 @@ class MainWindow(QMainWindow):
             ("Alt+9", lambda: self.navigate("settings")),
             ("Alt+0", lambda: self.navigate("help")),
             ("Ctrl+N", self.create_case),
-            ("Ctrl+O", self.open_selected_case),
+            ("Ctrl+O", self._open_case_selector),
+            ("Ctrl+F", self._local_find),
+            ("F1", lambda: self.navigate("help")),
             ("Ctrl+K", self.open_command_palette),
             ("F5", self.refresh_active_page),
-            ("Ctrl+R", self.show_readiness),
+            ("Ctrl+R", self.refresh_active_page),
             ("Ctrl+Q", self.close),
             ("Ctrl+,", lambda: self.navigate("settings")),
         )
@@ -1823,16 +1066,26 @@ class MainWindow(QMainWindow):
             self._notify(f"Unknown page: {page}", "warning")
             return
         self.stack.setCurrentWidget(widget)
-        self.page_title.setText(self.PAGE_TITLES[page])
+        self.page_title = self.page_title_widgets[self.PAGE_TITLES[page]]
         for key, button in self.nav_buttons.items():
             button.setChecked(key == page)
+            tint = self._palette.muted
+            button.setIcon(svg_icon(button.property("iconName"), tint, 18))
+        if page != "acquisition":
+            widget.findChild(QScrollArea).verticalScrollBar().setValue(0)
         if page == "cases":
             self.refresh_cases()
         elif page == "dashboard":
+            self._update_dashboard_metrics()
             self.refresh_recent_cases()
             self.refresh_activity_timeline()
         elif page == "outputs":
             self.refresh_output_cases(refresh_files=False)
+            key = self.output_case_combo.currentData(), self.output_run_combo.currentData()
+            if key != self._listing_key:
+                self.refresh_outputs()
+        elif page == "history" and not self._history_loaded:
+            self.refresh_history()
         elif page == "audit":
             self.refresh_audit()
         elif page == "catalogue":
@@ -1849,7 +1102,6 @@ class MainWindow(QMainWindow):
         QMessageBox.critical(self, "Action failed", message)
 
     def _success(self, message: str) -> None:
-        self.statusBar().showMessage(message, 5000)
         self._notify(message, "success")
 
     def _notify(self, message: str, tone: str = "info") -> None:
@@ -1858,10 +1110,34 @@ class MainWindow(QMainWindow):
         palette = self._palette
         tone_color = color_for(palette, tone)
         icon_name = "check" if tone == "success" else ("info" if tone != "error" else "shield")
-        self.toast.show_message(message, icon_name, tone_color)
+        lower = message.casefold()
+        if "prerequisite" in lower and "cancel" in lower:
+            title = "Prerequisite collection cancelled"
+        elif "artifact" in lower and "cancel" in lower:
+            title = "Artifact collection cancelled"
+        elif "acquisition" in lower and "cancel" in lower:
+            title = "Acquisition cancelled"
+        else:
+            title = "Custos notification"
+        self.toast.show_message(message, icon_name, tone_color, title=title)
 
     def resizeEvent(self, event: Any) -> None:
         super().resizeEvent(event)
+        if hasattr(self, "theme_button"):
+            compact = self.width() < 895
+            if compact != self._compact_width:
+                self._compact_width = compact
+                self._sidebar_collapsed = compact
+                self._sync_sidebar()
+            else:
+                self._fit_header()
+        if hasattr(self, "help_action_row"):
+            direction = (
+                QBoxLayout.Direction.TopToBottom
+                if self.width() < 1000
+                else QBoxLayout.Direction.LeftToRight
+            )
+            self.help_action_row.layout().setDirection(direction)
         if hasattr(self, "toast") and self.toast.isVisible():
             self.toast.reposition()
 
@@ -1871,9 +1147,7 @@ class MainWindow(QMainWindow):
             self.refresh_recent_cases()
             self.refresh_catalogue()
             self.refresh_history()
-            self.refresh_audit()
-            self.refresh_output_cases()
-            self._load_preferences()
+            self._listing_key = None
             self._refresh_case_selector()
             self._refresh_resource_display()
             self.refresh_activity_timeline()
@@ -1894,7 +1168,11 @@ class MainWindow(QMainWindow):
             self.refresh_catalogue()
             self._filter_artifacts()
         elif page is self.pages["outputs"]:
-            self.refresh_outputs()
+            self.refresh_output_cases()
+        elif page is self.pages["catalogue"]:
+            self.refresh_catalogue()
+        elif page is self.pages["settings"]:
+            self._refresh_settings_readiness(record=True)
         elif page is self.pages["history"]:
             self.refresh_history()
         elif page is self.pages["audit"]:
@@ -1910,37 +1188,48 @@ class MainWindow(QMainWindow):
         if status_filter != "all statuses":
             cases = [case for case in cases if case.status == status_filter]
         selected_id = self._selected_case_id()
+        self.case_table.clearSelection()
+        self.case_table.setCurrentCell(-1, -1)
         self.case_table.setRowCount(len(cases))
         for row, case in enumerate(cases):
             self._set_table_item(self.case_table, row, 0, case.name, case.case_id)
             self._set_table_item(self.case_table, row, 1, case.reference, case.case_id)
             self._set_table_item(self.case_table, row, 2, case.examiner, case.case_id)
-            status_badge = StatusBadge(
-                "Open" if case.status == "open" else "Closed",
-                "ready" if case.status == "open" else "neutral",
-            )
-            self.case_table.setCellWidget(row, 3, status_badge)
+            status = self._set_table_item(self.case_table, row, 3, case.status.title(), case.case_id)
+            status.setData(Qt.UserRole + 1, "ready" if case.status == "open" else "neutral")
             local_time, original_time = self._local_timestamp(case.updated_at)
             self._set_table_item(self.case_table, row, 4, local_time, case.case_id, f"Stored timestamp: {original_time}")
             if case.case_id == selected_id:
                 self.case_table.selectRow(row)
+        if cases and not self.case_table.selectedItems():
+            self.case_table.selectRow(0)
+        self.case_table.fit()
         self.case_empty.setVisible(not cases)
         self.case_table.setVisible(bool(cases))
+        self.case_count_label.setText(f"{len(cases)} records")
         self._update_case_buttons()
 
     def refresh_recent_cases(self) -> None:
-        cases = self.case_service.list_cases()[:8]
+        cases = self.case_service.list_cases()[:4]
         self.recent_cases.setRowCount(len(cases))
         for row, case in enumerate(cases):
             self._set_table_item(self.recent_cases, row, 0, case.name, case.case_id)
             self._set_table_item(self.recent_cases, row, 1, case.reference, case.case_id)
-            status_badge = StatusBadge(
-                "Open" if case.status == "open" else "Closed",
-                "ready" if case.status == "open" else "neutral",
+            self._set_table_item(self.recent_cases, row, 2, case.examiner, case.case_id)
+            status = self._set_table_item(self.recent_cases, row, 3, case.status.title(), case.case_id)
+            status.setData(Qt.UserRole + 1, "ready" if case.status == "open" else "neutral")
+            updated, original = self._local_timestamp(case.updated_at)
+            self._set_table_item(
+                self.recent_cases,
+                row,
+                4,
+                updated,
+                case.case_id,
+                f"Stored timestamp: {original}",
             )
-            self.recent_cases.setCellWidget(row, 2, status_badge)
         self.dashboard_cases_empty.setVisible(not cases)
         self.recent_cases.setVisible(bool(cases))
+        self.recent_cases.fit()
 
     def _selected_case_id(self) -> str | None:
         row = self.case_table.currentRow()
@@ -1962,18 +1251,35 @@ class MainWindow(QMainWindow):
         for name in ("btnCaseOpen", "btnCaseEdit", "btnCaseClose", "btnCaseReopen", "btnCaseHistory"):
             button = self.findChild(QPushButton, name)
             button.setEnabled(case is not None)
+        self.findChild(QPushButton, "btnCaseEdit").setEnabled(case is not None and case.status == "open")
         self.findChild(QPushButton, "btnCaseClose").setEnabled(case is not None and case.status == "open")
         self.findChild(QPushButton, "btnCaseReopen").setEnabled(case is not None and case.status == "closed")
         if case is None:
-            self.case_detail_label.setText("Select a case to see its details and actions.")
-        else:
-            local_time, original_time = self._local_timestamp(case.updated_at)
-            self.case_detail_label.setText(
-                f"{case.name} · {case.reference} · {case.examiner} · {case.status.title()} · Updated {local_time}"
-            )
-            self.case_detail_label.setToolTip(
-                f"{case.description or 'No description'}\n\nStorage: {case.storage_path}\nStored timestamp: {original_time}"
-            )
+            self.case_record_details.set_record([])
+
+            return
+        updated_utc, original_time = self._local_timestamp(case.updated_at)
+        self.case_record_details.set_record(
+            [
+                ("Case name", case.name, "folder", "", 1),
+                ("Reference", case.reference, "layers", "", 1),
+                ("Examiner", case.examiner, "info", "", 1),
+                (
+                    "Status",
+                    case.status.title(),
+                    "activity",
+                    "ready" if case.status == "open" else "neutral",
+                    1,
+                ),
+                ("Updated (UTC)", updated_utc, "history", "", 1),
+                ("Updated (PKT)", self._pakistan_timestamp(case.updated_at), "history", "", 1),
+            ]
+        )
+        self.case_record_details.setToolTip(
+            f"Description: {case.description or 'Not provided'}\n"
+            f"Evidence destination: {case.storage_path}\nStored timestamp: {original_time}"
+        )
+
 
     def create_case(self) -> None:
         dialog = CaseDialog(self, storage_parent=self._storage_parent(), palette=self._palette)
@@ -2035,6 +1341,7 @@ class MainWindow(QMainWindow):
         try:
             snapshot = load_case_details(self.database, self.case_service, case_id)
             dialog = CaseDetailsDialog(self, snapshot)
+            dialog.finished.connect(dialog.deleteLater)
             if (
                 dialog.exec() == QDialog.DialogCode.Accepted
                 and dialog.action == "open"
@@ -2058,74 +1365,64 @@ class MainWindow(QMainWindow):
     def _set_active_case(self, case: CaseRecord | None) -> None:
         self._invalidate_plan_review()
         self.active_case = case
-        if case is None:
-            self.active_case_label.setText("No active case")
-            self.active_case_label.setToolTip("")
-            self.welcome_case.setText("Create or open a case to begin an investigation.")
-        else:
-            self.active_case_label.setText(f"{case.name} · {case.status.title()}")
-            self.active_case_label.setToolTip(f"{case.reference} · {case.storage_path}")
-            self.welcome_case.setText(f"Active case: {case.name} · {case.reference}")
-        if hasattr(self, "case_selector"):
-            self.case_selector.blockSignals(True)
-            index = self.case_selector.findData(case.case_id) if case else 0
-            self.case_selector.setCurrentIndex(index if index >= 0 else 0)
-            self.case_selector.blockSignals(False)
+        if (
+            hasattr(self, "output_case_combo")
+            and not self._output_context_pinned
+            and self.output_case_combo.currentData()
+            != (case.case_id if case is not None else None)
+        ):
+            self.refresh_output_cases()
+        self._refresh_case_selector()
         self._sync_artifact_check_context()
         self._update_dashboard_metrics()
         self._update_selection_summary()
         self._refresh_visible_charts()
 
     def _refresh_case_selector(self) -> None:
-        self.case_selector.blockSignals(True)
-        self.case_selector.clear()
-        self.case_selector.addItem("Select active case…", None)
-        for case in self.case_service.list_cases():
-            self.case_selector.addItem(f"{case.name} · {case.reference}", case.case_id)
-        current = self.case_selector.findData(self.active_case.case_id) if self.active_case else 0
-        self.case_selector.setCurrentIndex(current if current >= 0 else 0)
-        self.case_selector.blockSignals(False)
+
+        if self.active_case is None:
+            label = "Choose a case"
+            tooltip = "Choose an active case"
+        else:
+            full_label = f"{self.active_case.reference}   /   {self.active_case.name}"
+            label = self.case_select_button.fontMetrics().elidedText(
+                full_label,
+                Qt.TextElideMode.ElideRight,
+                max(18, self.case_select_button.width() - 68),
+            )
+            tooltip = f"{full_label}\n{self.active_case.status.title()} · {self.active_case.storage_path}"
+        self.case_select_button.setText(label.replace("&", "&&"))
+        self.case_select_button.setToolTip(tooltip)
+        self.case_select_button.setEnabled(self.active_run_id is None and not self._prerequisite_job_active)
 
     def _open_case_selector(self) -> None:
         try:
+            if self.active_run_id is not None or self._prerequisite_job_active:
+                QMessageBox.information(
+                    self,
+                    "Acquisition in progress",
+                    "The active case cannot be changed while an acquisition is running.",
+                )
+                return
             cases = self.case_service.list_cases()
             if not cases:
                 self.navigate("cases")
                 self._success("No cases are available yet. Create a case to begin.")
                 return
-            labels = [
-                f"{case.name} · {case.reference} [{case.case_id[:8]}]"
-                for case in cases
-            ]
-            selected, accepted = QInputDialog.getItem(
-                self,
-                "Open Case",
-                "Select a case to view its details:",
-                labels,
-                0,
-                False,
+            active_case_id = self.active_case.case_id if self.active_case else None
+
+            def open_case(case_id: str) -> bool:
+                if self.active_case is None or case_id != self.active_case.case_id:
+                    self._activate_case_record(case_id)
+                return self.active_case is not None and self.active_case.case_id == case_id
+
+            dialog = CaseSelectionDialog(
+                self, cases, active_case_id, open_case, self._palette
             )
-            if not accepted:
-                return
-            selected_index = labels.index(selected)
-            self._show_case_details(cases[selected_index].case_id)
+            dialog.exec()
         except (ServiceError, OSError, sqlite3.Error) as exc:
             self._error(exc)
 
-    def _active_case_selection_changed(self, index: int) -> None:
-        case_id = self.case_selector.itemData(index)
-        if case_id is None:
-            self._set_active_case(None)
-            return
-        try:
-            case = self.case_service.get(str(case_id))
-            if case.storage_path.is_symlink() or not case.storage_path.is_dir():
-                raise ServiceError(f"Case storage is missing or moved: {case.storage_path}")
-            self._set_active_case(case)
-            self.audit.record("case.opened", case_id=case.case_id, details={"name": case.name})
-            self.refresh_activity_timeline()
-        except (ServiceError, OSError, sqlite3.Error) as exc:
-            self._error(exc)
 
     def edit_selected_case(self) -> None:
         case_id = self._selected_case_id()
@@ -2187,6 +1484,8 @@ class MainWindow(QMainWindow):
             button.setProperty("checked", name == profile)
             button.style().unpolish(button)
             button.style().polish(button)
+        self.select_all_button.setVisible(custom)
+        self.clear_selection_button.setVisible(custom)
         self._invalidate_plan_review()
         self._filter_artifacts()
         self._update_selection_summary()
@@ -2221,6 +1520,12 @@ class MainWindow(QMainWindow):
                 visible = visible and self._artifact_check_status[artifact.artifact_id] == check_status
             self.artifact_table.setRowHidden(row, not visible)
             shown += int(visible)
+        self.artifact_count_label.setText(f"{shown} records")
+        self.artifact_table.setColumnHidden(2, not any(
+            a.prerequisites and not self.artifact_table.isRowHidden(i)
+            for i, a in enumerate(self.registry.artifacts)
+        ))
+        self.artifact_table.fit()
         self.artifact_empty.setVisible(shown == 0)
         self.artifact_table.setVisible(shown > 0)
 
@@ -2370,8 +1675,17 @@ class MainWindow(QMainWindow):
         ):
             plan = self._reviewed_plan
             layout = layout or self._reviewed_layout
+        self.selected_count.setText(f"{len(plan.selected_ids)} selected")
+        counts = {}
+        for code in plan.selected_ids:
+            category = self._artifact_category(code)
+            counts[category] = counts.get(category, 0) + 1
+        self.selected_count.setToolTip("\n".join(f"{key} · {n}" for key, n in sorted(counts.items())))
         self.plan_summary.setPlainText(
             self._compact_acquisition_summary(plan, layout)
+        )
+        self.acquisition_plan_panel.setVisible(
+            self._reviewed_plan is not None or self.active_run_id is not None
         )
         self._update_acquisition_controls(plan)
 
@@ -2395,6 +1709,8 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "start_acquisition_button"):
             return
         active = self.active_run_id is not None
+        if hasattr(self, "case_select_button"):
+            self.case_select_button.setEnabled(not active and not self._prerequisite_job_active)
         self.profile_combo.setEnabled(not active)
         for checkbox in self.artifact_checks.values():
             checkbox.setEnabled(not active and self.profile_combo.currentText() == "Custom")
@@ -2437,6 +1753,7 @@ class MainWindow(QMainWindow):
             except ServiceError as exc:
                 reason = str(exc)
         enabled = not reason
+        self.start_acquisition_button.setToolTip(reason or "Start this reviewed acquisition")
         self.start_acquisition_button.setEnabled(enabled)
         for button in self.findChildren(QPushButton, "btnStartAcquisition"):
             button.setEnabled(enabled)
@@ -2485,6 +1802,8 @@ class MainWindow(QMainWindow):
             self.prerequisite_pulse_effect.setOpacity(1.0)
         if hasattr(self, "plan_summary"):
             self.plan_summary.setPlainText("Select artifacts and click Review Plan.")
+        if hasattr(self, "acquisition_plan_panel") and self.active_run_id is None:
+            self.acquisition_plan_panel.hide()
 
     def _layout_for_plan(self, plan: AcquisitionPlan) -> RunLayout:
         if self.active_case is None:
@@ -2652,6 +1971,7 @@ class MainWindow(QMainWindow):
                 )
                 tooltip = blocker or message
 
+        self.collect_prerequisite_button.setVisible(bool(dependent_ids))
         self.collect_prerequisite_button.setEnabled(enabled)
         self.collect_prerequisite_button.setToolTip(tooltip)
         self.prerequisite_status.setText(message)
@@ -2729,7 +2049,21 @@ class MainWindow(QMainWindow):
                 plan = self._current_plan()
             layout = self._layout_for_plan(plan)
             blocker = self._prerequisite_job_blocker(prerequisite_ids, layout)
-            lines = ["SELECTED DEPENDENTS"]
+            case_text = (
+                f"{self.active_case.reference} / {self.active_case.name}"
+                if self.active_case is not None
+                else "No active case"
+            )
+            profile_text = self.profile_combo.currentText()
+            lines = [
+                "PREREQUISITE SUMMARY",
+                f"Case: {case_text}",
+                f"Profile: {profile_text}",
+                f"Required prerequisite jobs: {len(prerequisite_ids)}",
+                f"Dependent artifacts: {len(dependent_ids)}",
+                "",
+                "SELECTED DEPENDENTS",
+            ]
             lines.extend(
                 f"• {artifact_id} — {self.registry.by_id[artifact_id].name}"
                 for artifact_id in dependent_ids
@@ -2745,15 +2079,17 @@ class MainWindow(QMainWindow):
                 ))
                 lines.extend(
                     [
-                        f"• {prerequisite_id} — {prerequisite.name}",
-                        f"  Required by: {', '.join(dependents)}",
-                        f"  Output: {destination}",
+                        f"{prerequisite_id} — {prerequisite.name}",
+                        f"Required by: {', '.join(dependents)}",
+                        f"Output location: {destination}",
+                        "",
                     ]
                 )
             if "A08" in prerequisite_ids:
                 lines.extend(
                     [
                         "",
+                        "IMPORTANT INFORMATION",
                         "A08 will collect the current host's registry hives and eligible user profiles. "
                         "Their profile names, SIDs, and paths will be recorded with this run.",
                         "Confirm that this is the intended source computer and profile context.",
@@ -2908,6 +2244,12 @@ class MainWindow(QMainWindow):
                 prerequisite_job=True,
                 run_id=run_id,
                 case_id=case.case_id,
+                case_reference=case.reference,
+                profile=(
+                    self._reviewed_plan.profile
+                    if self._reviewed_plan is not None
+                    else self.profile_combo.currentText()
+                ),
             )
             self.run_store.mark_prerequisite_started(run_id, run_path, artifact_id)
         except (ServiceError, OSError, PrerequisiteInputError) as exc:
@@ -3541,6 +2883,14 @@ class MainWindow(QMainWindow):
         current_inputs = self._current_prerequisite_inputs()
         ready_ids = set(plan.scheduled_ids).union(plan.fulfilled_ids)
         selected_items = []
+        blockers = {block.artifact_id: block.reason for block in plan.blocked}
+        issues = {}
+        for code, reason in blockers.items():
+            issues.setdefault(reason, []).append(code)
+        warnings = "".join(
+            f"<p><b>{html.escape(', '.join(codes))}</b> · {html.escape(reason)}</p>"
+            for reason, codes in issues.items()
+        )
         for artifact_id in plan.selected_ids:
             artifact = self.registry.by_id[artifact_id]
             if artifact_id in plan.fulfilled_ids:
@@ -3571,6 +2921,7 @@ class MainWindow(QMainWindow):
                 prerequisite_id in current_inputs.get(dependent_id, {})
                 for dependent_id in dependent_ids
             )
+            outcome = self._prerequisite_results.get(prerequisite_id, {}).get("status")
             if validated:
                 status = "Validated for this run"
             elif prerequisite_id in self._prerequisite_results:
@@ -3581,6 +2932,7 @@ class MainWindow(QMainWindow):
                 "<li>"
                 f"<b>{html.escape(prerequisite_id)} — {html.escape(prerequisite.name)}</b>"
                 f"<br>Required by: {html.escape(', '.join(dependent_ids))}"
+                f"<br>Collector: {html.escape(str(outcome or 'Not run'))}"
                 f"<br>Status: {html.escape(status)}"
                 f"<br>Output: {html.escape(str(destination.directory) if destination else 'Unavailable')}"
                 "</li>"
@@ -3615,18 +2967,25 @@ class MainWindow(QMainWindow):
             action = "Review the selected artifacts before starting."
 
         output = str(layout.run_path) if layout is not None else "Unavailable"
+        case = f"{self.active_case.reference} / {self.active_case.name}" if self.active_case else "No active case"
+        dependencies = ("<h3>PREREQUISITES</h3><ul>" + "".join(prerequisite_items) + "</ul>"
+                        if prerequisite_items else "")
         return (
             "<h3>ACQUISITION SUMMARY</h3>"
-            f"<p><b>Profile:</b> {html.escape(plan.profile)}<br>"
+            f"<p><b>Case:</b> {html.escape(case)}<br>"
+            f"<b>Profile:</b> {html.escape(plan.profile)}<br>"
             f"<b>Selected artifacts:</b> {len(plan.selected_ids)}<br>"
             f"<b>Selected artifacts ready:</b> {len(ready_ids.intersection(plan.selected_ids))}<br>"
             f"<b>Prerequisite jobs required:</b> {len(required_ids)}</p>"
+            f"{warnings}"
             "<h3>SELECTED ARTIFACTS</h3>"
             f"<ul>{''.join(selected_items) or '<li>None</li>'}</ul>"
-            "<h3>PREREQUISITES</h3>"
-            f"<ul>{''.join(prerequisite_items) or '<li>None</li>'}</ul>"
+            f"{dependencies}"
             "<h3>OUTPUT LOCATION</h3>"
             f"<p>{html.escape(output)}</p>"
+            "<p><b>Output size estimate:</b> unavailable from the current plan.<br>"
+            "<b>RAM capture size estimate:</b> unavailable when RAM is selected.<br>"
+            "<b>Duration estimate:</b> unavailable.</p>"
             "<h3>ACTION REQUIRED</h3>"
             f"<p>{html.escape(action)}</p>"
         )
@@ -3866,7 +3225,14 @@ class MainWindow(QMainWindow):
                     message,
                     confirmation=layout.requires_storage_confirmation,
                 )
+                # Confirmation alone never starts a collector. Require an explicit action click.
+                if self.active_case and self.active_case.status == "open" and not layout.requires_storage_confirmation:
+                    if not plan.blocked and (plan.scheduled_ids or plan.fulfilled_ids):
+                        dialog.offer_action("Start acquisition", "start")
+                    elif any(self.registry.by_id[code].prerequisites for code in plan.selected_ids):
+                        dialog.offer_action("Review prerequisites", "prerequisites")
                 if dialog.exec() != QDialog.DialogCode.Accepted:
+                    dialog.deleteLater()
                     self._invalidate_plan_review()
                     self._update_selection_summary(plan, layout)
                     if layout.requires_storage_confirmation:
@@ -3875,6 +3241,7 @@ class MainWindow(QMainWindow):
                         )
                     return
                 self._reviewed_storage_confirmed = True
+                dialog.deleteLater()
             self._pending_prerequisite_layout = layout
             self._pending_prerequisite_signature = self._selection_signature()
             self._reviewed_plan = plan
@@ -3899,6 +3266,10 @@ class MainWindow(QMainWindow):
                     "legacy_storage_confirmed": layout.requires_storage_confirmation,
                 },
             )
+            if show_dialog and dialog.requested_action == "start":
+                self.start_acquisition()
+            elif show_dialog and dialog.requested_action == "prerequisites" and self.collect_prerequisite_button.isEnabled():
+                self.review_prerequisite_collection()
         except ServiceError as exc:
             self._error(exc)
 
@@ -4071,6 +3442,10 @@ class MainWindow(QMainWindow):
                 prerequisite_inputs=self._run_prerequisite_inputs.get(artifact_id),
                 run_id=self.active_run_id,
                 case_id=self.active_case.case_id if self.active_case else None,
+                case_reference=(
+                    self.active_case.reference if self.active_case else None
+                ),
+                profile=self._run_plan.profile if self._run_plan else None,
             )
         except (ServiceError, OSError) as exc:
             self._complete_process(
@@ -4368,8 +3743,8 @@ class MainWindow(QMainWindow):
                 tone = "success"
             self.monitor_status.setText(message)
             self._append_diagnostics(message)
-            self.statusBar().showMessage(message, 10000)
-            self._notify(message, tone)
+            if self.stack.currentWidget() is not self.pages["monitor"]:
+                self._notify(message, tone)
         except (ServiceError, sqlite3.Error, OSError) as exc:
             self._error(exc)
         self.active_run_id = None
@@ -4379,6 +3754,13 @@ class MainWindow(QMainWindow):
         self.current_process = None
         self.refresh_history()
         self.refresh_monitor(run_id)
+        self._listing_key = None
+        try:
+            self.refresh_output_cases(
+                refresh_files=self.stack.currentWidget() is self.pages["outputs"]
+            )
+        except (ServiceError, sqlite3.Error, OSError) as exc:
+            self._error(exc)
         self.refresh_activity_timeline()
         self._update_dashboard_metrics()
         self._invalidate_plan_review()
@@ -4399,6 +3781,12 @@ class MainWindow(QMainWindow):
         QApplication.clipboard().setText(text)
         self._success("Diagnostics copied.")
 
+    @staticmethod
+    def _job_caption(job):
+        code = str(job["artifact_id"]).removeprefix("PREREQUISITE:")
+        name = job["artifact_name"]
+        return name if name.startswith(code) else f"{code} · {name}"
+
     def refresh_monitor(self, run_id: str | None = None) -> None:
         if run_id is not None:
             self._monitor_run_id = run_id
@@ -4408,8 +3796,7 @@ class MainWindow(QMainWindow):
             self._monitor_run_active = False
             self._monitor_started_at = None
             self._monitor_completed_at = None
-            self.monitor_content.hide()
-            self.monitor_empty.show()
+            self._monitor_state(False)
             self.monitor_metrics["queued"].set_value("0")
             self.monitor_metrics["running"].set_value("0")
             self.monitor_metrics["succeeded"].set_value("0")
@@ -4440,8 +3827,7 @@ class MainWindow(QMainWindow):
                 (target,),
             ).fetchall()
         if run is None:
-            self.monitor_content.hide()
-            self.monitor_empty.show()
+            self._monitor_state(False)
             self._monitor_run_id = None
             return
         try:
@@ -4472,8 +3858,7 @@ class MainWindow(QMainWindow):
                     "error_text": str(job.get("error", "")),
                 }
             )
-        self.monitor_empty.hide()
-        self.monitor_content.show()
+
         self._monitor_rows = list(rows)
         blocked_rows: list[dict[str, str]] = []
         try:
@@ -4516,8 +3901,18 @@ class MainWindow(QMainWindow):
             status_text
         )
         self.monitor_status.setToolTip(summary)
+        if getattr(self, "_monitor_short_id_target", None) != target:
+            known_ids = [str(item["run_id"]) for item in self.acquisition.query_runs(None, "")]
+            prefix_length = 10
+            while prefix_length < len(str(target)) and any(
+                item != str(target) and item[:prefix_length] == str(target)[:prefix_length]
+                for item in known_ids
+            ):
+                prefix_length += 1
+            self._monitor_short_id_target = target
+            self._monitor_short_id = str(target)[:prefix_length]
         self.monitor_run_meta.setText(
-            f"{case.name} · {run['profile']} · Started {started_text}"
+            f"{case.name} · {run['profile']} · {self._monitor_short_id} · Started {started_text} UTC"
         )
         self.monitor_run_meta.setToolTip(
             f"Run ID: {target}\nStored timestamp: {started_tooltip}\n"
@@ -4525,11 +3920,13 @@ class MainWindow(QMainWindow):
         )
         run_tone = {
             "running": "info",
-            "queued": "warning",
+            "queued": "neutral",
             "succeeded": "ready",
             "partial": "warning",
             "failed": "error",
             "cancelled": "neutral",
+            "prerequisites_collected": "info",
+            "blocked": "warning",
         }.get(run["status"], "neutral")
         run_badge = {
             "failed": "Finished with failures",
@@ -4567,7 +3964,10 @@ class MainWindow(QMainWindow):
                 status == "running" or (status == "queued" and self._monitor_run_active)
             ):
                 current_row = row
-            self._set_table_item(self.monitor_table, row_index, 0, row["artifact_name"])
+            caption = self._job_caption(row)
+            details = (f"{caption}\nExit code: {row['exit_code'] if row['exit_code'] is not None else 'Unavailable'}"
+                       f"\nOutput location: {run['output_path']}")
+            self._set_table_item(self.monitor_table, row_index, 0, caption, row["artifact_id"], details)
             is_skipped = status == "queued" and run["status"] == "cancelled"
             status_text, status_tone = (
                 ("Skipped", "neutral") if is_skipped else self._run_job_status(status)
@@ -4624,7 +4024,7 @@ class MainWindow(QMainWindow):
         self.monitor_current_progress.setValue(int(completed_count / total * 100) if total else 0)
         if current_row is not None:
             self.monitor_current_artifact.setText(
-                f"{current_row['artifact_id']} · {current_row['artifact_name']}"
+                self._job_caption(current_row)
             )
             self.monitor_current_detail.setText(
                 "Currently running" if current_row["status"] == "running" else "Next in the acquisition queue"
@@ -4648,7 +4048,7 @@ class MainWindow(QMainWindow):
             elif issue_row is not None:
                 reason = str(issue_row["error_text"]).strip()
                 self.monitor_current_artifact.setText(
-                    f"{issue_row['artifact_id']} · {issue_row['artifact_name']}"
+                    self._job_caption(issue_row)
                 )
                 self.monitor_current_detail.setText(
                     reason if len(reason) <= 220 else reason[:217].rstrip() + "..."
@@ -4672,6 +4072,27 @@ class MainWindow(QMainWindow):
                     self.monitor_current_detail.setText(f"{completed_count} of {total} collector jobs finished.")
         self.cancel_current_button.setEnabled(self._monitor_run_active and self.current_process is not None)
         self.cancel_run_button.setEnabled(self._monitor_run_active)
+        self._monitor_state(True)
+        self.monitor_table.fit()
+        state = self.monitor_filter.currentText()
+        states = sorted({self.monitor_table.cellWidget(i, 1).text() for i in range(self.monitor_table.rowCount())})
+        self.monitor_filter.blockSignals(True)
+        self.monitor_filter.clear()
+        self.monitor_filter.addItems(["All", *states])
+        self.monitor_filter.setCurrentText(state)
+        self.monitor_filter.blockSignals(False)
+        self._filter_jobs(self.monitor_filter.currentText())
+        self.live_button.setText(f"Monitor   {completed_count}/{total}")
+        self.monitor_run_meta.setText(
+            self.monitor_run_meta.text() + f" · {completed_count}/{total} jobs · {self.monitor_current_progress.value()}%"
+        )
+        bar_color = {"succeeded": self._palette.success, "partial": self._palette.warning,
+                     "cancelled": self._palette.muted, "failed": self._palette.error}.get(
+                         run["status"], self._palette.accent
+                     )
+        self.monitor_current_progress.setStyleSheet(f"QProgressBar::chunk {{background:{bar_color}}}")
+        self.live_button.setVisible(self._monitor_run_active)
+        self._fit_header()
         self.run_timeline.set_events(
             [self._activity_event(event) for event in events],
             self._palette,
@@ -4687,7 +4108,7 @@ class MainWindow(QMainWindow):
             parsed = datetime.fromisoformat(value)
         except ValueError:
             return None
-        return parsed if parsed.tzinfo is not None else parsed.astimezone()
+        return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=timezone.utc)
 
     @staticmethod
     def _run_job_status(status: str) -> tuple[str, str]:
@@ -4708,7 +4129,7 @@ class MainWindow(QMainWindow):
         started = MainWindow._parse_timestamp(started_at)
         if started is None:
             return "—"
-        finished = MainWindow._parse_timestamp(completed_at) or datetime.now().astimezone()
+        finished = MainWindow._parse_timestamp(completed_at) or datetime.now(timezone.utc)
         seconds = max(0, int((finished - started).total_seconds()))
         minutes, seconds = divmod(seconds, 60)
         hours, minutes = divmod(minutes, 60)
@@ -4718,11 +4139,12 @@ class MainWindow(QMainWindow):
         if self._monitor_started_at is None:
             self.monitor_elapsed.setText("Elapsed —")
             return
-        end = self._monitor_completed_at or datetime.now().astimezone()
+        end = self._monitor_completed_at or datetime.now(timezone.utc)
         seconds = max(0, int((end - self._monitor_started_at).total_seconds()))
         minutes, seconds = divmod(seconds, 60)
         hours, minutes = divmod(minutes, 60)
-        self.monitor_elapsed.setText(f"Elapsed {hours:02}:{minutes:02}:{seconds:02}")
+        duration = f"Elapsed {hours:02}:{minutes:02}:{seconds:02}"
+        self.monitor_elapsed.setText(duration)
 
     def _resource_destination(self) -> tuple[Path, str]:
         if self.active_run_path is not None:
@@ -4736,13 +4158,13 @@ class MainWindow(QMainWindow):
         return Path(drive + os.sep), "System drive fallback"
 
     def _sample_resources(self) -> None:
-        now = datetime.now().astimezone()
+        now = datetime.now(timezone.utc)
         try:
             cpu = psutil.cpu_percent(interval=None)
             memory = psutil.virtual_memory().percent
             destination, _ = self._resource_destination()
             disk_free = psutil.disk_usage(str(destination)).free / (1024 ** 3)
-        except (OSError, RuntimeError) as exc:
+        except (OSError, RuntimeError, sqlite3.Error, ServiceError) as exc:
             self.statusBar().showMessage(f"Resource sample unavailable: {exc}", 5000)
             return
         destination_key = str(destination.resolve())
@@ -4755,7 +4177,7 @@ class MainWindow(QMainWindow):
         self._refresh_visible_charts()
         self._refresh_resource_display()
         self._update_monitor_elapsed()
-        if self.active_run_id is not None:
+        if self.active_run_id is not None and self.stack.currentWidget() is self.pages["dashboard"]:
             self._update_dashboard_metrics()
 
     def _refresh_visible_charts(self) -> None:
@@ -4780,31 +4202,115 @@ class MainWindow(QMainWindow):
             else None
         )
         value = f"{latest:.1f} GiB" if latest is not None else "Waiting"
-        self.metric_destination.set_value(value, f"{label} · {destination}")
         for chart in (*self.dashboard_charts.values(), *self.monitor_charts.values()):
-            chart.setToolTip(f"{label}: {destination}")
+            chart.setToolTip(f"Live host measurement · {label}: {destination}")
+        if hasattr(self, "dashboard_charts"):
+            self.dashboard_charts["disk"].value_label.setText(value)
+            self.dashboard_charts["disk"].value_label.setToolTip(f"{label}: {destination}")
 
     def _update_dashboard_metrics(self) -> None:
-        if not hasattr(self, "metric_active_case"):
+        if not hasattr(self, "dashboard_case_name"):
             return
+        self.dashboard_case_status.setText(self.active_case.status.title() if self.active_case else "Choose a case")
         if self.active_case is None:
-            self.metric_active_case.set_value("None", "No active case")
+            self.dashboard_case_name.setText("No active case")
+            self.dashboard_case_reference.setText("Choose or create a case to get started.")
+            self.dashboard_case_reference.setToolTip("")
+            latest_run = None
         else:
-            self.metric_active_case.set_value(
-                self.active_case.name,
-                f"{self.active_case.reference} · {self.active_case.status.title()}",
+            self.dashboard_case_name.setText(self.active_case.name)
+            self.dashboard_case_reference.setText(
+                f"{self.active_case.reference}   /   {self.active_case.examiner}"
             )
-        statuses: dict[str, int] = {}
-        for artifact in self.registry.artifacts:
-            label, _, _ = self._artifact_presentation(artifact.artifact_id)
-            statuses[label] = statuses.get(label, 0) + 1
-        self.metric_catalogue.set_value(
-            str(len(self.registry.artifacts)),
-            f"{statuses.get('Ready', 0)} Ready · {statuses.get('Not checked', 0)} Not checked · "
-            f"{statuses.get('Integration unavailable', 0)} Integration unavailable",
-        )
+            self.dashboard_case_reference.setToolTip(
+                f"Evidence destination: {self.active_case.storage_path}"
+            )
+        with self.database.connect() as connection:
+            latest_run = connection.execute(
+                "SELECT run_id, profile, status, started_at, created_at, completed_at, blocked_json "
+                "FROM runs WHERE case_id=? AND status IN "
+                "('completed','succeeded','partial','failed','cancelled') "
+                "ORDER BY COALESCE(completed_at, created_at) DESC, rowid DESC LIMIT 1",
+                (self.active_case.case_id,) if self.active_case is not None else ("",),
+            ).fetchone()
+            latest_counts = {
+                "Successful": 0,
+                "Partial": 0,
+                "Failed": 0,
+                "Cancelled": 0,
+                "Skipped": 0,
+                "Blocked": 0,
+            }
+            if latest_run is not None:
+                rows = connection.execute(
+                    "SELECT status, COUNT(*) AS count FROM run_jobs WHERE run_id=? GROUP BY status",
+                    (latest_run["run_id"],),
+                ).fetchall()
+                for row in rows:
+                    mapped = {
+                        "succeeded": "Successful",
+                        "partial": "Partial",
+                        "failed": "Failed",
+                        "preflight_blocked": "Blocked",
+                        "failed_to_start": "Failed",
+                        "output_validation_failed": "Failed",
+                        "cancelled": "Cancelled",
+                        "queued": "Skipped" if latest_run["status"] == "cancelled" else None,
+                    }.get(row["status"])
+                    if mapped:
+                        latest_counts[mapped] += int(row["count"])
+                if not latest_counts["Blocked"]:
+                    try:
+                        blocked = json.loads(latest_run["blocked_json"] or "[]")
+                        if isinstance(blocked, list):
+                            latest_counts["Blocked"] = len(blocked)
+                    except (TypeError, ValueError):
+                        pass
+        self._latest_dashboard_run = latest_run["run_id"] if latest_run else None
+        self.dashboard_total.clear()
+        self.dashboard_duration.clear()
+        self.dashboard_latest_summary.setToolTip("")
+        if latest_run is None or not sum(latest_counts.values()):
+            self.dashboard_outcome_empty.setText("No recorded outcomes." if latest_run else "No runs for this case. Choose a profile to review a plan.")
+            self.dashboard_latest_summary.clear()
+            self.dashboard_duration.clear()
+            self.dashboard_outcome_empty.show()
+            self.dashboard_outcome_chart.hide()
+            self.dashboard_outcome_legend.hide()
+        else:
+            total_latest = sum(latest_counts.values())
+            started_at = latest_run["started_at"] or latest_run["created_at"]
+            duration = self._duration_text(started_at, latest_run["completed_at"]) if latest_run["completed_at"] else "—"
+            if duration.startswith("00:"):
+                duration = f"{int(duration[3:5])}m {duration[6:]}s"
+            self.dashboard_latest_summary.setText(str(latest_run["profile"]))
+            self.dashboard_duration.setText(duration)
+            self.dashboard_total.setText(str(total_latest))
+            self.dashboard_latest_summary.setToolTip(
+                f"Run {latest_run['run_id']}\nCompleted {latest_run['completed_at'] or 'time unavailable'}"
+            )
+            self.dashboard_outcome_empty.hide()
+            self.dashboard_outcome_chart.setVisible(total_latest > 0)
+            self.dashboard_outcome_legend.setVisible(total_latest > 0)
+            while self.dashboard_outcome_legend_layout.count():
+                item = self.dashboard_outcome_legend_layout.takeAt(0)
+                widget = item.widget()
+                if widget is not None:
+                    widget.hide()
+                    widget.deleteLater()
+            for label, count in latest_counts.items():
+                if not count:
+                    continue
+                color = OutcomeDonut.COLORS[label]
+                legend = QLabel(f'<span style="color:{color}">●</span> &nbsp;{label}')
+                legend.setObjectName("legend")
+                legend.setToolTip(f"{label} · {count}")
+                legend.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                legend.setTextFormat(Qt.TextFormat.RichText)
+                self.dashboard_outcome_legend_layout.addWidget(legend, 1)
+        self.dashboard_outcome_chart.set_counts(latest_counts, self._palette if hasattr(self, "_palette") else DARK)
         if self.active_run_id is None:
-            self.metric_acquisition.set_value("Idle", "No run in progress")
+            self.live_button.hide()
             self.dashboard_run_panel.hide()
         else:
             with self.database.connect() as connection:
@@ -4834,7 +4340,6 @@ class MainWindow(QMainWindow):
                 (row["artifact_name"] for row in jobs if row["status"] == "running"),
                 "Preparing next collector",
             )
-            self.metric_acquisition.set_value("Running", f"{complete} of {total} completed")
             self.dashboard_run_panel.show()
             self.dashboard_run_label.setText(f"Collecting: {current}")
             if run_details is not None:
@@ -4855,8 +4360,9 @@ class MainWindow(QMainWindow):
             self._palette,
         )
 
-    def _activity_event(self, event: sqlite3.Row) -> dict[str, str]:
-        action = str(event["action"])
+    @staticmethod
+    def _activity_title(action: str) -> str:
+
         titles = {
             "case.created": "Case created",
             "case.opened": "Case opened",
@@ -4878,6 +4384,10 @@ class MainWindow(QMainWindow):
             "artifact.partial": "Collector completed partially",
             "artifact.cancelled": "Collector cancelled",
         }
+        return titles.get(action, action.replace(".", " ").replace("_", " ").capitalize())
+
+    def _activity_event(self, event: sqlite3.Row) -> dict[str, str]:
+        action = str(event["action"])
         details: dict[str, Any] = {}
         try:
             decoded = json.loads(event["details_json"] or "{}")
@@ -4898,27 +4408,101 @@ class MainWindow(QMainWindow):
         return {
             "timestamp": str(event["timestamp"]),
             "severity": str(event["severity"]),
-            "action": titles.get(action, action.replace(".", " ").replace("_", " ").title()),
+            "action": self._activity_title(action),
             "detail": context,
         }
+
+    def _browse_latest_run(self):
+        if self._latest_dashboard_run:
+            self._browse_run(self._latest_dashboard_run)
+
+    def _browse_history_run(self):
+        self._browse_run(self._selected_history_run_id())
+
+    def _browse_monitored_run(self):
+        self._browse_run(self._monitor_run_id)
+
+    def _browse_run(self, run_id):
+        if not run_id:
+            return
+        with self.database.connect() as connection:
+            record = connection.execute("SELECT case_id FROM runs WHERE run_id=?", (run_id,)).fetchone()
+        if not record:
+            self._error(ServiceError("The selected acquisition record is unavailable."))
+            return
+        self.refresh_output_cases(refresh_files=False)
+        index = self.output_case_combo.findData(record["case_id"])
+        if index < 0:
+            self._error(ServiceError("The recorded case is unavailable."))
+            return
+        self.output_case_combo.blockSignals(True)
+        self.output_case_combo.setCurrentIndex(index)
+        self.output_case_combo.blockSignals(False)
+        self._output_case_changed(refresh_files=False, selected_run_id=run_id)
+        if self.output_run_combo.currentData() != run_id:
+            self._error(ServiceError("The recorded run is unavailable."))
+            return
+        latest_runs = self.output_discovery.list_runs(str(record["case_id"]))
+        latest_run_id = latest_runs[0]["run_id"] if latest_runs else None
+        self._output_context_pinned = (
+            record["case_id"] != (self.active_case.case_id if self.active_case else None)
+            or run_id != latest_run_id
+        )
+        self.navigate("outputs")
+        if self._listing_key != (record["case_id"], run_id):
+            self.refresh_outputs()
 
     def refresh_output_cases(self, *, refresh_files: bool = True) -> None:
         current = self.output_case_combo.currentData()
         current_run = self.output_run_combo.currentData()
+        pinned = self._output_context_pinned
         self.output_case_combo.blockSignals(True)
         self.output_case_combo.clear()
         cases = self.output_discovery.list_cases()
         for case in cases:
             self.output_case_combo.addItem(case["name"], case["case_id"])
-        index = self.output_case_combo.findData(current) if current else 0
-        if index >= 0 and self.output_case_combo.count():
-            self.output_case_combo.setCurrentIndex(index)
+        preferred = (
+            current
+            if pinned and current
+            else self.active_case.case_id
+            if self.active_case
+            else None
+        )
+        index = self.output_case_combo.findData(preferred) if preferred else -1
+        self.output_case_combo.setCurrentIndex(index)
         self.output_case_combo.blockSignals(False)
         self._output_case_changed(
             refresh_files=refresh_files,
-            selected_run_id=current_run if self.output_case_combo.currentData() == current else None,
+            selected_run_id=(
+                current_run
+                if pinned and self.output_case_combo.currentData() == current
+                else None
+            ),
         )
         self.outputs_empty.setVisible(not cases or not self._output_files)
+
+    def _output_case_activated(self, *_args: Any) -> None:
+        case_id = self.output_case_combo.currentData()
+        self._output_context_pinned = (
+            case_id != (self.active_case.case_id if self.active_case else None)
+        )
+        if not self._output_context_pinned and case_id:
+            runs = self.output_discovery.list_runs(str(case_id))
+            latest_run_id = runs[0]["run_id"] if runs else None
+            if self.output_run_combo.currentData() != latest_run_id:
+                self._output_case_changed(selected_run_id=latest_run_id)
+
+    def _output_run_activated(self, *_args: Any) -> None:
+        case_id = self.output_case_combo.currentData()
+        run_id = self.output_run_combo.currentData()
+        if not case_id or not run_id:
+            return
+        runs = self.output_discovery.list_runs(str(case_id))
+        latest_run_id = runs[0]["run_id"] if runs else None
+        self._output_context_pinned = (
+            case_id != (self.active_case.case_id if self.active_case else None)
+            or run_id != latest_run_id
+        )
 
     def _output_case_changed(
         self,
@@ -4946,7 +4530,16 @@ class MainWindow(QMainWindow):
             self._clear_output_listing()
 
     def _clear_output_listing(self) -> None:
+        self._reader.invalidate()
+        self._listing_key = None
+        self._batch_timer.stop()
+        self._all_files = []
+        self._unavailable = None
         self._output_files = []
+        self.output_context.setText("Choose case and run")
+        self.output_context.setToolTip("Browse recorded outputs")
+        self.output_count_label.setText("0 records")
+        self.output_record_details.set_record([])
         self.output_table.setRowCount(0)
         self.output_table.hide()
         self.output_run_summary.setText("Select an acquisition run to review its outcomes.")
@@ -5025,127 +4618,205 @@ class MainWindow(QMainWindow):
         return f"Run status: {run_status} — {', '.join(details)}."
 
     def refresh_outputs(self, *_args: Any) -> None:
+        self._clear_output_listing()
+        case_id = self.output_case_combo.currentData()
         run_id = self.output_run_combo.currentData()
-        run_path: Path | None = None
-        try:
-            run_path = self._selected_run_path()
-            self._output_files = (
-                []
-                if run_path is None
-                else self.output_discovery.list_files(
-                    run_path,
-                    self.output_search.text(),
-                    run_id=str(run_id) if run_id else None,
-                )
-            )
-            self.output_run_summary.setText(
-                self._run_job_outcome_summary(
-                    str(run_id),
-                    str(self.output_case_combo.currentData()),
-                )
-                if run_id and self.output_case_combo.currentData()
-                else "Select an acquisition run to review its outcomes."
-            )
-        except (ServiceError, sqlite3.Error, OSError) as exc:
-            self._output_files = []
-            self.output_table.setRowCount(0)
-            self.output_table.hide()
-            self.outputs_empty.show()
-            self.outputs_empty.title_label.setText("Could not refresh output entries")
+        self._listing_key = case_id, run_id
+        if not case_id:
+            self.output_run_summary.setText("No case selected.")
+            self.outputs_empty.title_label.setText("No active case")
             self.outputs_empty.detail_label.setText(
-                "The selected case and run remain unchanged. Review the technical details below."
-            )
-            self.output_run_summary.setText(
-                "Output refresh failed for the selected case and run."
-            )
-            self.output_preview.setPlainText(
-                f"Could not refresh outputs for the recorded run path:\n{run_path or '(no selected run)'}\n\n"
-                f"Technical details:\n{exc}"
+                "Open or choose a case, then select an acquisition run to review its outputs."
             )
             return
-        self.output_table.clearSelection()
-        self.output_table.setCurrentCell(-1, -1)
-        self.output_preview.clear()
-        case_name = self.output_case_combo.currentText()
-        if case_name:
-            self.output_run_summary.setText(
-                f"Browsing case: {case_name} (independent of the globally active case). "
-                f"{self.output_run_summary.text()}"
+        if not run_id:
+            if not self.output_run_combo.count():
+                self.output_run_summary.setText("No acquisitions recorded for this case.")
+                self.outputs_empty.title_label.setText("No acquisitions recorded for this case")
+                self.outputs_empty.detail_label.setText(
+                    "Choose another case or run an acquisition for this case."
+                )
+            else:
+                self.outputs_empty.title_label.setText("Choose an acquisition run")
+                self.outputs_empty.detail_label.setText(
+                    "Select a recorded run to review its outcomes and outputs."
+                )
+            return
+        try:
+            case = self.case_service.get(case_id)
+            context = f"{case.reference or case.name}   /   {str(run_id)[:10]}   /   Read only"
+            self.output_context.setText(self.fontMetrics().elidedText(context, Qt.ElideMiddle, 340).replace("&", "&&"))
+            self.output_context.setToolTip(f"{case.name}\n{run_id}\nChoose another case or run")
+            self._listing_summary = self._run_job_outcome_summary(str(run_id), str(case_id))
+            self.output_run_summary.setText(self._listing_summary)
+            path = self._selected_run_path()
+            if path is None:
+                raise ServiceError("The selected run is no longer available.")
+            self.outputs_empty.title_label.setText("Reading recorded outputs…")
+            self.outputs_empty.detail_label.setText(str(path))
+            self._reader.load(path, str(run_id))
+        except (ServiceError, sqlite3.Error, OSError) as exc:
+            self._outputs_ready([], str(exc))
+
+    def _outputs_ready(self, entries, error):
+        if error:
+            self._listing_key = None
+            self.outputs_empty.title_label.setText("Could not refresh output entries")
+            self.outputs_empty.detail_label.setText(f"{error}\nPress F5 to retry.")
+            self.output_run_summary.setText(error)
+            return
+        self._all_files = entries
+        self._unavailable = sum(e.status == "unavailable" for e in entries)
+        warning = f" · {self._unavailable} unavailable" if self._unavailable else ""
+        self.output_run_summary.setText(self._listing_summary + warning)
+        self._filter_outputs()
+
+    def _filter_outputs(self):
+        if not self._listing_key or not self._listing_key[1] or self._unavailable is None:
+            return
+        needle = self.output_search.text().strip().casefold()
+        self._output_files = [
+            e for e in self._all_files if not needle or needle in " ".join((
+                e.artifact_id or "", e.artifact_name or "", e.display_label, str(e.path), e.status or "Available",
+                str(e.size), self._human_size(e.size), e.error_text or "",
+            )).casefold()
+        ]
+        self._batch_timer.stop()
+        self.output_table.setRowCount(0)
+        self.output_record_details.set_record([])
+        count = len(self._output_files)
+        warning = f" · {self._unavailable} unavailable in run" if self._unavailable else ""
+        self.output_count_label.setText(f"{count} records{warning}")
+        self.output_table.setVisible(bool(count))
+        self.outputs_empty.setVisible(not count)
+        if not count:
+            self.outputs_empty.title_label.setText(
+                "No matching search results" if needle else "No recorded outputs for this acquisition"
             )
-        unavailable = sum(item.status == "unavailable" for item in self._output_files)
-        if unavailable:
-            unavailable_label = "entry" if unavailable == 1 else "entries"
-            self.output_run_summary.setText(
-                self.output_run_summary.text()
-                + f" {unavailable} output {unavailable_label} could not be inspected; "
-                "select an unavailable row for details."
+            self.outputs_empty.detail_label.setText(
+                "Clear the search to review all recorded outputs."
+                if needle
+                else "Choose another run or check its recorded output location."
             )
-        self.output_table.setRowCount(len(self._output_files))
-        for row, output in enumerate(self._output_files):
+            return
+        self._next_output_batch()
+        self.output_table.selectRow(0)
+        self._show_output_details()
+
+    def _next_output_batch(self):
+        start = self.output_table.rowCount()
+        end = min(start + 100, len(self._output_files))
+        self.output_table.setRowCount(end)
+        for row in range(start, end):
+            output = self._output_files[row]
+            artifact = self.registry.by_id.get(output.artifact_id or "")
+            artifact_name = output.artifact_name or (
+                artifact.name
+                if artifact
+                else "Recorded output directory"
+                if output.is_directory
+                else "Artifact mapping unavailable"
+            )
+            status_text = "Unavailable" if output.status == "unavailable" else "Available"
+            status_tone = "error" if output.status == "unavailable" else "ready"
+            if output.is_directory and output.status == "unavailable":
+                inspection = "Recorded directory unavailable"
+            elif output.is_directory:
+                inspection = "Directory"
+            elif output.status == "unavailable":
+                inspection = output.error_text or "Access unavailable"
+            elif output.path.suffix.casefold() == ".raw":
+                inspection = "Binary · metadata only"
+            elif output.path.suffix.casefold() in (".csv", ".json"):
+                inspection = "Structured data"
+            elif output.path.suffix.casefold() in self.output_discovery.PREVIEW_SUFFIXES:
+                inspection = "Read-only inspection"
+            else:
+                inspection = "Metadata only"
+            size_text = self._human_size(output.size) if output.status != "unavailable" else "—"
+            tooltip = (
+                f"Artifact: {artifact_name}\nFile: {output.path.name}\n"
+                f"Path: {output.path}\nInspection: {inspection}"
+                + (f"\n\n{output.error_text}" if output.error_text else "")
+            )
             self._set_table_item(
                 self.output_table,
                 row,
                 0,
-                output.display_label or output.path.name,
-                tooltip=output.path.name,
+                output.artifact_id or "—",
+                tooltip=tooltip,
             )
-            self._set_table_item(self.output_table, row, 1, str(output.path), tooltip=str(output.path))
             self._set_table_item(
                 self.output_table,
                 row,
-                2,
-                "Unavailable" if output.status == "unavailable" else f"{output.size:,} bytes",
+                1,
+                output.path.name,
+                tooltip=tooltip,
             )
-            if output.created_at is None or output.status == "unavailable":
-                self._set_table_item(self.output_table, row, 3, "Unavailable")
-            else:
-                created, original_created = self._local_file_timestamp(output.created_at)
-                self._set_table_item(
-                    self.output_table,
-                    row,
-                    3,
-                    created,
-                    tooltip=f"Stored creation timestamp: {original_created}",
-                )
-            if output.status == "unavailable":
-                self._set_table_item(
-                    self.output_table,
-                    row,
-                    4,
-                    "Unavailable",
-                    tooltip=output.error_text,
-                )
-                badge = StatusBadge("Unavailable", "warning")
-                badge.setToolTip(output.error_text)
-                self.output_table.setCellWidget(row, 5, badge)
-            else:
-                modified, original_modified = self._local_file_timestamp(output.modified_at)
-                self._set_table_item(
-                    self.output_table,
-                    row,
-                    4,
-                    modified,
-                    tooltip=f"Stored modification timestamp: {original_modified}",
-                )
-            if output.status and output.status != "unavailable":
-                status_text, status_tone = self._run_job_status(output.status)
-                badge = StatusBadge(status_text, status_tone)
-                if output.error_text:
-                    badge.setToolTip(output.error_text)
-                self.output_table.setCellWidget(row, 5, badge)
-            elif output.status is None:
-                self._set_table_item(self.output_table, row, 5, "—")
-        has_files = bool(self._output_files)
-        self.output_table.setVisible(has_files)
-        self.outputs_empty.setVisible(not has_files)
-        if not has_files:
-            self.outputs_empty.title_label.setText(
-                "No output files found" if run_path else "No acquisition runs yet"
+            status = self._set_table_item(self.output_table, row, 2, status_text, tooltip=tooltip)
+            status.setData(Qt.UserRole + 1, status_tone)
+            self._set_table_item(
+                self.output_table,
+                row,
+                3,
+                size_text,
+                tooltip=f"{output.size:,} bytes" if output.status != "unavailable" else tooltip,
             )
-            self.outputs_empty.detail_label.setText(
-                "Collected files will appear here after a run." if run_path
-                else "Create or open a case and start an acquisition to browse collected files."
-            )
+            self._set_table_item(self.output_table, row, 4, inspection, tooltip=tooltip)
+        if start == 0:
+            self.output_table.fit()
+        if end < len(self._output_files):
+            self._batch_timer.start(12)
+
+    def _show_output_details(self) -> None:
+        output = self._selected_output()
+        if output is None:
+            self.output_record_details.set_record([])
+            return
+        artifact = self.registry.by_id.get(output.artifact_id or "")
+        artifact_name = output.artifact_name or (
+            artifact.name
+            if artifact
+            else "Recorded output directory"
+            if output.is_directory
+            else "Artifact mapping unavailable"
+        )
+        status = "Unavailable" if output.status == "unavailable" else "Available"
+        tone = "error" if output.status == "unavailable" else "ready"
+        if output.is_directory and output.status == "unavailable":
+            inspection = "Recorded directory unavailable"
+        elif output.is_directory:
+            inspection = "Directory"
+        elif output.status == "unavailable":
+            inspection = output.error_text or "Access unavailable"
+        elif output.path.suffix.casefold() == ".raw":
+            inspection = "Binary · metadata only"
+        elif output.path.suffix.casefold() in (".csv", ".json"):
+            inspection = "Structured data"
+        elif output.path.suffix.casefold() in self.output_discovery.PREVIEW_SUFFIXES:
+            inspection = "Read-only inspection"
+        else:
+            inspection = "Metadata only"
+        self.output_record_details.set_record(
+            [
+                ("ID", output.artifact_id or "—", "layers", "", 1),
+                ("Artifact", artifact_name, "folder", "", 1),
+                ("File name", output.path.name, "audit", "", 1),
+                ("Size", self._human_size(output.size) if status == "Available" else "—", "dashboard", "", 1),
+                ("Status", status, "activity", tone, 1),
+                ("Inspection", inspection, "info", "", 1),
+            ]
+        )
+        created = (
+            self._local_file_timestamp(output.created_at)[0]
+            if output.created_at is not None
+            else "Unavailable"
+        )
+        modified = self._local_file_timestamp(output.modified_at)[0]
+        self.output_record_details.setToolTip(
+            f"{output.path}\nCreated: {created}\nModified: {modified}"
+            + (f"\nDetails: {output.error_text}" if output.error_text else "")
+        )
 
     def _selected_output(self) -> OutputFile | None:
         row = self.output_table.currentRow()
@@ -5174,42 +4845,32 @@ class MainWindow(QMainWindow):
                 f"Could not open the selected output folder.\n\nTechnical details:\n{exc}"
             )
 
-    def preview_output(self) -> None:
+    def preview_output(self, *, properties=False) -> None:
         output = self._selected_output()
-        run_path = self._selected_run_path()
-        if output is None or run_path is None:
+        if not output:
             return
-        if output.status == "unavailable":
-            self.output_preview.setPlainText(
-                "This output entry is unavailable.\n"
-                f"Path: {output.path}\n\n"
-                f"Technical details:\n{output.error_text}"
-            )
-            return
-        if output.artifact_id == "A01" and output.path.suffix.casefold() == ".raw":
-            created = (
-                self._local_file_timestamp(output.created_at)[0]
-                if output.created_at is not None
-                else "Unavailable"
-            )
-            modified = self._local_file_timestamp(output.modified_at)[0]
-            self.output_preview.setPlainText(
-                "RAM image (raw) — listed by metadata only; image contents are not loaded or parsed.\n"
-                f"Filename: {output.path.name}\n"
-                f"Full path: {output.path}\n"
-                f"Size: {output.size:,} bytes\n"
-                f"Created: {created}\n"
-                f"Modified: {modified}"
-            )
-            return
-        try:
-            text, truncated = self.output_discovery.preview_bounded(run_path, output.path)
-            self.output_preview.setPlainText(text)
-            self._success("Preview loaded." + (" Truncated to 128 KiB." if truncated else ""))
-        except ServiceError as exc:
-            self.output_preview.setPlainText(
-                f"Preview is unavailable for the selected output.\n\nTechnical details:\n{exc}"
-            )
+        error = output.status == "unavailable"
+        truncated = False
+        text = "\n".join((
+            output.artifact_id or "No recorded artifact ID",
+            output.artifact_name or output.display_label,
+            f"Type: {output.path.suffix or 'Unknown'}",
+            f"Size: {output.size:,} bytes" if not error else "Size unavailable",
+            f"Created: {self._local_file_timestamp(output.created_at)[0] if output.created_at else 'Unavailable'}",
+            f"Modified: {self._local_file_timestamp(output.modified_at)[0] if output.modified_at else 'Unavailable'}",
+            output.error_text or "Metadata only",
+        ))
+        if not properties and not error and output.path.suffix.lower() in self.output_discovery.PREVIEW_SUFFIXES:
+            try:
+                root = self._selected_run_path()
+                if root is None:
+                    raise ServiceError("The recorded output location is unavailable.")
+                text, truncated = self.output_discovery.preview_bounded(root, output.path)
+            except (ServiceError, OSError, sqlite3.Error) as exc:
+                text, error = str(exc), True
+        dialog = FileInspection(self, output, text, truncated, error, properties)
+        dialog.exec()
+        dialog.deleteLater()
 
     def copy_output_path(self) -> None:
         output = self._selected_output()
@@ -5219,38 +4880,143 @@ class MainWindow(QMainWindow):
         self._success("Path copied.")
 
     def refresh_history(self, case_id: str | None = None) -> None:
-        search = self.history_search.text()
-        runs = self.acquisition.query_runs(case_id, search)
-        self.history_table.setRowCount(len(runs))
-        for row, run in enumerate(runs):
-            case = self.case_service.get(run["case_id"])
-            self._set_table_item(self.history_table, row, 0, run["run_id"], run["run_id"])
-            self._set_table_item(self.history_table, row, 1, case.name, run["run_id"])
-            self._set_table_item(self.history_table, row, 2, run["profile"], run["run_id"])
+        self._history_loaded = True
+        search = self.history_search.text().strip().casefold()
+        runs = self.acquisition.query_runs(case_id, "")
+        visible_runs = []
+        cases = {c.case_id: c for c in self.case_service.list_cases()}
+        job_counts = {}
+        with self.database.connect() as connection:
+            for record in connection.execute(
+                "SELECT run_id, status, COUNT(*) AS n FROM run_jobs GROUP BY run_id, status"
+            ):
+                job_counts.setdefault(record["run_id"], {})[record["status"]] = record["n"]
+        for run in runs:
+            case = cases.get(run["case_id"])
+            if case is None:
+                continue
+            outcomes = self._run_outcome_text(run, job_counts.get(run["run_id"], {}))
+            searchable = " ".join(
+                (
+                    case.name,
+                    case.reference,
+                    run["profile"],
+                    run["status"],
+                    run["run_id"],
+                    run["started_at"] or run["created_at"],
+                    outcomes,
+                )
+            ).casefold()
+            if not search or search in searchable:
+                visible_runs.append((run, case, outcomes))
+        self._visible_history_runs = {
+            str(run["run_id"]): (run, case, outcomes)
+            for run, case, outcomes in visible_runs
+        }
+        self.history_count_label.setText(f"{len(visible_runs)} records")
+        self.history_empty.title_label.setText("No matching runs" if search else "No acquisition runs yet")
+        self.history_empty.detail_label.setText("Clear the search to see all runs." if search else "Review a plan to begin.")
+        self.history_table.clearSelection()
+        self.history_table.setCurrentCell(-1, -1)
+        self.history_table.setRowCount(len(visible_runs))
+        for row, (run, case, outcomes) in enumerate(visible_runs):
+            self._set_table_item(self.history_table, row, 0, case.reference or case.name, run["run_id"])
+            self._set_table_item(self.history_table, row, 1, run["profile"], run["run_id"])
             badge_text, badge_tone = self._run_job_status(run["status"])
             if run["status"] == "partial":
                 badge_text, badge_tone = "Partial", "warning"
-            badge = StatusBadge(badge_text, badge_tone)
-            if run["error_summary"]:
-                badge.setToolTip(run["error_summary"])
-            self.history_table.setCellWidget(row, 3, badge)
-            created, original = self._local_timestamp(run["created_at"])
+            status = self._set_table_item(self.history_table, row, 2, badge_text, run["run_id"], run["error_summary"] or "")
+            status.setData(Qt.UserRole + 1, badge_tone)
+            started = run["started_at"] or run["created_at"]
+            created, original = self._local_timestamp(started)
             self._set_table_item(
                 self.history_table,
                 row,
-                4,
+                3,
                 created,
                 run["run_id"],
                 f"Stored timestamp: {original}",
             )
-        has_runs = bool(runs)
+            self._set_table_item(
+                self.history_table,
+                row,
+                4,
+                str(run["run_id"])[:10],
+                str(run["run_id"]),
+                f"Full run ID: {run['run_id']}\nOutput: {run['output_path']}",
+            )
+            self._set_table_item(
+                self.history_table,
+                row,
+                5,
+                outcomes,
+                str(run["run_id"]),
+            )
+        has_runs = bool(visible_runs)
         self.history_table.setVisible(has_runs)
         self.history_empty.setVisible(not has_runs)
+        self.history_record_details.set_record([])
+        if has_runs:
+            self.history_table.selectRow(0)
+            self._show_history_details()
+        self.history_table.fit()
 
     def _selected_history_run_id(self) -> str | None:
         row = self.history_table.currentRow()
-        item = self.history_table.item(row, 0) if row >= 0 else None
+        item = self.history_table.item(row, 4) if row >= 0 else None
         return None if item is None else str(item.data(Qt.ItemDataRole.UserRole))
+
+    @staticmethod
+    def _run_outcome_text(run, counts) -> str:
+        values = [
+            ("successful", counts.get("succeeded", 0)),
+            ("partial", counts.get("partial", 0)),
+            (
+                "failed",
+                sum(
+                    counts.get(status, 0)
+                    for status in ("failed", "failed_to_start", "output_validation_failed")
+                ),
+            ),
+            ("blocked", counts.get("preflight_blocked", 0)),
+            ("cancelled", counts.get("cancelled", 0)),
+        ]
+        if run["status"] == "cancelled":
+            values.append(("skipped", counts.get("queued", 0)))
+        try:
+            blocked = json.loads(run["blocked_json"] or "[]")
+            if isinstance(blocked, list) and not counts.get("preflight_blocked"):
+                blocked_count = len(blocked)
+                if blocked_count:
+                    values[3] = ("blocked", blocked_count)
+        except (TypeError, json.JSONDecodeError):
+            pass
+        summary = [f"{count} {label}" for label, count in values if count]
+        return " · ".join(summary) if summary else "No collector outcomes recorded"
+
+    def _show_history_details(self) -> None:
+        run_id = self._selected_history_run_id()
+        entry = getattr(self, "_visible_history_runs", {}).get(run_id or "")
+        if entry is None:
+            self.history_record_details.set_record([])
+            return
+        run, case, outcomes = entry
+        started = run["started_at"] or run["created_at"]
+        status, tone = self._run_job_status(str(run["status"]))
+        self.history_record_details.set_record(
+            [
+                ("Case", case.reference or case.name, "folder", "", 1),
+                ("Profile", str(run["profile"]), "download", "", 1),
+                ("Status", status, "activity", tone, 1),
+                ("Started (UTC)", self._local_timestamp(started)[0], "history", "", 1),
+                ("Run ID", str(run["run_id"]), "layers", "", 1),
+                ("Outcomes", outcomes, "dashboard", "", 1),
+            ]
+        )
+        self.history_record_details.setToolTip(
+            f"Case: {case.name}\nOutput path: {run['output_path']}\n"
+            f"Original timestamp: {started}"
+        )
 
     def _history_run(self) -> sqlite3.Row | None:
         run_id = self._selected_history_run_id()
@@ -5307,7 +5073,7 @@ class MainWindow(QMainWindow):
         self.profile_combo.setCurrentText("Custom")
         self.acquisition.profiles.custom_selection = selected
         self._profile_changed("Custom")
-        self.start_acquisition()
+        self._success("Selection restored. Review the new plan before starting.")
 
     def copy_run_id(self) -> None:
         run_id = self._selected_history_run_id()
@@ -5316,42 +5082,95 @@ class MainWindow(QMainWindow):
             self._success("Run ID copied.")
 
     def refresh_audit(self, *_args: Any) -> None:
-        events = self.audit.query(self.audit_search.text(), self.audit_severity.currentText())
+        cases = {case.case_id: case.reference or case.name for case in self.case_service.list_cases()}
+        query = self.audit_search.text().strip().casefold()
+        events = []
+        with self.database.connect() as connection:
+            run_cases = {r["run_id"]: r["case_id"] for r in connection.execute("SELECT run_id,case_id FROM runs")}
+        for event in self.audit.query("", self.audit_severity.currentText()):
+            case_id = event["case_id"] or run_cases.get(event["run_id"])
+            reference = cases.get(case_id, case_id or "—")
+            title = self._activity_title(event["action"])
+            raw = event["details_json"] or "{}"
+            try:
+                value = json.loads(raw)
+                parts = []
+                if isinstance(value, dict):
+                    for key, item in value.items():
+                        if item is None or item == "":
+                            continue
+                        title_text = key.replace("_", " ").capitalize()
+                        if isinstance(item, (list, dict)):
+                            parts.append(f"{len(item)} {title_text.lower()}")
+                        else:
+                            parts.append(f"{title_text} {item}")
+                summary = " · ".join(parts) if isinstance(value, dict) else raw
+            except (ValueError, TypeError):
+                summary = raw
+            utc = self._local_timestamp(event["timestamp"])[0]
+            if query and query not in " ".join([reference, title, summary, utc, *map(str, event)]).casefold():
+                continue
+            if len(summary) > 88:
+                summary = summary[:87].rstrip() + "…"
+            events.append((event, reference, title, summary or "—", utc))
+        self._visible_audit_events = events
+        self.audit_table.clearSelection()
+        self.audit_table.setCurrentCell(-1, -1)
         self.audit_table.setRowCount(len(events))
-        for row, event in enumerate(events):
-            local_time, original_time = self._local_timestamp(event["timestamp"])
-            self._set_table_item(
-                self.audit_table, row, 0, local_time, event["event_id"],
-                f"Stored timestamp: {original_time}",
-            )
-            severity = str(event["severity"])
-            self.audit_table.setCellWidget(
-                row,
-                1,
-                StatusBadge(
-                    severity.title(),
-                    "error" if severity == "error" else ("warning" if severity == "warning" else "info"),
-                ),
-            )
-            self._set_table_item(self.audit_table, row, 2, event["action"], event["event_id"])
-            self._set_table_item(self.audit_table, row, 3, event["case_id"] or "", event["event_id"])
-            self._set_table_item(self.audit_table, row, 4, event["run_id"] or "", event["event_id"])
-            self._set_table_item(self.audit_table, row, 5, event["details_json"], event["event_id"])
-        has_events = bool(events)
-        self.audit_table.setVisible(has_events)
-        self.audit_empty.setVisible(not has_events)
+        for row, (event, reference, title, summary, utc) in enumerate(events):
+            severity = event["severity"].lower()
+            tone = {"error": "error", "warning": "warning"}.get(severity, "info")
+            status = self._set_table_item(self.audit_table, row, 1, severity.title(), event["event_id"])
+            status.setData(Qt.UserRole + 1, tone)
+            for col, caption, key in ((0, utc, "timestamp"), (2, title, "action"),
+                                      (3, reference, "case_id"), (4, summary, "details_json")):
+                self._set_table_item(self.audit_table, row, col, caption, event["event_id"], str(event[key] or caption))
+        self.audit_count_label.setText(f"{len(events)} records")
+        self.audit_empty.setVisible(not events)
+        self.audit_table.setVisible(bool(events))
+        self.audit_table.fit()
+        if events:
+            self.audit_table.selectRow(0)
+        self._show_audit_details()
+
+    def _show_audit_details(self) -> None:
+        row = self.audit_table.currentRow()
+        if not 0 <= row < len(self._visible_audit_events):
+            self.audit_record_details.set_record([])
+            return
+        event, reference, title, summary, utc = self._visible_audit_events[row]
+        severity = event["severity"].lower()
+        tone = {"error": "error", "warning": "warning"}.get(severity, "info")
+        self.audit_record_details.set_record([
+            ("Time (UTC)", utc, "history", "", 1),
+            ("Time (PKT)", self._pakistan_timestamp(event["timestamp"]), "history", "", 1),
+            ("Case", reference, "folder", "", 1),
+            ("Severity", severity.title(), "activity", tone, 1),
+            ("Activity", title, "activity", "", 1),
+            ("Details", summary, "audit", "", 1),
+        ])
+
+    def _audit_text(self):
+        row = self.audit_table.currentRow()
+        if 0 <= row < len(self._visible_audit_events):
+            return json.dumps(dict(self._visible_audit_events[row][0]), ensure_ascii=False, indent=2)
+        return ""
+
+    def _inspect_event(self):
+        text = self._audit_text()
+        if text:
+            dialog = self._dialog("Recorded audit event")
+            viewer = QPlainTextEdit(text)
+            viewer.setReadOnly(True)
+            dialog.layout().addWidget(viewer)
+            dialog.exec()
+            dialog.deleteLater()
 
     def copy_audit_event(self) -> None:
-        row = self.audit_table.currentRow()
-        if row < 0:
-            return
-        values = []
-        for column in range(self.audit_table.columnCount()):
-            item = self.audit_table.item(row, column)
-            widget = self.audit_table.cellWidget(row, column)
-            values.append(widget.text() if isinstance(widget, QLabel) else (item.text() if item else ""))
-        QApplication.clipboard().setText(" | ".join(values))
-        self._success("Audit event copied.")
+        text = self._audit_text()
+        if text:
+            QApplication.clipboard().setText(text)
+            self._success("Audit event copied.")
 
     def _load_preferences(self) -> None:
         values = self.preferences.all()
@@ -5365,16 +5184,22 @@ class MainWindow(QMainWindow):
         for control in controls:
             control.blockSignals(True)
         try:
-            self.theme_combo.setCurrentText(str(values["theme"]).capitalize())
+            saved_theme = str(values["theme"]).lower()
+            theme_label = {"light": "Light", "dark": "Dark", "graphite": "Ember Glass", "ember_glass": "Ember Glass"}.get(saved_theme, "Light")
+            self.theme_combo.setCurrentText(theme_label)
             self.preserve_check.setChecked(bool(values["preserve_prerequisites"]))
             self.notifications_check.setChecked(bool(values["notifications"]))
             self.reduced_motion_check.setChecked(bool(values["reduced_motion"]))
-            self.resource_interval.setValue(int(values["resource_interval"]))
+            seconds = int(values["resource_interval"])
+            if self.resource_interval.findData(seconds) < 0:
+                self.resource_interval.addItem(f"{seconds} seconds", seconds)
+            self.resource_interval.setCurrentIndex(self.resource_interval.findData(seconds))
         finally:
             for control in controls:
                 control.blockSignals(False)
         self._resource_timer.start(int(values["resource_interval"]) * 1000)
         self.storage_parent_label.setText(str(values["storage_parent"] or StorageService.default_parent()))
+        self.storage_parent_label.setToolTip(self.storage_parent_label.text())
         if hasattr(self, "collect_prerequisite_button"):
             self._update_prerequisite_controls()
 
@@ -5384,16 +5209,22 @@ class MainWindow(QMainWindow):
 
     def save_preference(self, key: str, value: Any, apply_theme: bool = False) -> None:
         try:
+            if apply_theme and self.preferences.get(key) == value:
+                return
             self.preferences.set(key, value)
             if apply_theme:
                 self._apply_theme()
             if key == "reduced_motion":
                 self._update_prerequisite_controls()
-            self._success("Preference saved.")
+            if not apply_theme:
+                self._success("Preference saved.")
         except ServiceError as exc:
             self._error(exc)
 
-    def set_resource_interval(self, value: int) -> None:
+    def set_resource_interval(self, value: float) -> None:
+        if value == 0.5:
+            self._resource_timer.start(500)
+            return
         try:
             self.preferences.set("resource_interval", value)
             self._resource_timer.start(value * 1000)
@@ -5410,6 +5241,7 @@ class MainWindow(QMainWindow):
             self.preferences.set("storage_parent", str(valid))
             self.preferences.set("storage_parent_migrated", True)
             self.storage_parent_label.setText(str(valid))
+            self.storage_parent_label.setToolTip(str(valid))
             self.audit.record("settings.storage_parent_changed", details={"path": str(valid)})
             self._invalidate_plan_review()
             self._update_selection_summary()
@@ -5417,36 +5249,51 @@ class MainWindow(QMainWindow):
         except (ServiceError, OSError, sqlite3.Error) as exc:
             self._error(exc)
 
-    def toggle_sidebar(self) -> None:
-        self._sidebar_collapsed = not self._sidebar_collapsed
-        self.sidebar.setFixedWidth(70 if self._sidebar_collapsed else 238)
-        self.brand_text.setVisible(not self._sidebar_collapsed)
-        self.sidebar_footer.setVisible(not self._sidebar_collapsed)
-        action = "Expand sidebar" if self._sidebar_collapsed else "Collapse sidebar"
-        self.collapse_button.setToolTip(action)
-        self.collapse_button.setAccessibleName(action)
-        for label in self._nav_group_labels:
-            label.setVisible(not self._sidebar_collapsed)
-        for button in self.nav_buttons.values():
-            button.setText("" if self._sidebar_collapsed else str(button.property("navText")))
-            button.setStyleSheet("text-align: center; padding: 8px;" if self._sidebar_collapsed else "")
-            button.setToolTip(str(button.property("navText")))
-        for button in self.future_buttons:
-            button.setText("" if self._sidebar_collapsed else str(button.property("navText")))
-            button.setStyleSheet("text-align: center; padding: 8px;" if self._sidebar_collapsed else "")
 
     def toggle_theme(self) -> None:
-        theme = self._next_theme(str(self.preferences.get("theme")))
-        self.save_preference("theme", theme, apply_theme=True)
+        menu = QMenu(self)
+        menu.setObjectName("themeChoiceMenu")
+        current = str(self.preferences.get("theme")).casefold()
+        current_label = "Ember Glass" if current in {"graphite", "ember glass", "ember_glass"} else current.title()
+        for label in ("Light", "Dark", "Ember Glass"):
+            action = menu.addAction(label)
+            action.setCheckable(True)
+            action.setChecked(label == current_label)
+            action.setData(label)
+        anchor = self.sender()
+        if not isinstance(anchor, QPushButton):
+            anchor = self.theme_button
+        action = menu.exec(anchor.mapToGlobal(QPoint(0, anchor.height())))
+        if action is not None:
+            self.set_theme(str(action.data()))
 
-    @classmethod
-    def _next_theme(cls, current_theme: str) -> str:
-        """Advance explicit themes; automatic or unknown preferences enter at Light."""
+    def set_theme(self, label: str) -> None:
+        preference = {"Light": "light", "Dark": "dark", "Ember Glass": "graphite"}.get(label)
+        if preference is not None:
+            self.save_preference("theme", preference, apply_theme=True)
+
+
+
+    def _brand_pixmap(self, size: int, palette: Palette) -> QPixmap:
+        logo_path = self.project_root / "GUI" / "resources" / "logos" / "Custos-Logo-B.svg"
         try:
-            current_index = cls.THEME_CYCLE.index(current_theme)
-        except ValueError:
-            return cls.THEME_CYCLE[0]
-        return cls.THEME_CYCLE[(current_index + 1) % len(cls.THEME_CYCLE)]
+            svg = logo_path.read_bytes()
+            if palette is DARK or palette is GRAPHITE:
+                svg = svg.replace(b"#0C203A", b"#F3F7FF")
+                if palette is GRAPHITE:
+                    svg = svg.replace(b"#306FE0", b"#FF956C")
+                else:
+                    svg = svg.replace(b"#306FE0", b"#76BCFF")
+            pixmap = QPixmap(size * 3, size * 3)
+            pixmap.fill(Qt.GlobalColor.transparent)
+            renderer = QSvgRenderer(svg)
+            painter = QPainter(pixmap)
+            renderer.render(painter)
+            painter.end()
+            pixmap.setDevicePixelRatio(3)
+            return pixmap
+        except (OSError, ValueError):
+            return svg_icon("shield", palette.accent, size).pixmap(size, size)
 
     def _apply_theme(self) -> None:
         app = QApplication.instance()
@@ -5455,20 +5302,18 @@ class MainWindow(QMainWindow):
         theme = str(self.preferences.get("theme"))
         self.theme_combo.blockSignals(True)
         try:
-            self.theme_combo.setCurrentText(theme.capitalize())
+            theme_label = {"light": "Light", "dark": "Dark", "graphite": "Ember Glass", "ember_glass": "Ember Glass"}.get(theme, "Light")
+            self.theme_combo.setCurrentText(theme_label)
         finally:
             self.theme_combo.blockSignals(False)
         self._palette = apply_theme(app, theme)
+        self._update_monitor_diagnostics_minimum_height()
         palette = self._palette
-        self.setWindowIcon(svg_icon("shield", palette.accent, 32))
-        self.brand_icon.setPixmap(svg_icon("shield", palette.accent, 28).pixmap(28, 28))
-        self.welcome_mark.setPixmap(svg_icon("shield", palette.accent, 64).pixmap(64, 64))
-        self.welcome_banner.set_palette(palette)
+        self.setWindowIcon(QIcon(self._brand_pixmap(32, palette)))
+        self.brand_icon.setPixmap(self._brand_pixmap(38, palette))
+        if hasattr(self, "about_logo"):
+            self.about_logo.setPixmap(self._brand_pixmap(80, palette))
         for card, role in (
-            (self.metric_active_case, "info"),
-            (self.metric_catalogue, "purple"),
-            (self.metric_acquisition, "primary"),
-            (self.metric_destination, "storage"),
             (self.monitor_metrics["queued"], "warning"),
             (self.monitor_metrics["running"], "cpu"),
             (self.monitor_metrics["succeeded"], "success"),
@@ -5480,6 +5325,10 @@ class MainWindow(QMainWindow):
             card.set_palette(palette, role)
         for chart in (*self.dashboard_charts.values(), *self.monitor_charts.values()):
             chart.set_palette(palette)
+        for record_panel in self.findChildren(RecordDetailsPanel):
+            record_panel.set_palette(palette)
+        if hasattr(self, "dashboard_outcome_chart"):
+            self.dashboard_outcome_chart.set_palette(palette)
         for empty_state in (
             self.dashboard_cases_empty,
             self.case_empty,
@@ -5504,45 +5353,30 @@ class MainWindow(QMainWindow):
                 else:
                     tint = palette.secondary
                 button.setIcon(svg_icon(str(icon_name), tint, 18))
-        self.collapse_button.setIcon(svg_icon("collapse", palette.secondary, 18))
+        self._sync_sidebar()
         for line_edit in self.findChildren(QLineEdit):
             for action in line_edit.actions():
                 action.setIcon(svg_icon("search", palette.muted, 16))
         for button in self.nav_buttons.values():
-            tint = palette.navigation_text if button.isChecked() else palette.secondary
+            tint = palette.muted
             button.setIcon(svg_icon(str(button.property("iconName")), tint, 18))
-        next_theme = self._next_theme(theme).capitalize()
-        self.theme_button.setText(f"Switch to {next_theme}")
-        self.theme_button.setToolTip(f"Switch to {next_theme} theme")
-        self.readiness_chip.style().unpolish(self.readiness_chip)
-        self.readiness_chip.style().polish(self.readiness_chip)
+        if hasattr(self, "case_select_button"):
+            self.case_select_button.setIcon(svg_icon("folder", palette.accent, 18))
+        theme_label = {
+            "light": "Light",
+            "dark": "Dark",
+            "ember_glass": "Ember Glass",
+            "graphite": "Ember Glass",
+        }.get(theme, "Light")
+        self.theme_button.setText(theme_label)
+        self._fit_header()
+        self.theme_button.setAccessibleName(f"Appearance: {theme_label}")
+        self.theme_button.setToolTip("Choose Light, Dark or Ember Glass appearance")
+
         self._refresh_visible_charts()
 
     def refresh_catalogue(self) -> None:
-        self.catalogue_table.setRowCount(len(self.registry.artifacts))
-        for row, artifact in enumerate(self.registry.artifacts):
-            self._set_table_item(self.catalogue_table, row, 0, artifact.artifact_id, artifact.artifact_id)
-            self._set_table_item(self.catalogue_table, row, 1, artifact.name, artifact.artifact_id)
-            self._set_table_item(
-                self.catalogue_table,
-                row,
-                2,
-                self._artifact_category(artifact.artifact_id),
-                artifact.artifact_id,
-            )
-            status = self._artifact_check_status[artifact.artifact_id]
-            badge = StatusBadge(status, self._check_status_tone(status))
-            badge.setToolTip(self._artifact_check_tooltip(artifact.artifact_id))
-            self.catalogue_table.setCellWidget(row, 3, badge)
-            _, _, readiness_detail = self._artifact_presentation(artifact.artifact_id)
-            self._set_table_item(
-                self.catalogue_table,
-                row,
-                4,
-                ", ".join(artifact.prerequisites) or "—",
-                artifact.artifact_id,
-                readiness_detail,
-            )
+        self._refresh_artifact_check_display()
         self._filter_catalogue()
 
     def _filter_catalogue(self, *_args: Any) -> None:
@@ -5552,7 +5386,7 @@ class MainWindow(QMainWindow):
         check_status = self.catalogue_readiness.currentText()
         visible_count = 0
         for row, artifact in enumerate(self.registry.artifacts):
-            status = self._artifact_check_status[artifact.artifact_id]
+            status, _ = self._catalogue_review_status(artifact.artifact_id)
             visible = (
                 not needle
                 or needle in artifact.artifact_id.casefold()
@@ -5564,7 +5398,12 @@ class MainWindow(QMainWindow):
                 visible = visible and status == check_status
             self.catalogue_table.setRowHidden(row, not visible)
             visible_count += int(visible)
-        self.catalogue_count.setText(f"{visible_count} of {len(self.registry.artifacts)} artifacts")
+        self.catalogue_count.setText(f"{visible_count} records")
+        self.catalogue_table.setColumnHidden(2, not any(
+            a.prerequisites and not self.catalogue_table.isRowHidden(i)
+            for i, a in enumerate(self.registry.artifacts)
+        ))
+        self.catalogue_table.fit()
         self.catalogue_table.setVisible(visible_count > 0)
         self.catalogue_empty.setVisible(visible_count == 0)
 
@@ -5580,39 +5419,182 @@ class MainWindow(QMainWindow):
         artifact = self.registry.by_id[str(item.data(Qt.ItemDataRole.UserRole))]
         status = self._artifact_check_status[artifact.artifact_id]
         status_detail = self._artifact_check_details[artifact.artifact_id]
-        tone = self._check_status_tone(status)
         _, _, readiness_detail = self._artifact_presentation(artifact.artifact_id)
         self.catalogue_detail_name.setText(f"{artifact.artifact_id} · {artifact.name}")
-        self.catalogue_detail_status.set_status(status, tone)
+        review_status, review_tone = self._catalogue_review_status(artifact.artifact_id)
+        self.catalogue_detail_status.set_status(review_status, review_tone)
+        self.catalogue_detail_status.setToolTip(
+            "Checked means the artifact information was reviewed; it does not certify "
+            "technical validation or collection eligibility."
+        )
         details = artifact.details
         requirements = details.get("requirements", "").strip()
         requirement_items = [requirements] if requirements else []
-        if artifact.requires_elevation:
-            requirement_items.append("Administrator rights; the GUI requests standard Windows UAC approval.")
+        if artifact.requires_elevation and "admin" not in requirements.lower():
+            requirement_items.append("Windows administrator approval")
         if artifact.prerequisites:
             requirement_items.append(f"Prerequisite artifacts: {', '.join(artifact.prerequisites)}")
-        self.catalogue_detail_description.setPlainText(
-            "\n".join(
-                (
-                    f"What it collects: {details.get('what', 'Description unavailable.')}",
-                    f"Source: {details.get('source', 'Not documented.')}",
-                    f"Output: {details.get('output', 'Not documented.')}",
-                    f"Requirements: {'; '.join(requirement_items) if requirement_items else 'None documented.'}",
-                )
-            )
+        self.catalogue_detail_name.setToolTip(self._artifact_category(artifact.artifact_id))
+        overview_sections = (
+            ("What it collects", details.get("what") or "Description unavailable."),
+            ("Source", details.get("source") or "Not documented."),
+            ("Output", details.get("output") or "Not documented."),
+            (
+                "Requirements",
+                "\n".join(f"- {item}" for item in requirement_items)
+                if requirement_items
+                else "None documented.",
+            ),
         )
-        readiness_notes = [
-            f"Check status: {status}. {status_detail}",
-            f"Execution readiness: {readiness_detail}",
-        ]
+        self.catalogue_detail_description.setPlainText(
+            "\n".join(f"{heading}\n{content}" for heading, content in overview_sections)
+        )
+        preflight_status = "completed" if status == "Checked" else status
+        readiness_notes = [f"Technical preflight: {preflight_status}. {status_detail}"]
+        if readiness_detail:
+            readiness_notes.append(f"Execution readiness: {readiness_detail}")
         if artifact.blockers:
             readiness_notes.append(f"Known blockers: {', '.join(artifact.blockers)}")
         self.catalogue_readiness_notes.setText("\n".join(readiness_notes) or "No readiness warnings.")
-        self.catalogue_technical_text.setPlainText(
-            f"Collector entry point: {artifact.directory}\\{artifact.entrypoint}\n"
-            f"Launcher: {artifact.launcher}\n"
-            f"Output contract:\n{json.dumps(artifact.output, indent=2, sort_keys=True)}"
+        self.catalogue_technical_text.set_formatted_text(
+            self._catalogue_technical_details(artifact),
+            (
+                "Collection source",
+                "Collection method",
+                "Technical characteristics",
+                "Access requirements",
+                "Limitations",
+            ),
         )
+        self._populate_catalogue_dependencies(artifact)
+        self.output_info.set_formatted_text(
+            self._catalogue_output_details(artifact),
+            (
+                "Information collected",
+                "Generated evidence",
+                "Collection report",
+                "Integrity report",
+                "Storage",
+                "Limitations",
+            ),
+        )
+
+    def _catalogue_technical_details(self, artifact: Artifact) -> str:
+        details = artifact.details
+        requirements = details.get("requirements") or "Not specified in registered metadata."
+        if artifact.requires_elevation:
+            requirements += "\n- The registered artifact requires administrator approval."
+        if artifact.prerequisites:
+            requirements += "\n- Prerequisite artifact IDs: " + ", ".join(artifact.prerequisites)
+        limitations = list(filter(None, (
+            details.get("limitations"),
+            artifact.readiness_reason,
+            *artifact.blockers,
+        )))
+        if not limitations:
+            limitations = ["No additional artifact-specific limitation is recorded in the registry."]
+        method = (
+            details.get("method")
+            or details.get("collection_method")
+            or (
+                f"The registered source metadata identifies this mechanism: {details['source']}"
+                if details.get("source")
+                else "No collection method or mechanism is documented in registered metadata."
+            )
+        )
+        return "\n\n".join((
+            f"Collection source\n{details.get('source') or 'Not specified in registered metadata.'}",
+            f"Collection method\n{method}",
+            f"Technical characteristics\n"
+            f"{details.get('characteristics') or details.get('what') or 'Not specified in registered metadata.'}",
+            f"Access requirements\n{requirements}",
+            f"Limitations\n" + "\n".join(f"- {item}" for item in limitations),
+        ))
+
+    def _populate_catalogue_dependencies(self, artifact: Artifact) -> None:
+        layout = self.dependencies.layout()
+        while layout.count():
+            item = layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+        details = artifact.details
+
+        heading = QLabel("Prerequisite artifacts")
+        heading.setObjectName("sectionTitle")
+        layout.addWidget(heading)
+        if artifact.prerequisites:
+            for prerequisite_id in artifact.prerequisites:
+                prerequisite = self.registry.by_id.get(prerequisite_id)
+                name = prerequisite.name if prerequisite is not None else "Unregistered prerequisite"
+                item = QLabel(f"{prerequisite_id} — {name}")
+                item.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                item.setWordWrap(True)
+                layout.addWidget(item)
+        else:
+            item = QLabel("No prerequisite artifact is required.")
+            item.setWordWrap(True)
+            item.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            layout.addWidget(item)
+
+        software_heading = QLabel("Software and platform requirements")
+        software_heading.setObjectName("sectionTitle")
+        layout.addWidget(software_heading)
+        requirements = details.get("requirements") or "Not specified in registered metadata."
+        requirement_label = QLabel(requirements)
+        requirement_label.setWordWrap(True)
+        requirement_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(requirement_label)
+
+        permission_heading = QLabel("Permission requirements")
+        permission_heading.setObjectName("sectionTitle")
+        layout.addWidget(permission_heading)
+        permission_label = QLabel(
+            "Windows administrator approval is required."
+            if artifact.requires_elevation
+            else "No elevation requirement is registered for this artifact."
+        )
+        permission_label.setWordWrap(True)
+        permission_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(permission_label)
+
+        layout.addStretch(1)
+
+    def _catalogue_output_details(self, artifact: Artifact) -> str:
+        details = artifact.details
+        contract = artifact.output
+        interface = contract.get("interface", "Not specified")
+        what = details.get("what") or "Not specified in registered metadata."
+        output = details.get("output") or "Not specified in registered metadata."
+        collection_notes = details.get("limitations") or (
+            "The registry does not specify whether this artifact produces separate integrity "
+            "or collection-error records; inspect the actual run outputs and status."
+        )
+        if contract.get("kind") == "directory":
+            generated = (
+                "Generated evidence\n"
+                "The collector retains its evidence files in its registered artifact output directory. "
+                "The exact retained filename patterns depend on the collector implementation."
+            )
+        else:
+            generated = (
+                "Generated evidence\n"
+                "The collector produces the evidence and report files described below in its "
+                "registered artifact output directory."
+            )
+        storage_name = sanitize_windows_component(artifact.name)
+        return "\n\n".join((
+            f"Information collected\n{what}",
+            f"{generated}",
+            f"Collection report\n{output}",
+            "Integrity report\n"
+            "Retained evidence files are verified with SHA-256 and saved-file stability checks "
+            "where the collector reports integrity information.",
+            f"Storage\n"
+            "{case directory}\\acquisitions\\RUN-{run-id}\\"
+            f"{storage_name}_Result\\",
+            f"Limitations\n{collection_notes}",
+        ))
 
     def _filter_diagnostics(self, *_args: Any) -> None:
         needle = self.diagnostics_search.text().strip().casefold()
@@ -5625,32 +5607,35 @@ class MainWindow(QMainWindow):
             self.diagnostics.verticalScrollBar().setValue(self.diagnostics.verticalScrollBar().maximum())
 
     def show_readiness(self) -> None:
+        self.navigate("settings")
+        self._refresh_settings_readiness(record=True)
+
+    def _refresh_settings_readiness(self, *, record: bool = False) -> list[Any]:
         findings = self.readiness.probe(self._storage_parent())
-        text = "\n\n".join(f"{item.severity.upper()} · {item.title}\n{item.detail}" for item in findings)
-        self.dashboard_status.setText(text)
+        self._render_readiness(findings)
         has_errors = any(item.severity == "error" for item in findings)
         has_warnings = any(item.severity == "warning" for item in findings)
         if has_errors:
             self._readiness_status = "Action required"
-            self.readiness_chip.set_status("Action required", "error")
         elif has_warnings:
             self._readiness_status = "Review"
-            self.readiness_chip.set_status("Review", "warning")
         else:
             self._readiness_status = "No issues found"
-            self.readiness_chip.set_status("No issues found", "ready")
-        QMessageBox.information(self, "Readiness findings", text)
-        self.audit.record(
-            "readiness.checked",
-            severity="error" if has_errors else ("warning" if has_warnings else "info"),
-            details={"finding_count": len(findings)},
-        )
-        self.refresh_activity_timeline()
+        self.readiness_button.setText(self._readiness_status)
+        self.readiness_button.setToolTip("Open readiness checks")
+        self._fit_header()
+        if record:
+            self.audit.record(
+                "readiness.checked",
+                severity="error" if has_errors else ("warning" if has_warnings else "info"),
+                details={"finding_count": len(findings)},
+            )
+            self.refresh_activity_timeline()
+        return findings
 
     def open_command_palette(self) -> None:
-        dialog = QDialog(self)
-        dialog.setWindowTitle("Search actions")
-        layout = QVBoxLayout(dialog)
+        dialog = self._dialog("Find a page", 500)
+        layout = dialog.layout()
         query = QLineEdit()
         query.setPlaceholderText("Type an action or page name")
         results = QListWidget()
@@ -5664,8 +5649,13 @@ class MainWindow(QMainWindow):
             ("Acquisition History", lambda: self.navigate("history")),
             ("Audit Logs", lambda: self.navigate("audit")),
             ("Settings", lambda: self.navigate("settings")),
-            ("Help & About", lambda: self.navigate("help")),
+            ("Help", lambda: self.navigate("help")),
+            ("About", lambda: self.navigate("about")),
             ("Create Case", self.create_case),
+            ("Application activity", self._activity_dialog),
+            ("Live host and storage", self._host_details),
+            ("Collection preferences", lambda: self.navigate("settings")),
+            ("Choose case and run for inspection", lambda: (self.navigate("outputs"), self.output_picker.exec())),
             ("Check Readiness", self.show_readiness),
         ]
         layout.addWidget(query)
@@ -5676,6 +5666,7 @@ class MainWindow(QMainWindow):
             for index in range(results.count()):
                 item = results.item(index)
                 item.setHidden(text.casefold() not in item.text().casefold())
+            results.setCurrentRow(next((i for i in range(results.count()) if not results.item(i).isHidden()), -1))
         def run_selected() -> None:
             item = results.currentItem()
             if item is None:
@@ -5685,11 +5676,14 @@ class MainWindow(QMainWindow):
                     dialog.accept()
                     callback()
                     return
+        filter_actions("")
         query.textChanged.connect(filter_actions)
         results.itemActivated.connect(lambda _item: run_selected())
         query.returnPressed.connect(run_selected)
-        dialog.resize(420, 400)
+        dialog.resize(500, 420)
+        query.setFocus()
         dialog.exec()
+        dialog.deleteLater()
 
     def open_local_path(self, path: Path) -> None:
         if not path.exists():
@@ -5705,16 +5699,4 @@ class MainWindow(QMainWindow):
         PrerequisitePolicyDialog(self).exec()
 
     def show_about(self) -> None:
-        QMessageBox.information(
-            self,
-            "About Custos",
-            "Custos Forensic Suite — first desktop release.\n"
-            "50 enabled artifacts; Full profile and future modules are disabled.\n"
-            "Readiness is provisional. No acquisition is run by the readiness check.",
-        )
-
-    def explain_future(self) -> None:
-        QMessageBox.information(self, "Future Release", "This module is not available in the first desktop release.")
-
-    def explain_full_profile(self) -> None:
-        self.explain_future()
+        self.navigate("about")
