@@ -33,6 +33,7 @@ from GUI.services.elevated_collector import (
     is_windows_administrator,
     request_cancellation,
 )
+from GUI.services.json_v2 import TOOL_VERSION, build_output_filename
 
 
 @dataclass(frozen=True)
@@ -195,10 +196,19 @@ def _layout_case_root(storage_parent: Path, case: CaseRecord) -> tuple[Path, boo
 
 
 def _inventory_output_file(artifact: Artifact, purpose: str) -> Path:
-    filename = sanitize_windows_component(
-        f"{artifact.name}_{purpose}"
+    output_type = {
+        "Inventory": "inventory",
+        "Threads Inventory": "threads",
+    }.get(purpose)
+    if output_type is None:
+        raise ServiceError(f"Unsupported JSON output type: {purpose!r}")
+    return Path(
+        build_output_filename(
+            artifact.artifact_id,
+            artifact.name,
+            output_type,
+        )
     )
-    return Path(filename + ".json")
 
 
 def _artifact_destination(artifact: Artifact, run_path: Path) -> ArtifactDestination:
@@ -349,26 +359,47 @@ class GuiCollectorAdapter:
         prerequisite_inputs: dict[str, Path] | None = None,
         run_id: str | None = None,
         case_id: str | None = None,
+        case_reference: str | None = None,
+        profile: str | None = None,
         prerequisite_job: bool = False,
     ) -> ProcessInvocation:
         self.preflight(artifact)
         entrypoint = (self.project_root / artifact.directory / artifact.entrypoint).resolve()
         output = artifact.output
         environment = os.environ.copy()
+        for key in (
+            "CUSTOS_RUN_ID",
+            "CUSTOS_CASE_ID",
+            "CUSTOS_CASE_REFERENCE",
+            "CUSTOS_ACQUISITION_PROFILE",
+            "CUSTOS_SOURCE_COMPUTER",
+            "CUSTOS_TOOL_VERSION",
+            "CUSTOS_COLLECTOR_STARTED_AT_UTC",
+            "CUSTOS_COLLECTOR_ENDED_AT_UTC",
+            "CUSTOS_COLLECTOR_ENDED_AT_UTC",
+        ):
+            environment.pop(key, None)
         environment_overrides = {
             "CUSTOS_PROJECT_ROOT": str(self.project_root),
             "CUSTOS_SUITE_ROOT": str(self.project_root),
             "PYTHONUNBUFFERED": "1",
             "CUSTOS_SOURCE_COMPUTER": (
-                os.environ.get("CUSTOS_SOURCE_COMPUTER")
-                or os.environ.get("COMPUTERNAME")
+                os.environ.get("COMPUTERNAME")
                 or platform.node()
             ),
+            "CUSTOS_TOOL_VERSION": TOOL_VERSION,
+            "CUSTOS_COLLECTOR_STARTED_AT_UTC": datetime.now(
+                timezone.utc
+            ).isoformat(timespec="microseconds").replace("+00:00", "Z"),
         }
         if run_id:
             environment_overrides["CUSTOS_RUN_ID"] = run_id
         if case_id:
             environment_overrides["CUSTOS_CASE_ID"] = case_id
+        if case_reference:
+            environment_overrides["CUSTOS_CASE_REFERENCE"] = case_reference
+        if profile:
+            environment_overrides["CUSTOS_ACQUISITION_PROFILE"] = profile
         environment.update(
             environment_overrides
         )
@@ -508,16 +539,234 @@ class GuiCollectorAdapter:
         )
 
     @staticmethod
+    def _read_large_json_summary(path: Path) -> dict[str, Any] | None:
+        with path.open("r", encoding="utf-8") as stream:
+            buffer = ""
+            position = 0
+
+            def peek() -> str:
+                nonlocal buffer, position
+                if position >= len(buffer):
+                    buffer = stream.read(65536)
+                    position = 0
+                return buffer[position] if position < len(buffer) else ""
+
+            def take() -> str:
+                nonlocal position
+                value = peek()
+                if value:
+                    position += 1
+                return value
+
+            def whitespace() -> None:
+                while peek() and peek().isspace():
+                    take()
+
+            def consume_value(capture: bool) -> Any:
+                whitespace()
+                first = peek()
+                if not first:
+                    raise json.JSONDecodeError("Unexpected end of JSON", "", 0)
+                parts: list[str] = []
+                in_string = False
+                escaped = False
+                depth = 0
+                if first in "{[":
+                    while True:
+                        character = take()
+                        if not character:
+                            raise json.JSONDecodeError("Unterminated JSON value", "", 0)
+                        if capture:
+                            parts.append(character)
+                        if in_string:
+                            if escaped:
+                                escaped = False
+                            elif character == "\\":
+                                escaped = True
+                            elif character == '"':
+                                in_string = False
+                        elif character == '"':
+                            in_string = True
+                        elif character in "{[":
+                            depth += 1
+                        elif character in "}]":
+                            depth -= 1
+                            if depth == 0:
+                                break
+                        if capture and len(parts) > 1_000_000:
+                            raise ValueError("JSON summary metadata exceeds the bounded size.")
+                elif first == '"':
+                    take()
+                    while True:
+                        character = take()
+                        if not character:
+                            raise json.JSONDecodeError("Unterminated JSON string", "", 0)
+                        if capture and (character != '"' or escaped):
+                            parts.append(character)
+                        if escaped:
+                            escaped = False
+                        elif character == "\\":
+                            escaped = True
+                        elif character == '"':
+                            break
+                        if capture and len(parts) > 1_000_000:
+                            raise ValueError("JSON summary string exceeds the bounded size.")
+                else:
+                    while peek() and peek() not in ",]} \t\r\n":
+                        character = take()
+                        if capture:
+                            parts.append(character)
+                    if not parts and not capture:
+                        while peek() and peek() not in ",]} \t\r\n":
+                            take()
+                if not capture:
+                    return None
+                if first == '"':
+                    parts.insert(0, '"')
+                    parts.append('"')
+                return json.loads("".join(parts))
+
+            def selected_object(selected_keys: set[str]) -> dict[str, Any]:
+                if take() != "{":
+                    raise json.JSONDecodeError("Expected an object", "", 0)
+                selected: dict[str, Any] = {}
+                while True:
+                    whitespace()
+                    if peek() == "}":
+                        take()
+                        return selected
+                    key = consume_value(True)
+                    whitespace()
+                    if take() != ":":
+                        raise json.JSONDecodeError("Expected ':'", "", 0)
+                    selected_value = consume_value(key in selected_keys)
+                    if key in selected_keys:
+                        selected[key] = selected_value
+                    whitespace()
+                    delimiter = take()
+                    if delimiter == "}":
+                        return selected
+                    if delimiter != ",":
+                        raise json.JSONDecodeError("Expected ',' or '}'", "", 0)
+
+            whitespace()
+            if take() != "{":
+                return None
+            header: dict[str, Any] = {}
+            integrity: dict[str, Any] = {}
+            diagnostics: dict[str, Any] = {}
+            while True:
+                whitespace()
+                if peek() in ("", "}"):
+                    break
+                key = consume_value(True)
+                whitespace()
+                if take() != ":":
+                    raise json.JSONDecodeError("Expected ':'", "", 0)
+                if key == "data":
+                    consume_value(False)
+                elif key == "integrity":
+                    whitespace()
+                    integrity = selected_object(
+                        {"verification_status", "file_count", "hash_algorithm"}
+                    )
+                    break
+                elif key == "diagnostics":
+                    whitespace()
+                    diagnostics = selected_object(
+                        {"errors", "warnings", "limitations"}
+                    )
+                    break
+                elif key in {
+                    "schema_version",
+                    "document_type",
+                    "metadata",
+                    "collection",
+                }:
+                    header[key] = consume_value(True)
+                else:
+                    consume_value(False)
+                whitespace()
+                delimiter = take()
+                if delimiter == "}":
+                    break
+                if delimiter != ",":
+                    raise json.JSONDecodeError("Expected ',' or '}'", "", 0)
+
+        if (
+            header.get("schema_version") != "2.0"
+            or not isinstance(header.get("collection"), dict)
+        ):
+            return None
+        collection = header["collection"]
+        metadata = header.get("metadata")
+        summary: dict[str, Any] = {
+            "_document_type": header.get("document_type"),
+            "collection_status": collection.get("status")
+            or collection.get("original_status"),
+        }
+        if isinstance(metadata, dict):
+            summary["artifact_id"] = metadata.get("artifact_id")
+            summary["artifact_name"] = metadata.get("artifact_name")
+        if header.get("document_type") == "integrity_report":
+            summary.update(integrity)
+        elif diagnostics:
+            for key in ("errors", "warnings", "limitations"):
+                if key in diagnostics:
+                    summary[key] = diagnostics[key]
+        return summary
+
+    @staticmethod
     def _read_json_summary(path: Path) -> dict[str, Any] | None:
         if path.is_symlink() or not path.is_file():
             return None
         try:
             if path.stat().st_size > 1_000_000:
-                return None
+                return GuiCollectorAdapter._read_large_json_summary(path)
             value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
             return None
-        return value if isinstance(value, dict) else None
+        if not isinstance(value, dict):
+            return None
+        if value.get("schema_version") == "2.0" and value.get("document_type") == "artifact_data":
+            data = value.get("data")
+            collection = value.get("collection")
+            diagnostics = value.get("diagnostics")
+            if not isinstance(data, dict) or not isinstance(collection, dict):
+                return None
+            summary = dict(data)
+            summary["_document_type"] = "artifact_data"
+            summary["collection_status"] = collection.get("status") or collection.get(
+                "original_status"
+            )
+            if isinstance(diagnostics, dict):
+                for key in ("errors", "warnings", "limitations"):
+                    section = diagnostics.get(key)
+                    if isinstance(section, list):
+                        summary[key] = section
+            return summary
+        if value.get("schema_version") == "2.0" and value.get("document_type") == "integrity_report":
+            integrity = value.get("integrity")
+            collection = value.get("collection")
+            diagnostics = value.get("diagnostics")
+            metadata = value.get("metadata")
+            if not isinstance(integrity, dict) or not isinstance(collection, dict):
+                return None
+            summary = dict(integrity)
+            summary["_document_type"] = "integrity_report"
+            summary["collection_status"] = collection.get("status") or collection.get(
+                "original_status"
+            )
+            if isinstance(metadata, dict):
+                summary["artifact_id"] = metadata.get("artifact_id")
+                summary["artifact_name"] = metadata.get("artifact_name")
+            if isinstance(diagnostics, dict):
+                for key in ("errors", "warnings", "limitations"):
+                    section = diagnostics.get(key)
+                    if isinstance(section, list):
+                        summary[key] = section
+            return summary
+        return value
 
     @classmethod
     def _summary(cls, artifact: Artifact, destination: ArtifactDestination, stdout: str) -> dict[str, Any]:
@@ -546,7 +795,8 @@ class GuiCollectorAdapter:
                         token in lower_name
                         for token in (
                             "summary", "result", "collection", "configuration", "metadata",
-                            "inventory", "output", "jobs", "hash & timestamp report"
+                            "inventory", "output", "jobs", "integrity",
+                            "hash & timestamp report"
                         )
                     )
                     is_declared_output = path in destination.files
@@ -565,7 +815,7 @@ class GuiCollectorAdapter:
             if isinstance(summary.get(key), str)
         }
         failed_statuses = {
-            "failed", "acquisition_failed", "source_unavailable"
+            "failed", "error", "acquisition_failed", "source_unavailable"
         }
         overall_statuses = {
             str(summary["overall_status"]).casefold().replace("-", "_").replace(" ", "_")
@@ -583,7 +833,8 @@ class GuiCollectorAdapter:
         elif "partial" in status_values:
             status = "partial"
         elif status_values & {
-            "success", "succeeded", "collected", "completed", "source_available_empty"
+            "success", "succeeded", "collected", "completed",
+            "source_available_empty"
         }:
             status = "succeeded"
         else:
@@ -662,7 +913,14 @@ class GuiCollectorAdapter:
                 continue
             if not isinstance(value, dict):
                 continue
-            errors = value.get("collection_errors")
+            if value.get("schema_version") == "2.0" and value.get("document_type") == "artifact_data":
+                data = value.get("data")
+                diagnostics = value.get("diagnostics")
+                errors = data.get("collection_errors") if isinstance(data, dict) else None
+                if not isinstance(errors, (list, int)) and isinstance(diagnostics, dict):
+                    errors = diagnostics.get("errors")
+            else:
+                errors = value.get("collection_errors")
             if isinstance(errors, list):
                 total += len(errors)
                 for error in errors:
@@ -740,13 +998,7 @@ class GuiCollectorAdapter:
         )
         if report_status == "failed" or outcome == "failed":
             if artifact.artifact_id == "A93":
-                verified_report = any(
-                    path.name.casefold().endswith("hash & timestamp report.json")
-                    and isinstance(self._read_json_summary(path), dict)
-                    and str((self._read_json_summary(path) or {}).get("verification_status", "")).casefold() == "verified"
-                    for path in destination.directory.rglob("*.json")
-                    if path.is_file() and not path.is_symlink()
-                )
+                verified_report = self._a93_integrity_verified(destination.directory)
                 if verified_report:
                     return CollectionResult(
                         "partial",
@@ -780,13 +1032,7 @@ class GuiCollectorAdapter:
             )
         if exit_code != 0:
             if artifact.artifact_id == "A93":
-                verified_report = any(
-                    path.name.casefold().endswith("hash & timestamp report.json")
-                    and isinstance(self._read_json_summary(path), dict)
-                    and str((self._read_json_summary(path) or {}).get("verification_status", "")).casefold() == "verified"
-                    for path in destination.directory.rglob("*.json")
-                    if path.is_file() and not path.is_symlink()
-                )
+                verified_report = self._a93_integrity_verified(destination.directory)
                 if verified_report:
                     return CollectionResult(
                         "partial",
@@ -810,6 +1056,32 @@ class GuiCollectorAdapter:
         if output_error:
             return CollectionResult("output_validation_failed", output_error)
         return CollectionResult("succeeded")
+
+    @classmethod
+    def _a93_integrity_verified(cls, output_directory: Path) -> bool:
+        expected = build_output_filename(
+            "A93",
+            "Microsoft Defender Metadata",
+            "integrity",
+        ).casefold()
+        candidates = [
+            path
+            for path in output_directory.iterdir()
+            if path.is_file()
+            and not path.is_symlink()
+            and (
+                path.name.casefold() == expected
+                or path.name.casefold().endswith("hash & timestamp report.json")
+            )
+        ]
+        if len(candidates) != 1:
+            return False
+        summary = cls._read_json_summary(candidates[0])
+        return (
+            isinstance(summary, dict)
+            and summary.get("artifact_id") == "A93"
+            and str(summary.get("verification_status", "")).casefold() == "verified"
+        )
 
     @staticmethod
     def _validate_ram_image(summary: dict[str, Any], destination: ArtifactDestination) -> str:
