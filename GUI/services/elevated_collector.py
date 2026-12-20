@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 from ctypes import wintypes
+from datetime import datetime, timezone
 from pathlib import Path
 from queue import Queue
 from typing import Any, BinaryIO
@@ -30,6 +31,15 @@ ALLOWED_ENVIRONMENT_OVERRIDES = {
     "CUSTOS_OUTPUT_DIR",
     "CUSTOS_PROJECT_ROOT",
     "CUSTOS_SUITE_ROOT",
+    "CUSTOS_RUN_ID",
+    "CUSTOS_CASE_ID",
+    "CUSTOS_CASE_REFERENCE",
+    "CUSTOS_ACQUISITION_PROFILE",
+    "CUSTOS_SOURCE_COMPUTER",
+    "CUSTOS_TOOL_VERSION",
+    "CUSTOS_COLLECTOR_STARTED_AT_UTC",
+    "CUSTOS_COLLECTOR_ENDED_AT_UTC",
+    "CUSTOS_PREREQUISITE_CONTEXT_FILE",
     "PYTHONUNBUFFERED",
     "DOTNET_ROOT",
     "DOTNET_ROOT_X64",
@@ -206,6 +216,12 @@ def _run_collector(request: dict[str, Any], control_path: Path) -> int:
     environment = os.environ.copy()
     environment.update(environment_overrides)
     environment.pop("CUSTOS_ELEVATED_CONTROL_DIR", None)
+    environment.setdefault(
+        "CUSTOS_COLLECTOR_STARTED_AT_UTC",
+        datetime.now(timezone.utc).isoformat(
+            timespec="microseconds"
+        ).replace("+00:00", "Z"),
+    )
     dotnet_root = environment_overrides.get("DOTNET_ROOT")
     if dotnet_root:
         environment["PATH"] = dotnet_root + os.pathsep + environment.get("PATH", "")
