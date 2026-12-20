@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from GUI.services.json_v2 import build_output_filename
+
 
 class PrerequisiteInputError(RuntimeError):
     pass
@@ -175,9 +177,67 @@ def _expected_file(
     return expected
 
 
+def _manifest_fields(manifest: dict[str, Any], label: str) -> dict[str, Any]:
+    if manifest.get("schema_version") != "2.0":
+        return manifest
+    if manifest.get("document_type") != "artifact_data":
+        raise PrerequisiteInputError(f"{label} has an unsupported V2 document type.")
+    data = manifest.get("data")
+    collection = manifest.get("collection")
+    if not isinstance(data, dict) or not isinstance(collection, dict):
+        raise PrerequisiteInputError(f"{label} has malformed V2 data or collection sections.")
+    result = dict(data)
+    status = collection.get("status")
+    if status is None:
+        status = collection.get("original_status")
+    if status == "success":
+        status = "collected"
+    result["status"] = status
+    return result
+
+
+def _resolve_report_path(
+    root: Path,
+    current_name: str,
+    legacy_name: str,
+    label: str,
+) -> Path:
+    expected_names = {current_name.casefold(), legacy_name.casefold()}
+    try:
+        candidates = [
+            path
+            for path in root.iterdir()
+            if path.name.casefold() in expected_names
+        ]
+    except OSError as exc:
+        raise PrerequisiteInputError(
+            f"Cannot inspect {label} directory {root}: {exc}"
+        ) from exc
+    if len(candidates) > 1:
+        raise PrerequisiteInputError(
+            f"{label} has ambiguous current and legacy report files: "
+            + ", ".join(sorted(path.name for path in candidates))
+        )
+    if candidates and (
+        candidates[0].is_symlink() or not candidates[0].is_file()
+    ):
+        raise PrerequisiteInputError(
+            f"{label} report is missing or unsafe: {candidates[0]}"
+        )
+    return candidates[0] if candidates else root / current_name
+
+
 def _load_a08_manifest(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
-    manifest_path = root / "Registry Hive_Output.json"
-    manifest = _read_json(manifest_path, "A08 acquisition manifest")
+    manifest_path = _resolve_report_path(
+        root,
+        build_output_filename("A08", "Registry Hives", "manifest"),
+        "Registry Hive_Output.json",
+        "A08 acquisition manifest",
+    )
+    manifest = _manifest_fields(
+        _read_json(manifest_path, "A08 acquisition manifest"),
+        "A08 acquisition manifest",
+    )
     if manifest.get("status") != "collected":
         raise PrerequisiteInputError(
             f"A08 manifest does not report a completed collection: {manifest_path}"
@@ -335,8 +395,16 @@ def validate_a09_exports(
     check_readability: bool = True,
 ) -> dict[str, Path]:
     root = _resolved_root(output_directory, "A09 export directory")
-    manifest_path = root / "Windows Event Logs_Output.json"
-    manifest = _read_json(manifest_path, "A09 acquisition manifest")
+    manifest_path = _resolve_report_path(
+        root,
+        build_output_filename("A09", "Windows Event Logs", "exports"),
+        "Windows Event Logs_Output.json",
+        "A09 acquisition manifest",
+    )
+    manifest = _manifest_fields(
+        _read_json(manifest_path, "A09 acquisition manifest"),
+        "A09 acquisition manifest",
+    )
     if manifest.get("status") not in {"collected", "partial"}:
         raise PrerequisiteInputError(f"A09 manifest has no completed export: {manifest_path}")
     _timestamp(manifest.get("utc"), "A09 manifest")
