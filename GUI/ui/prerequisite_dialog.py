@@ -96,7 +96,7 @@ class PrerequisiteReviewDialog(QDialog):
         layout.addWidget(self.details_text, 1)
 
         self.button_box = QDialogButtonBox()
-        self.collect_button = QPushButton("Collect Prerequisites")
+        self.collect_button = QPushButton("Start Prerequisite Collection")
         self.collect_button.setObjectName("btnConfirmCollectPrerequisites")
         self.collect_button.setEnabled(can_collect)
         self.collect_button.setProperty("buttonRole", "primary")
@@ -105,7 +105,7 @@ class PrerequisiteReviewDialog(QDialog):
             if can_collect
             else blocker
         )
-        self.cancel_button = QPushButton("Cancel")
+        self.cancel_button = QPushButton("Back")
         self.cancel_button.setObjectName("btnCancelCollectPrerequisites")
         self.cancel_button.setDefault(True)
         self.cancel_button.setProperty("buttonRole", "secondary")
