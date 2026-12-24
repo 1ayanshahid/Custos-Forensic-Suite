@@ -176,6 +176,9 @@ def _store_legacy_run_id(metadata: dict[str, Any], value: Any) -> None:
 def build_metadata(metadata: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Return ordered V2 metadata, leaving unavailable runtime values null."""
     supplied = _copy_mapping(metadata, "metadata")
+    run_reference = os.environ.get("CUSTOS_ACQUISITION_RUN_REFERENCE")
+    if run_reference:
+        supplied["acquisition_run_id"] = run_reference
     runtime_defaults = {
         "tool_name": TOOL_NAME,
         "tool_version": os.environ.get("CUSTOS_TOOL_VERSION") or TOOL_VERSION,
@@ -597,7 +600,6 @@ def build_artifact_document(
 ) -> dict[str, Any]:
     """Wrap supplied artifact data in the ordered Custos JSON V2 document shape."""
     return {
-        "schema_version": SCHEMA_VERSION,
         "document_type": "artifact_data",
         "metadata": build_metadata(metadata),
         "collection": build_collection_metadata(collection),
@@ -721,7 +723,6 @@ def build_legacy_artifact_document(
         if key in source
     }
     return {
-        "schema_version": SCHEMA_VERSION,
         "document_type": "artifact_data",
         "metadata": build_metadata(metadata_values),
         "collection": collection,
@@ -752,6 +753,14 @@ def build_integrity_document(
     """Wrap supplied integrity data without calculating hashes or assuming verification."""
     supplied = _copy_mapping(integrity, "integrity")
     files = supplied.pop("files", [])
+    # Some collectors serialize this document directly without write_json_report.
+    if isinstance(files, (list, tuple)):
+        omit = {"verification_method", "source_hash", "destination_hash", "source_copy_hash_match"}
+        files = [
+            {key: value for key, value in entry.items() if key not in omit}
+            if isinstance(entry, Mapping) else entry
+            for entry in files
+        ]
     if "file_count" in supplied:
         file_count = supplied.pop("file_count")
     else:
@@ -773,7 +782,6 @@ def build_integrity_document(
     )
     result_integrity.update(supplied)
     return {
-        "schema_version": SCHEMA_VERSION,
         "document_type": "integrity_report",
         "metadata": build_metadata(metadata),
         "collection": build_collection_metadata(collection),
@@ -994,6 +1002,30 @@ def write_json_report(
     output_reference_paths: Iterable[tuple[str | int, ...]] = (),
 ) -> Path:
     """Stream a JSON document to UTF-8, replacing atomically when overwriting."""
+    if isinstance(document, Mapping) and document.get("document_type") in {
+        "artifact_data",
+        "integrity_report",
+    }:
+        document = dict(document)
+        document.pop("schema_version", None)
+        if document["document_type"] == "integrity_report":
+            integrity = document.get("integrity")
+            if isinstance(integrity, Mapping) and isinstance(integrity.get("files"), (list, tuple)):
+                omit = {"verification_method", "source_hash", "destination_hash", "source_copy_hash_match"}
+                document["integrity"] = {
+                    **integrity,
+                    "files": [
+                        {key: value for key, value in entry.items() if key not in omit}
+                        if isinstance(entry, Mapping) else entry
+                        for entry in integrity["files"]
+                    ],
+                }
+        run_reference = os.environ.get("CUSTOS_ACQUISITION_RUN_REFERENCE")
+        metadata = document.get("metadata")
+        if run_reference and isinstance(metadata, Mapping):
+            metadata = dict(metadata)
+            metadata["acquisition_run_id"] = run_reference
+            document["metadata"] = metadata
     target = Path(path)
     if standardize_filename:
         original_target = target
@@ -1071,19 +1103,63 @@ def _filename_component(
     return component if preserve_case else component.casefold()
 
 
-def build_output_filename(
+def _readable_filename_component(value: str, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{label} must be a non-empty string.")
+    component = re.sub(r'[<>:"/\\|?*\x00-\x1f]', " ", value.strip())
+    component = re.sub(r"\s+", " ", component).strip(" .")
+    if not component or component in {".", ".."}:
+        raise ValueError(f"{label} does not contain any safe filename characters.")
+    return component
+
+
+def _readable_output_type(value: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("output_type must be a non-empty string.")
+    normalized = re.sub(r"[_\s]+", " ", value.strip()).casefold()
+    if normalized in {"integrity", "integrity report", "hash timestamp report", "hash & timestamp report"}:
+        return "Integrity Report"
+    acronyms = {
+        "arp": "ARP",
+        "cpu": "CPU",
+        "csv": "CSV",
+        "dns": "DNS",
+        "evtx": "EVTX",
+        "ip": "IP",
+        "json": "JSON",
+        "mac": "MAC",
+        "ntuser": "NTUSER",
+        "ram": "RAM",
+        "rdp": "RDP",
+        "raw": "RAW",
+        "sha256": "SHA-256",
+        "usb": "USB",
+        "usrclass": "UsrClass",
+        "wifi": "WiFi",
+    }
+    normalized = re.sub(r"(?i)sha[- ]?256", "sha256", normalized)
+    words = re.sub(r"[-\s]+", " ", normalized).split()
+    return " ".join(
+        acronyms.get(word.casefold(), word[:1].upper() + word[1:].lower())
+        for word in words
+    )
+
+
+def legacy_output_filename(
     artifact_id: str,
     artifact_name: str,
     output_type: str,
     *,
     unique_suffix: str | None = None,
 ) -> str:
-    """Build a traversal-safe report filename with an optional collision discriminator."""
-    parts = [
-        _filename_component(artifact_id, "artifact_id", uppercase=True),
-        _filename_component(artifact_name, "artifact_name"),
-        _filename_component(output_type, "output_type"),
-    ]
+    """Return the former lowercase-snake filename for legacy-path discovery."""
+    parts = [_filename_component(artifact_id, "artifact_id", uppercase=True)]
+    for value, label in (
+        (artifact_name, "artifact_name"),
+        (output_type, "output_type"),
+    ):
+        component = _filename_component(value, label).casefold()
+        parts.append(re.sub(r"[^a-z0-9]+", "_", component).strip("_"))
     if unique_suffix is not None:
         parts.append(
             _filename_component(
@@ -1093,7 +1169,75 @@ def build_output_filename(
                 preserve_case=True,
             )
         )
-    filename = "_".join(parts) + ".json"
+    return "_".join(parts) + ".json"
+
+
+def previous_output_filename(
+    artifact_id: str,
+    artifact_name: str,
+    output_type: str,
+    *,
+    unique_suffix: str | None = None,
+) -> str:
+    """Return the intermediate ID-prefixed readable filename for discovery."""
+    parts = [
+        _filename_component(artifact_id, "artifact_id", uppercase=True),
+        _readable_filename_component(artifact_name, "artifact_name"),
+        _readable_filename_component(
+            _readable_output_type(output_type),
+            "output_type",
+        ),
+    ]
+    if unique_suffix is not None:
+        parts.append(_readable_filename_component(unique_suffix, "unique_suffix"))
+    filename = " - ".join(parts) + ".json"
+    if len(filename) > 240:
+        raise ValueError("Generated JSON report filename exceeds the safe Windows length.")
+    return filename
+
+
+def build_output_filename(
+    artifact_id: str,
+    artifact_name: str,
+    output_type: str,
+    *,
+    unique_suffix: str | None = None,
+) -> str:
+    """Build a traversal-safe report filename with an optional collision discriminator."""
+    artifact_component = _filename_component(
+        artifact_id,
+        "artifact_id",
+        uppercase=True,
+    )
+    name_component = _readable_filename_component(artifact_name, "artifact_name")
+    type_component = _readable_filename_component(
+        _readable_output_type(output_type),
+        "output_type",
+    )
+    if (
+        artifact_component == "A08"
+        and name_component.casefold() == "registry hives"
+        and type_component.casefold() == "manifest"
+    ) or (
+        artifact_component == "A09"
+        and name_component.casefold() == "windows event logs"
+        and type_component.casefold() == "exports"
+    ):
+        filename = legacy_output_filename(
+            artifact_component,
+            name_component,
+            output_type,
+            unique_suffix=unique_suffix,
+        )
+        if len(filename) > 240:
+            raise ValueError(
+                "Generated JSON report filename exceeds the safe Windows length."
+            )
+        return filename
+    parts = [name_component, type_component]
+    if unique_suffix is not None:
+        parts.append(_readable_filename_component(unique_suffix, "unique_suffix"))
+    filename = " - ".join(parts) + ".json"
     if len(filename) > 240:
         raise ValueError("Generated JSON report filename exceeds the safe Windows length.")
     return filename
@@ -1332,6 +1476,8 @@ def integrity_report_paths(
     return frozenset(
         {
             directory / f"{artifact_name}_Hash & Timestamp Report.json",
+            directory / legacy_output_filename(artifact_id, artifact_name, "integrity"),
+            directory / previous_output_filename(artifact_id, artifact_name, "integrity"),
             directory / build_output_filename(
                 artifact_id,
                 artifact_name,
@@ -1351,14 +1497,13 @@ def prepare_integrity_report_destination(
     """Reject either existing report name and return the canonical path and exclusions."""
     directory = Path(output_directory)
     report_paths = integrity_report_paths(directory, artifact_id, artifact_name)
-    legacy_path = directory / f"{artifact_name}_Hash & Timestamp Report.json"
     canonical_path = directory / build_output_filename(
         artifact_id,
         artifact_name,
         "integrity",
     )
     exists = path_exists or Path.exists
-    for candidate in (legacy_path, canonical_path):
+    for candidate in report_paths:
         if exists(candidate):
             raise FileExistsError(
                 f"Existing report preserved; choose a fresh output directory: {candidate}"
@@ -1401,7 +1546,7 @@ def standardize_output_path(
     target = Path(path)
     if not isinstance(document, Mapping):
         raise TypeError("document must be a mapping to standardize its output filename.")
-    if document.get("schema_version") != SCHEMA_VERSION or document.get(
+    if document.get("schema_version") not in (None, SCHEMA_VERSION) or document.get(
         "document_type"
     ) not in {"artifact_data", "integrity_report"}:
         raise ValueError("Only Custos JSON V2 reports have standardized output filenames.")
@@ -1428,16 +1573,34 @@ def standardize_output_path(
         output_type,
     )[:-5]
     unique_suffix = None
-    canonical_prefix = standard_base + "_"
+    canonical_prefix = standard_base + " - "
     if target.stem.casefold().startswith(canonical_prefix.casefold()):
         unique_suffix = target.stem[len(canonical_prefix):]
     else:
-        prefix = _LEGACY_DYNAMIC_FILENAME_PREFIXES.get(
-            (artifact_id.upper(), output_type.casefold())
-        )
-        if prefix is not None and target.stem.casefold().startswith(prefix.casefold()):
-            unique_suffix = target.stem[len(prefix):]
-    return target.with_name(
+        previous_base = previous_output_filename(
+            artifact_id,
+            artifact_name,
+            output_type,
+        )[:-5]
+        previous_prefix = previous_base + " - "
+        if target.stem.casefold().startswith(previous_prefix.casefold()):
+            unique_suffix = target.stem[len(previous_prefix):]
+        else:
+            legacy_base = legacy_output_filename(
+                artifact_id,
+                artifact_name,
+                output_type,
+            )[:-5]
+            legacy_prefix = legacy_base + "_"
+            if target.stem.casefold().startswith(legacy_prefix.casefold()):
+                unique_suffix = target.stem[len(legacy_prefix):]
+            else:
+                prefix = _LEGACY_DYNAMIC_FILENAME_PREFIXES.get(
+                    (artifact_id.upper(), output_type.casefold())
+                )
+                if prefix is not None and target.stem.casefold().startswith(prefix.casefold()):
+                    unique_suffix = target.stem[len(prefix):]
+    standardized = target.with_name(
         build_output_filename(
             artifact_id,
             artifact_name,
@@ -1445,6 +1608,11 @@ def standardize_output_path(
             unique_suffix=unique_suffix or None,
         )
     )
+    if standardized != target and standardized.exists():
+        raise FileExistsError(
+            f"Existing generated report preserved; refusing to replace {standardized}."
+        )
+    return standardized
 
 
 def _rewrite_output_filename_references(
