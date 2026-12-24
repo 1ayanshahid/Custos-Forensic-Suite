@@ -10,13 +10,22 @@ import psutil
 from GUI.services.elevated_collector import is_windows_administrator
 from typing import Any
 
-from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QPointF, QRectF, QSize, QTimer, Qt
+from PySide6.QtCore import (
+    QEasingCurve,
+    QPropertyAnimation,
+    QPoint,
+    QPointF,
+    QRectF,
+    QSize,
+    QTimer,
+    Qt,
+    Signal,
+)
 from PySide6.QtGui import (
     QColor,
     QFont,
     QPainter,
     QPen,
-    QTextBlockFormat,
     QTextCharFormat,
     QTextCursor,
     QTextOption,
@@ -24,7 +33,8 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QApplication, QBoxLayout, QCheckBox, QComboBox, QDialog, QFrame,
     QGraphicsOpacityEffect, QHBoxLayout, QLabel, QMenu, QPlainTextEdit,
-    QProgressBar, QScrollArea, QSizePolicy, QSplitter,
+    QListView, QHeaderView, QStyleOptionViewItem, QStyledItemDelegate,
+    QProgressBar, QScrollArea, QSizePolicy, QSplitter, QStyle,
     QStackedWidget, QTabWidget, QVBoxLayout, QWidget,
     QTextBrowser,
 )
@@ -34,7 +44,19 @@ from GUI.ui.components import (
     RecordDetailsPanel, ResourceChart, StatusBadge, StatusPill,
 )
 from GUI.ui.design_tokens import GRAPHITE, LIGHT, Palette, SAMPLE_INTERVAL_MS
-from GUI.ui.studio_widgets import Grid, box, button, fold_icon, label, panel, put, row, search
+from GUI.ui.studio_widgets import (
+    ArtifactOutputTree,
+    ExpandableTextGrid,
+    Grid,
+    box,
+    button,
+    fold_icon,
+    label,
+    panel,
+    put,
+    row,
+    search,
+)
 
 
 class MonitorActivityResizeHandle(QFrame):
@@ -77,84 +99,66 @@ class MonitorActivityResizeHandle(QFrame):
 
 
 class PlanSummaryTextEdit(QPlainTextEdit):
+    FIELD_LABELS = (
+        "Profile",
+        "Selected artifacts",
+        "Ready to run",
+        "Prerequisite",
+        "Action required",
+        "Output",
+    )
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
         self.setWordWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.setMinimumHeight(150)
+        self.setMaximumHeight(210)
         self.setTextInteractionFlags(
             Qt.TextInteractionFlag.TextSelectableByMouse
             | Qt.TextInteractionFlag.TextSelectableByKeyboard
         )
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
-
-class CatalogueDetailTextEdit(QPlainTextEdit):
-    HEIGHT_LIMIT = 160
-    FIELD_HEADINGS = ("What it collects", "Source", "Output", "Requirements")
-
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setMaximumHeight(self.HEIGHT_LIMIT)
-        self.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
-        self.textChanged.connect(self._adjust_height)
-
     def setPlainText(self, text: str) -> None:
         super().setPlainText(text)
-        self._format_field_headings()
-        self._adjust_height()
-
-    def resizeEvent(self, event: Any) -> None:
-        super().resizeEvent(event)
-        self._adjust_height()
-
-    def _format_field_headings(self) -> None:
-        char_format = QTextCharFormat()
-        char_format.setFontWeight(QFont.Weight.DemiBold)
-        for index, heading in enumerate(self.FIELD_HEADINGS):
-            cursor = self.document().find(heading)
-            if not cursor.isNull():
-                cursor.mergeCharFormat(char_format)
-                heading_format = QTextBlockFormat(cursor.blockFormat())
-                heading_format.setBottomMargin(6)
-                cursor.setBlockFormat(heading_format)
-                content = cursor.block().next()
-                while content.isValid() and content.text() not in self.FIELD_HEADINGS:
-                    content = content.next()
-                previous = content.previous() if content.isValid() else self.document().lastBlock()
-                if previous.isValid():
-                    section_format = QTextBlockFormat(previous.blockFormat())
-                    section_format.setBottomMargin(14 if index < len(self.FIELD_HEADINGS) - 1 else 0)
-                    QTextCursor(previous).setBlockFormat(section_format)
-
-    def _adjust_height(self) -> None:
-        content_height = 0.0
+        normal_format = QTextCharFormat()
+        normal_format.setFontWeight(QFont.Weight.Normal)
+        bold_format = QTextCharFormat()
+        bold_format.setFontWeight(QFont.Weight.Bold)
         block = self.document().firstBlock()
         while block.isValid():
-            height = block.layout().boundingRect().height()
-            content_height += height or self.fontMetrics().lineSpacing()
-            content_height += (
-                block.blockFormat().topMargin()
-                + block.blockFormat().bottomMargin()
+            block_cursor = QTextCursor(block)
+            block_cursor.select(QTextCursor.SelectionType.BlockUnderCursor)
+            block_cursor.mergeCharFormat(normal_format)
+            line = block.text()
+            matched = next(
+                (
+                    label
+                    for label in self.FIELD_LABELS
+                    if line.startswith(f"{label}:")
+                ),
+                None,
             )
+            if matched:
+                label_cursor = QTextCursor(block)
+                label_cursor.setPosition(block.position())
+                label_cursor.setPosition(
+                    block.position() + len(matched) + 1,
+                    QTextCursor.MoveMode.KeepAnchor,
+                )
+                label_cursor.mergeCharFormat(bold_format)
             block = block.next()
-        if self.document().isEmpty():
-            content_height = self.fontMetrics().lineSpacing() * 3
-
-        padding = (
-            2 * self.document().documentMargin()
-            + 2 * self.frameWidth()
-            + 4
-        )
-        desired_height = math.ceil(content_height + padding)
-        desired_height = min(self.HEIGHT_LIMIT, desired_height)
-        self.setMinimumHeight(desired_height)
-        self.setMaximumHeight(desired_height)
+        cursor = QTextCursor(self.document())
+        cursor.movePosition(QTextCursor.MoveOperation.Start)
+        self.setTextCursor(cursor)
 
 
 class CatalogueDetailsBrowser(QTextBrowser):
-    FIELD_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9 _()/.-]{0,47}):\s*(.*)$")
+    FIELD_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9 _()/.-]{0,47}):\s*(?![/\\])(.*)$")
+    viewportWidthChanged = Signal()
 
     def __init__(self, object_name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -170,7 +174,16 @@ class CatalogueDetailsBrowser(QTextBrowser):
             Qt.TextInteractionFlag.TextSelectableByMouse
             | Qt.TextInteractionFlag.TextSelectableByKeyboard
         )
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.setMinimumHeight(0)
+        self.setMaximumHeight(360)
         self.document().setDocumentMargin(4)
+
+    def resizeEvent(self, event: Any) -> None:
+        width_changed = event.oldSize().width() != event.size().width()
+        super().resizeEvent(event)
+        if width_changed:
+            self.viewportWidthChanged.emit()
 
     def set_formatted_text(self, text: str, headings: tuple[str, ...]) -> None:
         sections: list[tuple[str, list[str]]] = []
@@ -244,9 +257,497 @@ class CatalogueDetailsBrowser(QTextBrowser):
             flush_bullets()
         rendered.append("</body></html>")
         self.setHtml("".join(rendered))
+        cursor = QTextCursor(self.document())
+        cursor.movePosition(QTextCursor.MoveOperation.Start)
+        self.setTextCursor(cursor)
+        self.verticalScrollBar().setValue(self.verticalScrollBar().minimum())
+        self.updateGeometry()
 
 
-class GraphIntervalComboBox(QComboBox):
+class _RunListPopup(QFrame):
+    hidden = Signal()
+
+    def hideEvent(self, event: Any) -> None:
+        super().hideEvent(event)
+        self.hidden.emit()
+
+
+class _RunPopupDelegate(QStyledItemDelegate):
+    def __init__(self, row_height: int, parent: QListView) -> None:
+        super().__init__(parent)
+        self._row_height = row_height
+
+    def sizeHint(self, option: QStyleOptionViewItem, _index) -> QSize:
+        view = self.parent()
+        width = view.viewport().width() if isinstance(view, QListView) else option.rect.width()
+        return QSize(max(1, width), self._row_height)
+
+
+class _CasePopupDelegate(_RunPopupDelegate):
+    def __init__(
+        self, row_height: int, parent: QListView, combo: QComboBox
+    ) -> None:
+        super().__init__(row_height, parent)
+        self._combo = combo
+
+    def paint(self, painter, option, index) -> None:
+        styled_option = QStyleOptionViewItem(option)
+        self.initStyleOption(styled_option, index)
+        text = styled_option.text
+        styled_option.text = ""
+        style = (
+            styled_option.widget.style()
+            if styled_option.widget is not None
+            else QApplication.style()
+        )
+        style.drawControl(
+            QStyle.ControlElement.CE_ItemViewItem,
+            styled_option,
+            painter,
+            styled_option.widget,
+        )
+
+        painter.save()
+        if option.state & QStyle.StateFlag.State_Selected:
+            foreground = option.palette.highlightedText().color()
+        else:
+            foreground = option.palette.text().color()
+        painter.setPen(foreground)
+        check_x = option.rect.left() + 11
+        center_y = option.rect.center().y()
+        if index.row() == self._combo.currentIndex():
+            painter.setPen(
+                QPen(
+                    foreground,
+                    1.8,
+                    Qt.PenStyle.SolidLine,
+                    Qt.PenCapStyle.RoundCap,
+                    Qt.PenJoinStyle.RoundJoin,
+                )
+            )
+            painter.drawLine(check_x, center_y, check_x + 4, center_y + 4)
+            painter.drawLine(check_x + 4, center_y + 4, check_x + 11, center_y - 4)
+            painter.setPen(foreground)
+        text_rect = option.rect.adjusted(29, 0, -8, 0)
+        text = option.fontMetrics.elidedText(
+            text, Qt.TextElideMode.ElideRight, text_rect.width()
+        )
+        painter.drawText(
+            text_rect,
+            Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+            text,
+        )
+        painter.restore()
+
+
+class RoundedComboDelegate(QStyledItemDelegate):
+    def paint(self, painter, option, index):
+        painter.save()
+        painter.setRenderHint(QPainter.Antialiasing)
+        rect = option.rect.adjusted(5, 2, -5, -2)
+        state = getattr(option, "state", 0)
+        selected = bool(state & 1)
+        hovered = bool(state & 0x0040)
+        if selected:
+            highlight = option.palette.highlight().color()
+            painter.setBrush(highlight)
+            painter.setPen(QPen(highlight, 0))
+            painter.drawRoundedRect(rect, 7, 7)
+            painter.setPen(option.palette.highlightedText().color())
+        elif hovered:
+            hover = option.palette.alternateBase().color()
+            painter.setBrush(hover)
+            painter.setPen(QPen(hover, 0))
+            painter.drawRoundedRect(rect, 7, 7)
+            painter.setPen(QColor("#14253E"))
+        else:
+            painter.setPen(QColor("#14253E"))
+        painter.drawText(
+            rect.adjusted(10, 0, -10, 0),
+            Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+            str(index.data() or ""),
+        )
+        painter.restore()
+
+
+class ModernPopupComboBox(QComboBox):
+    def __init__(self, *, max_visible=8, parent=None):
+        super().__init__(parent)
+        self._modern_max_visible = max_visible
+        self._run_popup: _RunListPopup | None = None
+        self._run_popup_view: QListView | None = None
+        self._case_popup: _RunListPopup | None = None
+        self._case_popup_view: QListView | None = None
+        view = QListView(self)
+        view.setFrameShape(QFrame.Shape.NoFrame)
+        view.setUniformItemSizes(True)
+        view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        view.setSpacing(1)
+        view.setContentsMargins(5, 5, 5, 5)
+        view.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        view.setItemDelegate(RoundedComboDelegate(view))
+        self.setView(view)
+
+    def showPopup(self) -> None:
+        if self.objectName() == "comboOutputCase":
+            self._show_case_popup()
+            return
+        if self.objectName() == "comboOutputRun":
+            self._show_run_popup()
+            return
+        if hasattr(self, "_popup_menu") and self._popup_menu is not None:
+            self._popup_menu.close()
+        menu = QMenu(self)
+        menu.setObjectName("modernComboPopup")
+        menu.setWindowFlags(Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
+        menu.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        surface = self.palette().base().color().name()
+        border = self.palette().mid().color().name()
+        if (
+            self.objectName() == "comboGraphInterval"
+            and QApplication.palette().window().color().name().casefold() == "#f3f6fb"
+        ):
+            surface = "#FFFFFF"
+        menu.setStyleSheet(
+            f"""
+            QMenu#modernComboPopup {{
+                background:{surface};
+                border:1px solid {border};
+                border-radius:10px;
+                padding:5px;
+            }}
+            QMenu#modernComboPopup::item {{
+                height:30px;
+                padding:5px 12px;
+                border-radius:7px;
+                margin:1px 2px;
+                background:{surface};
+            }}
+            QMenu#modernComboPopup::item:selected {{
+                background:{self.palette().highlight().color().name()};
+                color:{self.palette().highlightedText().color().name()};
+            }}
+            """
+        )
+        for index in range(self.count()):
+            action = menu.addAction(str(self.itemText(index)))
+            action.setCheckable(True)
+            action.setChecked(index == self.currentIndex())
+            action.triggered.connect(
+                lambda _checked=False, target_index=index:
+                self.setCurrentIndex(target_index)
+            )
+        row_height = 34
+        count = min(self.count(), self._modern_max_visible)
+        screen = self.screen().availableGeometry()
+        desired_height = min(
+            max(row_height, count * row_height + 10),
+            screen.height() - 16,
+        )
+        if count == 4:
+            desired_height = 180
+        menu.setMinimumWidth(max(self.width(), 240))
+        menu.setMaximumHeight(desired_height)
+        global_rect = self.mapToGlobal(self.rect().bottomLeft())
+        popup_height = menu.sizeHint().height()
+        popup_height = min(max(popup_height, desired_height), desired_height)
+        below = screen.bottom() - global_rect.y() - 8
+        above = global_rect.y() - self.height() - screen.top() - 8
+        if below >= popup_height or below >= above:
+            top = global_rect.y()
+        else:
+            top = global_rect.y() - self.height() - popup_height
+        left = min(max(screen.left(), global_rect.x()), screen.right() - menu.sizeHint().width() + 1)
+        menu.popup(QPoint(left, max(screen.top(), top)))
+        self._popup_menu = menu
+        menu.aboutToHide.connect(lambda target=self: setattr(target, "_popup_menu", None))
+
+    def _show_run_popup(self) -> None:
+        if self.count() == 0:
+            return
+        self._close_run_popup()
+
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+        available = screen.availableGeometry()
+        anchor = self.mapToGlobal(QPoint(0, self.height()))
+        separation = 6
+        edge_margin = 6
+        row_height = max(34, self.fontMetrics().height() + 16)
+        visible_rows = min(self.count(), 7)
+        desired_height = visible_rows * row_height + 10
+        popup_width = min(self.width(), max(1, available.width() - edge_margin * 2))
+        left = min(
+            max(anchor.x(), available.left() + edge_margin),
+            available.right() - popup_width + 1 - edge_margin,
+        )
+        top = anchor.y() + separation
+        below_height = max(0, available.bottom() - edge_margin - top + 1)
+        minimum_readable_height = row_height + 10
+
+        if below_height < minimum_readable_height:
+            above_height = max(
+                0,
+                self.mapToGlobal(QPoint(0, 0)).y()
+                - separation
+                - available.top()
+                - edge_margin,
+            )
+            if above_height > below_height:
+                popup_height = min(desired_height, above_height)
+                top = self.mapToGlobal(QPoint(0, 0)).y() - separation - popup_height
+            else:
+                popup_height = min(desired_height, below_height)
+        else:
+            popup_height = min(desired_height, below_height)
+
+        popup = _RunListPopup(
+            self,
+            Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint,
+        )
+        popup.setObjectName("acquisitionRunPopup")
+        popup.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        light_theme = (
+            QApplication.palette().window().color().name().casefold() == "#f3f6fb"
+        )
+        surface = "#FFFFFF" if light_theme else self.palette().base().color().name()
+        border = self.palette().mid().color().name()
+        selection = self.palette().highlight().color().name()
+        popup.setStyleSheet(
+            f"""
+            QFrame#acquisitionRunPopup {{
+                background:{surface};
+                border:1px solid {border};
+                border-radius:10px;
+            }}
+            QListView {{
+                background:{surface};
+                color:{self.palette().text().color().name()};
+                border:0;
+                outline:0;
+                padding:1px;
+            }}
+            QListView::item {{
+                min-height:{row_height - 4}px;
+                padding:5px 10px;
+                border-radius:7px;
+            }}
+            QListView::item:hover {{
+                background:{self.palette().alternateBase().color().name()};
+            }}
+            QListView::item:selected {{
+                background:{selection};
+                color:{self.palette().highlightedText().color().name()};
+            }}
+            """
+        )
+        layout = QVBoxLayout(popup)
+        layout.setContentsMargins(5, 5, 5, 5)
+        layout.setSpacing(0)
+        view = QListView(popup)
+        view.setObjectName("acquisitionRunList")
+        view.setModel(self.model())
+        view.setFrameShape(QFrame.Shape.NoFrame)
+        view.setUniformItemSizes(True)
+        view.setWordWrap(False)
+        view.setTextElideMode(Qt.TextElideMode.ElideRight)
+        view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        view.setVerticalScrollMode(QListView.ScrollMode.ScrollPerPixel)
+        view.setSelectionMode(QListView.SelectionMode.SingleSelection)
+        view.setMinimumHeight(0)
+        view.setItemDelegate(_RunPopupDelegate(row_height, view))
+        view.setCurrentIndex(self.model().index(self.currentIndex(), 0))
+        layout.addWidget(view)
+
+        popup.resize(popup_width, max(1, popup_height))
+        popup.move(left, max(available.top() + edge_margin, top))
+        popup.hidden.connect(lambda target=popup: self._run_popup_hidden(target))
+        view.clicked.connect(self._activate_run_popup_index)
+        view.activated.connect(self._activate_run_popup_index)
+        self._run_popup = popup
+        self._run_popup_view = view
+        popup.show()
+        view.setGridSize(QSize(max(1, view.viewport().width()), row_height))
+        view.setFocus(Qt.FocusReason.PopupFocusReason)
+        view.scrollTo(view.currentIndex(), QListView.ScrollHint.EnsureVisible)
+
+    def _show_case_popup(self) -> None:
+        self._close_case_popup()
+        if self.count() == 0:
+            return
+
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+        available = screen.availableGeometry()
+        separation = 5
+        edge_margin = 6
+        frame_padding = 12
+        row_height = max(40, self.fontMetrics().height() + 18)
+        desired_rows = min(self.count(), 2)
+        popup_width = min(self.width(), max(1, available.width() - edge_margin * 2))
+        left = min(
+            max(self.mapToGlobal(QPoint(0, 0)).x(), available.left() + edge_margin),
+            available.right() - popup_width + 1 - edge_margin,
+        )
+        selector_top = self.mapToGlobal(QPoint(0, 0)).y()
+        top = self.mapToGlobal(QPoint(0, self.height())).y() + separation
+        below_height = max(
+            0,
+            available.bottom() - edge_margin - top + 1,
+        )
+        visible_rows = min(
+            desired_rows,
+            max(0, (below_height - frame_padding) // row_height),
+        )
+        if visible_rows == 0:
+            above_height = max(
+                0,
+                selector_top - separation - available.top() - edge_margin,
+            )
+            visible_rows = min(
+                desired_rows,
+                max(0, (above_height - frame_padding) // row_height),
+            )
+            top = selector_top - separation - (
+                visible_rows * row_height + frame_padding
+            )
+        if visible_rows == 0:
+            visible_rows = 1
+            top = min(
+                max(available.top() + edge_margin, top),
+                available.bottom() - edge_margin - row_height - frame_padding + 1,
+            )
+
+        popup_height = visible_rows * row_height + frame_padding
+        light_theme = (
+            QApplication.palette().window().color().name().casefold() == "#f3f6fb"
+        )
+        surface = "#FFFFFF" if light_theme else self.palette().base().color().name()
+        border = self.palette().mid().color().name()
+        hover = "#E8F0FE" if light_theme else self.palette().alternateBase().color().name()
+        popup = _RunListPopup(
+            self,
+            Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint,
+        )
+        popup.setObjectName("caseSelectionPopup")
+        popup.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        popup.setStyleSheet(
+            f"""
+            QFrame#caseSelectionPopup {{
+                background:{surface};
+                border:1px solid {border};
+                border-radius:10px;
+            }}
+            QListView#caseSelectionList {{
+                background:{surface};
+                color:{self.palette().text().color().name()};
+                border:0;
+                outline:0;
+                padding:0;
+            }}
+            QListView#caseSelectionList::item {{
+                padding:4px 10px;
+                border-radius:7px;
+            }}
+            QListView#caseSelectionList::item:hover {{
+                background:{hover};
+            }}
+            QListView#caseSelectionList::item:selected {{
+                background:{self.palette().highlight().color().name()};
+                color:{self.palette().highlightedText().color().name()};
+            }}
+            """
+        )
+        layout = QVBoxLayout(popup)
+        layout.setContentsMargins(5, 5, 5, 5)
+        layout.setSpacing(0)
+        view = QListView(popup)
+        view.setObjectName("caseSelectionList")
+        view.setModel(self.model())
+        view.setFrameShape(QFrame.Shape.NoFrame)
+        view.setUniformItemSizes(True)
+        view.setWordWrap(False)
+        view.setTextElideMode(Qt.TextElideMode.ElideRight)
+        view.setWrapping(False)
+        view.setFlow(QListView.Flow.TopToBottom)
+        view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        view.setVerticalScrollMode(QListView.ScrollMode.ScrollPerPixel)
+        view.setSelectionMode(QListView.SelectionMode.SingleSelection)
+        view.setMinimumHeight(0)
+        view.setFixedHeight(visible_rows * row_height)
+        view.setItemDelegate(_CasePopupDelegate(row_height, view, self))
+        view.setCurrentIndex(self.model().index(self.currentIndex(), 0))
+        layout.addWidget(view)
+
+        popup.resize(popup_width, popup_height)
+        popup.move(left, top)
+        popup.hidden.connect(lambda target=popup: self._case_popup_hidden(target))
+        view.clicked.connect(self._activate_case_popup_index)
+        view.activated.connect(self._activate_case_popup_index)
+        self._case_popup = popup
+        self._case_popup_view = view
+        popup.show()
+        view.setFocus(Qt.FocusReason.PopupFocusReason)
+        view.scrollTo(view.currentIndex(), QListView.ScrollHint.EnsureVisible)
+
+    def _activate_case_popup_index(self, index) -> None:
+        if self._case_popup is None or not index.isValid():
+            return
+        row = index.row()
+        self.setCurrentIndex(row)
+        self.activated.emit(row)
+        self._close_case_popup()
+
+    def _case_popup_hidden(self, popup: _RunListPopup) -> None:
+        if self._case_popup is popup:
+            self._case_popup = None
+            self._case_popup_view = None
+        popup.deleteLater()
+
+    def _close_case_popup(self) -> None:
+        if self._case_popup is not None:
+            popup = self._case_popup
+            self._case_popup = None
+            self._case_popup_view = None
+            popup.close()
+
+    def _activate_run_popup_index(self, index) -> None:
+        if self._run_popup is None or not index.isValid():
+            return
+        row = index.row()
+        self.setCurrentIndex(row)
+        self.activated.emit(row)
+        self._close_run_popup()
+
+    def _run_popup_hidden(self, popup: _RunListPopup) -> None:
+        if self._run_popup is popup:
+            self._run_popup = None
+            self._run_popup_view = None
+        popup.deleteLater()
+
+    def _close_run_popup(self) -> None:
+        if self._run_popup is not None:
+            popup = self._run_popup
+            self._run_popup = None
+            self._run_popup_view = None
+            popup.close()
+
+    def hidePopup(self) -> None:
+        self._close_case_popup()
+        self._close_run_popup()
+        if hasattr(self, "_popup_menu") and self._popup_menu is not None:
+            self._popup_menu.close()
+
+
+class GraphIntervalComboBox(ModernPopupComboBox):
+    def __init__(self, parent=None):
+        super().__init__(max_visible=4, parent=parent)
+
     def paintEvent(self, event: Any) -> None:
         super().paintEvent(event)
         painter = QPainter(self)
@@ -353,6 +854,10 @@ class OutcomeDonut(QFrame):
 
 
 class StudioPages:
+    # Logical dimensions measured from the approved A01 Dependencies state.
+    CATALOGUE_DETAILS_REFERENCE_WIDTH = 600
+    CATALOGUE_DETAILS_REFERENCE_CONTENT_HEIGHT = 212
+
     def _build_shell(self):
         QApplication.instance().setStyle("Fusion")
         self.setWindowTitle("Custos Forensic Suite")
@@ -399,10 +904,10 @@ class StudioPages:
         self.case_select_button = button("Choose a case", "btnOpenCase", "casePick")
         self.case_select_button.setAccessibleName("Active case")
         self.case_select_button.setFixedWidth(266)
-        self.readiness_button = button("Readiness", "btnCheckReadiness", "chip")
+        self.readiness_button = button("Readiness Check", "btnCheckReadiness", "primary")
         self.readiness_button.setMinimumHeight(34)
-        self.readiness_button.setMinimumWidth(100)
-        self.command_button = button("Find a page     Ctrl+K", "btnCommandPalette")
+        self.readiness_button.setMinimumWidth(132)
+        self.command_button = button("Find a page     Ctrl+F", "btnCommandPalette")
         self.theme_button = button("Light", "themeMenuButton", "casePick")
         self.live_button = button("", "btnLiveProgress", "link", lambda: self.navigate("monitor"))
         self.live_button.hide()
@@ -435,7 +940,6 @@ class StudioPages:
         if event.isAccepted():
             self._resource_timer.stop()
             self._reader.invalidate()
-            self._batch_timer.stop()
 
     def _page(self, title, description=""):
         page = box(False, 0, 0)
@@ -477,8 +981,8 @@ class StudioPages:
 
     def _fit_header(self):
         available = self.width() - self.sidebar.width()
-        self.command_button.setText("Ctrl+K" if available < 640 else "Find a page     Ctrl+K")
-        self.command_button.setToolTip("Find a page or action (Ctrl+K)")
+        self.command_button.setText("Ctrl+F" if available < 640 else "Find a page     Ctrl+F")
+        self.command_button.setToolTip("Find a page or action (Ctrl+F)")
         progress = 0 if self.live_button.isHidden() else self.live_button.sizeHint().width() + 10
         remaining = available - self.theme_button.sizeHint().width() - self.command_button.sizeHint().width() - progress - 82
         self.readiness_button.setVisible(remaining >= 250)
@@ -655,16 +1159,38 @@ class StudioPages:
         combo.addItems(options)
         return combo
 
-    def _listing(self, body, table, hint, name, *extra):
+    def _listing(
+        self,
+        body,
+        table,
+        hint,
+        name,
+        *extra,
+        details=True,
+        compact_details=False,
+        evidence_actions=False,
+        table_stretch=0,
+        fit_content=False,
+    ):
         query = search(name, hint)
         count = label("0 records", "mut")
         controls = row((query, 1), count, *extra)
         card = panel(controls, (table, 1))
-        put(body, (card, 0 if table.records else 1))
         if table.records:
-            details = RecordDetailsPanel()
-            put(body, details, 1)
-            return query, count, details
+            if not details:
+                put(body, (card, 1))
+                return query, count, None
+            detail_panel = RecordDetailsPanel(
+                compact=compact_details,
+                evidence_actions=evidence_actions,
+                fit_content=fit_content,
+            )
+            if fit_content:
+                put(body, card, detail_panel)
+            else:
+                put(body, (card, table_stretch), (detail_panel, 1))
+            return query, count, detail_panel
+        put(body, (card, 1))
         return query, count, controls
 
     def _build_cases(self):
@@ -674,11 +1200,13 @@ class StudioPages:
                                [4, 1, 3, 2, 2], "tableCases", records=True)
         self.case_search, self.case_count_label, self.case_record_details = self._listing(
             body, self.case_table, "Search cases, references or examiners", "editCaseSearch",
-            button("Inspect case", "btnCaseOpen"))
+            button("Inspect case", "btnCaseOpen"),
+            fit_content=True)
         self.case_table.itemDoubleClicked.connect(lambda _: self.open_selected_case())
         self.case_empty = EmptyState("folder", "No matching cases", "Create a case or clear the current filters.",
                                      button("All statuses", callback=lambda: self.case_status_filter.setCurrentIndex(0)))
         body.layout().insertWidget(2, self.case_empty)
+        body.layout().addStretch(1)
         self.case_status_filter = self._filter("Status", ["All statuses", "Open", "Closed"])
         self._context(self.case_table, [button("Edit", "btnCaseEdit"), button("Close case", "btnCaseClose"),
                      button("Reopen", "btnCaseReopen"), button("View history", "btnCaseHistory")],
@@ -733,12 +1261,18 @@ class StudioPages:
         profiles = row()
         profiles.setFixedHeight(94)
         self.profile_buttons = {}
-        for name, count, description, icon in (
-            ("Quick", f"{len(self.registry.quick_ids)} artifacts", "Focused initial triage", "activity"),
-            ("Standard", f"{len(self.registry.standard_ids)} artifacts", "Broad catalogue selection", "archive"),
-            ("Custom", "Chosen selection", "Select specific artifacts", "filter"),
+        for name, display_name, count, description, icon in (
+            ("Quick", "Quick (QCK)", f"{len(self.registry.quick_ids)} artifacts", "Focused initial triage", "activity"),
+            ("Standard", "Standard (STD)", f"{len(self.registry.standard_ids)} artifacts", "Broad catalogue selection", "archive"),
+            ("Custom", "Custom (CUS)", "Chosen selection", "Select specific artifacts", "filter"),
         ):
-            tile = ProfileCard(name, count, description, icon)
+            tile = ProfileCard(
+                name,
+                count,
+                description,
+                icon,
+                display_name=display_name,
+            )
             tile.clicked.connect(lambda checked=False, key=name: self._pick_profile(key))
             self.profile_buttons[name] = tile
             put(profiles, (tile, 1))
@@ -760,7 +1294,12 @@ class StudioPages:
         summary_container = QFrame()
         summary_container.setObjectName("surfaceCard")
         self.acquisition_plan_panel = summary_container
-        summary_container.setMinimumHeight(170)
+        summary_container.setMinimumHeight(300)
+        summary_container.setMaximumHeight(340)
+        summary_container.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred,
+        )
         summary_layout = QVBoxLayout(summary_container)
         summary_layout.setContentsMargins(14, 12, 14, 12)
         summary_layout.setSpacing(8)
@@ -782,6 +1321,11 @@ class StudioPages:
         action_layout.setContentsMargins(0, 4, 0, 0)
         action_layout.setSpacing(6)
         self.collect_prerequisite_button = button("Collect Prerequisite Artifacts", "btnCollectPrerequisites")
+        self.collect_prerequisite_button.setFixedHeight(36)
+        self.collect_prerequisite_button.setSizePolicy(
+            QSizePolicy.Policy.Maximum,
+            QSizePolicy.Policy.Fixed,
+        )
         self.collect_prerequisite_button.setAccessibleDescription(
             "Review required prerequisite artifacts and their current integration state."
         )
@@ -799,12 +1343,23 @@ class StudioPages:
         self.prerequisite_pulse.setLoopCount(-1)
         self.prerequisite_pulse.setEasingCurve(QEasingCurve.Type.InOutSine)
         self.start_acquisition_button = button("Start Acquisition", "btnStartAcquisition", "primary")
-        action_layout.addWidget(self.collect_prerequisite_button)
+        self.start_acquisition_button.setFixedHeight(36)
+        self.start_acquisition_button.setSizePolicy(
+            QSizePolicy.Policy.Maximum,
+            QSizePolicy.Policy.Fixed,
+        )
+        button_row = QHBoxLayout()
+        button_row.setContentsMargins(0, 0, 0, 0)
+        button_row.setSpacing(14)
+        button_row.addWidget(self.collect_prerequisite_button)
+        button_row.addWidget(self.start_acquisition_button)
+        button_row.addStretch(1)
+        action_layout.addLayout(button_row)
         self.prerequisite_status = QLabel("", action_panel)
         self.prerequisite_status.setObjectName("secondaryText")
         self.prerequisite_status.setWordWrap(True)
         self.prerequisite_status.hide()
-        action_layout.addWidget(self.start_acquisition_button)
+        action_layout.addWidget(self.prerequisite_status)
         self.acquisition_start_reason = QLabel(
             "Open an active case to start an acquisition.",
             action_panel,
@@ -812,6 +1367,7 @@ class StudioPages:
         self.acquisition_start_reason.setObjectName("secondaryText")
         self.acquisition_start_reason.setWordWrap(True)
         self.acquisition_start_reason.hide()
+        action_layout.addWidget(self.acquisition_start_reason)
         summary_layout.addWidget(action_panel)
 
         summary_container.hide()
@@ -850,28 +1406,61 @@ class StudioPages:
         put(body, self.catalogue_empty)
         self.catalogue_table.itemDoubleClicked.connect(lambda _: self._inspect_artifact())
         self.catalogue_details = self._dialog("Artifact details")
+        self.catalogue_details.setObjectName("artifactDetailsDialog")
         self.catalogue_detail_name = self.catalogue_details.findChild(QLabel, "title")
         self.catalogue_detail_status = StatusPill()
-        self.catalogue_detail_description = CatalogueDetailTextEdit()
-        self.catalogue_detail_description.setReadOnly(True)
-        self.catalogue_readiness_notes = label("", "mut", True)
-        self.catalogue_readiness_notes.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.catalogue_detail_description = CatalogueDetailsBrowser("textCatalogueOverview")
         self.catalogue_technical_text = CatalogueDetailsBrowser("textCatalogueTechnical")
-        self.catalogue_technical_text.setMaximumHeight(240)
+        self.catalogue_dependencies = CatalogueDetailsBrowser("textCatalogueDependencies")
+        self.catalogue_output_text = CatalogueDetailsBrowser("textCatalogueOutput")
+        self.output_info = self.catalogue_output_text
         self.catalogue_tabs = QTabWidget()
         self.catalogue_tabs.addTab(self.catalogue_detail_description, "Overview")
         self.catalogue_tabs.addTab(self.catalogue_technical_text, "Technical details")
-        self.dependencies = box()
-        dependency_scroll = QScrollArea()
-        dependency_scroll.setWidgetResizable(True)
-        dependency_scroll.setWidget(self.dependencies)
-        self.catalogue_tabs.addTab(dependency_scroll, "Dependencies")
-        self.output_info = CatalogueDetailsBrowser("textCatalogueOutput")
-        self.catalogue_tabs.addTab(self.output_info, "Output information")
+        self.catalogue_tabs.addTab(self.catalogue_dependencies, "Dependencies")
+        self.catalogue_tabs.addTab(self.catalogue_output_text, "Output information")
         self.add_custom = button("Add to custom", "btnAddCustom", "primary", self.catalogue_details.accept)
-        put(self.catalogue_details, self.catalogue_tabs, self.catalogue_readiness_notes,
+        put(self.catalogue_details, self.catalogue_tabs,
             row(self.catalogue_detail_status, 1, button("Close", callback=self.catalogue_details.reject), self.add_custom))
         return page
+
+    def _resize_catalogue_details(self) -> None:
+        if not hasattr(self, "catalogue_tabs") or not hasattr(self, "catalogue_details"):
+            return
+        dialog = self.catalogue_details
+        screen = dialog.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+
+        layout = dialog.layout()
+        if layout is None:
+            return
+        margins = layout.contentsMargins()
+        non_tab_height = margins.top() + margins.bottom()
+        for index in range(layout.count()):
+            item = layout.itemAt(index)
+            widget = item.widget()
+            if widget is None or widget is self.catalogue_tabs:
+                continue
+            non_tab_height += widget.sizeHint().height()
+        non_tab_height += max(0, layout.count() - 1) * layout.spacing()
+
+        available = screen.availableGeometry()
+        available_height = max(1, available.height() - 32)
+        tab_bar_height = max(28, self.catalogue_tabs.tabBar().sizeHint().height())
+        reference_tab_height = (
+            tab_bar_height + self.CATALOGUE_DETAILS_REFERENCE_CONTENT_HEIGHT + 2
+        )
+        tab_height = min(
+            reference_tab_height,
+            max(1, available_height - non_tab_height),
+        )
+        self.catalogue_tabs.setFixedHeight(tab_height)
+        layout.activate()
+        dialog.resize(
+            min(self.CATALOGUE_DETAILS_REFERENCE_WIDTH, max(1, available.width() - 32)),
+            min(available_height, non_tab_height + tab_height),
+        )
 
     def _inspect_artifact(self):
         table = self.catalogue_table
@@ -882,20 +1471,7 @@ class StudioPages:
             table.selectRow(first)
         self._show_catalogue_details()
         code = table.item(table.currentRow(), 0).text()
-        artifact = self.registry.by_id[code]
         self.catalogue_tabs.setCurrentIndex(0)
-        self.output_info.set_formatted_text(
-            self._catalogue_output_details(artifact),
-            (
-                "Information collected",
-                "Generated evidence",
-                "Collection report",
-                "Integrity report",
-                "Storage",
-                "Limitations",
-            ),
-        )
-        self._populate_catalogue_dependencies(artifact)
         self.add_custom.setEnabled(not self.active_run_id and not self._prerequisite_job_active)
         result = self.catalogue_details.exec()
         self._mark_artifact_reviewed(code)
@@ -915,27 +1491,76 @@ class StudioPages:
 
     def _build_outputs(self):
         page, body = self._page("Collected Artifacts")
-        self.output_context = button("Choose case and run", "btnOutputContext", "chip")
+        self.output_context = button("Choose case and run", "btnOutputContext", "secondary")
         self.output_context.setMinimumHeight(34)
+        self.output_context.setMinimumWidth(260)
+        self.output_context.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         put(self._head, self.output_context)
         self.output_picker = self._dialog("Browse recorded outputs")
-        self.output_case_combo = self._filter("Browsed case", [])
-        self.output_run_combo = self._filter("Browsed run", [])
+        self.output_case_combo = ModernPopupComboBox(max_visible=8)
+        self.output_case_combo.setAccessibleName("Browsed case")
+        self.output_run_combo = ModernPopupComboBox(max_visible=8)
+        self.output_run_combo.setAccessibleName("Browsed run")
+        self.output_picker.setObjectName("acquisitionSelectionDialog")
+        self.output_case_combo.setObjectName("comboOutputCase")
+        self.output_run_combo.setObjectName("comboOutputRun")
+        for combo in (self.output_case_combo, self.output_run_combo):
+            combo.setMinimumHeight(38)
+            combo.setMaxVisibleItems(8)
+            combo.view().setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+            combo.view().setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+            combo.view().setUniformItemSizes(True)
         self.output_run_summary = label("", "mut", True)
         self.output_run_summary.setTextInteractionFlags(Qt.TextSelectableByMouse)
         put(self.output_picker, label("Case"), self.output_case_combo, label("Acquisition run"), self.output_run_combo,
             self.output_run_summary, row(button("Refresh", "btnRefreshOutputs"), 1,
             button("Done", role="primary", callback=self.output_picker.close)))
         self.output_context.clicked.connect(self.output_picker.exec)
-        self.output_table = Grid(["ID", "File name", "Status", "Size", "Inspection"],
-                                 [1, 4, 2, 1, 3], "tableOutputs", numeric=(3,), records=True)
+        self.output_table = ArtifactOutputTree()
         self.output_search, self.output_count_label, self.output_record_details = self._listing(
             body, self.output_table, "Search collected files", "editOutputSearch",
-            button("Inspect file", "btnPreviewOutput"))
-        self.output_table.itemDoubleClicked.connect(lambda _: self.preview_output())
+            button("Inspect file", "btnPreviewOutput"),
+            compact_details=True,
+            evidence_actions=True,
+            table_stretch=5,
+        )
+        self.output_record_details.evidencePathAction.connect(
+            self._handle_output_evidence_path_action
+        )
+        self.output_record_details.recordedHashCopyRequested.connect(
+            self._copy_recorded_hash
+        )
         self.outputs_empty = EmptyState("layers", "No recorded files", "Choose a case and run or plan an acquisition.",
                                         button("Choose a profile", "btnOutputsGoAcquisition", "primary"))
         body.layout().insertWidget(2, self.outputs_empty)
+        # Let short lists grow from the top. Long lists keep the existing scroll area.
+        layout = body.layout()
+        layout.addStretch()
+        table = self.output_table
+        resize_rows = QTimer(table)
+        resize_rows.setSingleShot(True)
+
+        def fit_visible_rows():
+            height = table.header().height()
+            item = table.topLevelItem(0)
+            while item is not None and height < 300:
+                height += table.sizeHintForIndex(table.indexFromItem(item)).height()
+                item = table.itemBelow(item)
+            compact = height < 300
+            layout.setStretch(1, 0 if compact else 5)
+            layout.setStretch(layout.count() - 1, 1 if compact else 0)
+            if compact:
+                table.setFixedHeight(height)
+            else:
+                table.setMaximumHeight(16777215)
+                table.setMinimumHeight(156)
+
+        resize_rows.timeout.connect(fit_visible_rows)
+        model = table.model()
+        for signal in (model.rowsInserted, model.rowsRemoved, model.modelReset,
+                       table.itemExpanded, table.itemCollapsed):
+            signal.connect(lambda *_: resize_rows.start(0))
+        fit_visible_rows()
         self._context(self.output_table, [button("Open folder", "btnOpenOutputFolder"),
                       button("Inspect file", callback=self.preview_output),
                       button("Copy file name", callback=self._copy_filename),
@@ -952,17 +1577,41 @@ class StudioPages:
 
     def _build_history(self):
         page, body = self._page("Acquisition History")
-        self.history_table = Grid(["Case", "Profile", "Status", "Started (UTC)", "Run ID", "Outcomes"],
-                                  [1, 1, 1, 2, 1, 4], "tableHistory", records=True)
-        self.history_search, self.history_count_label, self.history_record_details = self._listing(
-            body, self.history_table, "Search by case, profile or outcome", "editHistorySearch")
+        history_statuses = (
+            "Successful",
+            "Partial",
+            "Failed",
+            "Cancelled",
+            "Prerequisites Collected",
+            "Queued",
+            "Running",
+            "Preflight blocked",
+            "Failed to start",
+            "Output validation failed",
+        )
+        self.history_table = ExpandableTextGrid(
+            ["Case", "Profile", "Status", "Started (UTC)", "Run ID", "Outcomes"],
+            [1, 1, 2, 2, 2, 4],
+            "tableHistory",
+            expandable_column=5,
+            minimum_widths={0: 110, 1: 100, 3: 175, 4: 215, 5: 240},
+            minimum_labels={2: history_statuses},
+            fill_vertical=True,
+        )
+        self.history_search, self.history_count_label, _ = self._listing(
+            body,
+            self.history_table,
+            "Search by case, profile or outcome",
+            "editHistorySearch",
+            details=False,
+        )
         self.history_empty = EmptyState("history", "No acquisition runs yet", "Review a plan to begin.",
                                         button("Choose a profile", "btnHistoryGoAcquisition", "primary"))
         body.layout().insertWidget(2, self.history_empty)
-        self.history_table.itemSelectionChanged.connect(self._show_history_details)
         self.history_table.itemDoubleClicked.connect(lambda _: self.open_history_run())
         self._context(self.history_table, [button("Open run", "btnOpenHistoryRun"),
                       button("Open output", "btnOpenHistoryFolder"), button("Rerun selection", "btnRerunSelection"),
+                      button("View outcomes", callback=self.show_history_outcomes),
                       button("Collected files", callback=self._browse_history_run),
                       button("Compare runs", callback=self._compare_runs),
                       button("Copy run ID", "btnCopyRunId")])
@@ -976,7 +1625,11 @@ class StudioPages:
         other = self._filter("Second run", [])
         for key, (run, case, _) in self._visible_history_runs.items():
             if key != first:
-                other.addItem(f"{case.reference} · {run['profile']} · {run['created_at']} · {key}", key)
+                reference = self._history_run_references.get(key, key)
+                other.addItem(
+                    f"{case.reference} · {run['profile']} · {run['created_at']} · {reference}",
+                    key,
+                )
         detail = label("", "", True)
         detail.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
 
@@ -984,7 +1637,11 @@ class StudioPages:
             run, case, outcomes = self._visible_history_runs[key]
             elapsed = (self._duration_text(run["started_at"], run["completed_at"])
                        if run["started_at"] and run["completed_at"] else "Unavailable")
-            return f"{case.reference} · {run['profile']} · {key}\n{outcomes}\nDuration  {elapsed}"
+            reference = self._history_run_references.get(key, key)
+            return (
+                f"{case.reference} · {run['profile']} · {reference}\n"
+                f"{outcomes}\nDuration  {elapsed}\nInternal run ID: {key}"
+            )
 
         def render():
             second = describe(other.currentData()) if other.count() else "No other matching acquisition."
@@ -998,10 +1655,19 @@ class StudioPages:
 
     def _build_audit(self):
         page, body = self._page("Audit Logs")
-        self.audit_table = Grid(["Time (UTC)", "Severity", "Activity", "Case", "Details"],
-                                [2, 1, 3, 1, 4], "tableAudit", records=True)
-        self.audit_search, self.audit_count_label, self.audit_record_details = self._listing(
-            body, self.audit_table, "Search audit events", "editAuditSearch")
+        self.audit_table = ExpandableTextGrid(
+            ["Time (UTC)", "Severity", "Activity", "Case", "Details"],
+            [2, 1, 3, 1, 4],
+            "tableAudit",
+            expandable_column=4,
+            minimum_widths={0: 175, 2: 170, 3: 120, 4: 260},
+            minimum_labels={1: ("Successful", "Partial", "Error", "Warning", "Info")},
+            records=False,
+        )
+        self.audit_search = search("editAuditSearch", "Search audit events")
+        self.audit_count_label = label("0 records", "mut")
+        controls = row((self.audit_search, 1), self.audit_count_label)
+        put(body, (panel(controls, (self.audit_table, 1)), 1))
         self.audit_severity = self._filter("Severity", ["All", "Info", "Warning", "Error"])
         self.audit_empty = EmptyState("audit", "No matching activity", "Clear your filters to see more events.",
                                       button("All severities", callback=lambda: self.audit_severity.setCurrentIndex(0)))
@@ -1101,6 +1767,12 @@ class StudioPages:
         self.monitor_current_progress.setTextVisible(False)
         self.monitor_current_progress.setValue(0)
         current_header.addWidget(self.monitor_current_artifact, 1)
+        self.monitor_copy_path = button("Copy path", "btnCopyMonitorPath")
+        self.monitor_copy_path.hide()
+        self.monitor_copy_path.clicked.connect(
+            lambda: QApplication.clipboard().setText(self.monitor_copy_path.toolTip())
+        )
+        current_header.addWidget(self.monitor_copy_path)
         current_layout.addLayout(current_header)
         current_layout.addWidget(self.monitor_current_progress)
         current_layout.addWidget(self.monitor_current_detail)
@@ -1138,8 +1810,6 @@ class StudioPages:
         put(self._head, self.cancel_current_button, self.cancel_run_button)
         self.diagnostics_toggle = QCheckBox("Technical details")
         self.diagnostics_search = search("editDiagnosticsSearch", "Filter diagnostics")
-        self.diagnostics_autoscroll = QCheckBox("Auto-scroll")
-        self.diagnostics_autoscroll.setChecked(True)
         self.diagnostics = QPlainTextEdit()
         self.diagnostics.setObjectName("textDiagnostics")
         self.diagnostics.setReadOnly(True)
@@ -1169,7 +1839,6 @@ class StudioPages:
             self.monitor_filter,
             self.diagnostics_toggle,
             (self.diagnostics_search, 1),
-            self.diagnostics_autoscroll,
             button("Copy details", "btnCopyDiagnostics"),
         )
         put(
@@ -1261,10 +1930,6 @@ class StudioPages:
         self.preserve_check = QCheckBox("Preserve auto-collected prerequisites when rerunning")
         self.notifications_check = QCheckBox("Enable notifications")
         self.reduced_motion_check = QCheckBox("Reduce motion")
-        self.storage_parent_label = label("", "mut", True)
-        self.storage_parent_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.storage_parent_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        self.prerequisite_policy_button = button("Prerequisite policy", "btnSettingsPrerequisitePolicy")
         appearance = panel(
             label("Appearance", "section"),
             row(label("Theme", "mut"), 1, self.settings_theme_button),
@@ -1276,17 +1941,13 @@ class StudioPages:
             self.notifications_check,
             self.reduced_motion_check,
         )
-        storage = panel(
-            label("Case storage", "section"),
-            self.storage_parent_label,
-            row(button("Choose storage parent", "btnChooseStorageParent"),
-                1, self.prerequisite_policy_button),
-        )
         readiness = panel(
             row(label("Readiness checks", "section"), 1, button("Check again", "btnRefreshReadiness")),
             self.readiness_rows,
         )
-        put(body, appearance, preferences, storage, readiness, 1)
+        readiness.hide()
+        self.readiness_rows.hide()
+        put(body, appearance, preferences, readiness, 1)
         return page
 
     def _render_readiness(self, findings):
@@ -1317,19 +1978,19 @@ class StudioPages:
 
     def _build_help(self):
         page, body = self._page("Help")
-        self.help_action_row = row(button("User guide", "btnCustosUseGuide"),
+        self.help_action_row = row(button("Custos User Guide", "btnCustosUseGuide"),
                                    button("Collector guides", "linkCollectorGuides"),
                                    button("Prerequisite policy", "linkPrerequisitePolicy"),
                                    button("About Custos", "btnAbout"), 1)
         put(body, self.help_action_row, 1)
         for title, copy in (
-            ("Case management", "Press Ctrl+N to create a case. Double-click a case to inspect it. Use the top selector to switch cases before planning a run. Right-click a case to edit, close or reopen it."),
-            ("Review and acquire", f"Quick selects {len(self.registry.quick_ids)} artifacts. Standard includes all {len(self.registry.standard_ids)}. For Custom, choose individual artifacts. Review the plan, collect and validate any required exports, then confirm Start Acquisition."),
-            ("Inspect records", "Find definitions and required inputs in Artifact Catalogue. In Collected Artifacts, choose a case and run in the header. Select Inspect file to read supported content. Binary files show metadata only."),
-            ("Monitor a run", "Follow queued and running items in Collection Monitor. Partial means some results may be missing. Right-click a run in History for actions. Double-click an audit event to inspect the original record."),
-            ("Dashboard and time", "The ring summarises the latest recorded results. Graphs show live measurements over 90 seconds in Pakistan time (UTC+05:00). History and audit tables use UTC. Change the graph interval in Settings."),
-            ("Permissions and storage", "Use the project launcher and approve Windows elevation. In Settings, review missing dependencies and check the destination under Collection preferences. If a drive is offline, reconnect it and refresh before continuing."),
-            ("Navigation and readiness", "Press Ctrl+K to find a page, Ctrl+F to search and Ctrl+R to refresh. Right-click a table or press Shift+F10 for commands and filters. Review any flagged checks before collection."),
+            ("Getting started", "Create or open a case and confirm it in the top bar. Check the output location and Settings readiness information, then choose Quick, Standard or Custom. Review the proposed plan before starting collection."),
+            ("Inspecting cases", "Inspect Case displays case identity, examiner, storage location and associated acquisitions. Review the run profile, selected artifacts, results, files and errors. Inspecting does not activate a case; use Open Case or the top-bar selector to open it."),
+            ("Review and acquire", f"Quick contains {len(self.registry.quick_ids)} artifacts and Standard contains {len(self.registry.standard_ids)}. Custom adds individual catalogue selections. Review ready and blocked artifacts, required prerequisites and proposed paths; Keep plan returns without collecting."),
+            ("Monitor and diagnose", "Collection Monitor shows progress, the current artifact, job counts and elapsed time. Use Run activity for acquisition events and Technical details for captured output, filters and copy controls. Cancel only the active artifact or the complete run when required."),
+            ("Inspect records", "Use Artifact Catalogue for registered details and technical requirements, Collected Artifacts for recorded run outputs, Inspect Case for case and acquisition records, and Inspect file for supported text or JSON."),
+            ("Integrity and history", "JSON V2.0 reports provide recorded metadata and artifact-specific results. Integrity reports list file sizes and SHA-256 hashes. Use Acquisition History and Audit Logs for prior runs and timestamped application activity."),
+            ("Navigation and settings", "Press Ctrl+F to find a page. Use search fields to filter content. Configure storage and check tool readiness in Settings. Switch between Light, Dark and Ember Glass themes. Open Custos User Guide for detailed instructions or Prerequisite Policy for dependency information."),
         ):
             put(body, panel(label(title, "section"), label(copy, "", True)))
         return page
@@ -1339,20 +2000,20 @@ class StudioPages:
         self.about_logo = label()
         self.about_logo.setFixedSize(80, 80)
         intro = put(box(False, 0, 5), row(label("Custos Forensic Suite", "title"), 1, label("Windows", "tag")),
-                    label("Plan a Windows acquisition, follow its progress and trace each recorded result back to a case.", "", True))
+                    label("Acquire Windows forensic artifacts, monitor collection and inspect recorded evidence within a structured case workflow.", "", True))
         put(body, put(box(True, (18, 14, 22, 14), 16, "panel"), self.about_logo, (intro, 1)))
         overview = box(True, 0, 14)
         for heading, copy in (
-            ("What is Custos?", "Custos is a Windows digital forensics application for examiners. It links each case to the artifacts requested, the files recorded and any gaps in collection."),
-            ("How it works", "Custos builds a plan from an artifact profile and identifies required inputs. Once you confirm the plan, Custos tracks each collector and records its status, output location and audit events."),
+            ("What is Custos?", "Custos Forensic Suite is a Windows digital forensic application for collecting, organising and reviewing registered forensic artifacts. It connects case management with artifact selection, collection monitoring, evidence inspection and integrity reporting."),
+            ("How it works", "An active case provides the workspace for acquisition planning and recorded output. Custos identifies ready, blocked and prerequisite artifacts, tracks collection activity and retains available results for inspection in structured reports and output folders."),
         ):
             put(overview, (panel(label(heading, "section"), label(copy, "", True), 1), 1))
         put(body, overview, row(label("Case workflow", "section"), 1, label("Windows acquisition", "mut")))
         steps = (
-            ("Organise the case", "Choose a case reference and examiner. Confirm the active case in the top bar before planning a run."),
-            ("Plan the acquisition", "Choose Quick, Standard or Custom. Check the Artifact Catalogue for data sources and required inputs."),
-            ("Monitor collection", "Follow the queue and elapsed time. Use the outcome chart to identify partial results that need review."),
-            ("Review the evidence", "Inspect available file metadata. Compare the run with timestamped audit events to investigate warnings."),
+            ("Organise the case", "Create or open a case, enter or review the case reference and examiner information, and check the output location. Inspect Case displays associated acquisitions and recorded artifact results."),
+            ("Plan the acquisition", "Choose Quick, Standard or Custom and browse the Artifact Catalogue for technical requirements, dependencies and expected outputs. Review the acquisition plan before collection."),
+            ("Monitor collection", "Follow run progress, artifact statuses, resource graphs and Run activity. Use Collection Monitor Technical details to review captured output and cancellation controls to stop work."),
+            ("Review the evidence", "Use Collected Artifacts and Inspect file to examine available output, structured JSON and recorded text. Review artifact-specific reports and the metadata recorded with each result."),
         )
         for start in (0, 2):
             pair = box(True, 0, 14)
@@ -1362,6 +2023,6 @@ class StudioPages:
                                  label(copy, "", True), 1), 1))
             put(body, pair)
         put(body, panel(row(label("05", "tag"), label("Evidence and records", "section"), 1),
-            label("File inspection is read-only. Check recorded outcomes and warnings before relying on a result.", "", True),
-            label("Case metadata and audit events are saved locally. The case destination holds the collected files.", "mut", True)), 1)
+            label("Review integrity reports for recorded file paths, sizes and SHA-256 hashes. Hash mismatches or missing files remain clearly identified in the available reports.", "", True),
+            label("Acquisition History and Audit Logs provide run outcomes and timestamped application activity. Inspect these records together to understand what was collected and when.", "mut", True)), 1)
         return page
