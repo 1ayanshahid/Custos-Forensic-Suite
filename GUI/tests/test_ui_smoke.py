@@ -14,9 +14,9 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QPoint, QProcess, QTimer, Qt
-from PySide6.QtGui import QFont, QPalette, QTextCursor
-from PySide6.QtTest import QTest
+from PySide6.QtCore import QEvent, QPoint, QProcess, QRect, QTimer, Qt
+from PySide6.QtGui import QColor, QFont, QPalette, QTextCursor
+from PySide6.QtTest import QSignalSpy, QTest
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
@@ -28,6 +28,8 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSizePolicy,
     QStackedLayout,
+    QTableWidgetItem,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -46,15 +48,28 @@ from GUI.services.gui_acquisition import (
     build_run_layout,
     finalize_new_case_layout,
 )
-from GUI.services.outputs import OutputDiscoveryService
+from GUI.services.outputs import OutputDiscoveryService, OutputFile
 from GUI.services.case_details import load_case_details
 from GUI.services.readiness import ReadinessService
-from GUI.ui.design_tokens import DARK, GRAPHITE, LIGHT, color_for, stylesheet
+from GUI.ui.design_tokens import (
+    DARK,
+    GRAPHITE,
+    LIGHT,
+    apply_theme,
+    color_for,
+    stylesheet,
+)
 from GUI.ui.case_details_dialog import CaseDetailsDialog
-from GUI.ui.components import StatusPill, _graph_timestamp
+from GUI.ui.components import (
+    BADGE_COLORS,
+    RecordDetailsPanel,
+    StatusPill,
+    _graph_timestamp,
+)
 from GUI.ui.help_dialogs import CustosUseGuideDialog, PrerequisitePolicyDialog
 from GUI.ui.main_window import AcquisitionPlanDialog, MainWindow
 from GUI.ui.prerequisite_dialog import PrerequisiteReviewDialog
+from GUI.ui.studio_widgets import ExpandableTextGrid
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -298,6 +313,46 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.case_service,
                 )
                 window._set_active_case(case)
+
+                def click_plan_action(label: str) -> None:
+                    dialog = QApplication.activeModalWidget()
+                    self.assertIsInstance(dialog, AcquisitionPlanDialog)
+                    action = next(
+                        candidate
+                        for candidate in dialog.button_box.buttons()
+                        if candidate.text() == label
+                    )
+                    self.assertTrue(action.isVisible())
+                    self.assertTrue(
+                        dialog.button_box.button(QDialogButtonBox.StandardButton.Ok).isHidden()
+                    )
+                    action.click()
+
+                window.profile_combo.setCurrentText("Quick")
+                with (
+                    patch("GUI.ui.main_window.is_windows_administrator", return_value=True),
+                    patch.object(window.collector_adapter, "preflight"),
+                    patch.object(window, "start_acquisition") as start_quick,
+                ):
+                    QTimer.singleShot(0, lambda: click_plan_action("Start Acquisition"))
+                    window.review_plan()
+                    start_quick.assert_called_once_with()
+                    self.assertIsNone(window.active_run_id)
+
+                window.profile_combo.setCurrentText("Standard")
+                with (
+                    patch("GUI.ui.main_window.is_windows_administrator", return_value=True),
+                    patch.object(window.collector_adapter, "preflight"),
+                    patch.object(window, "review_prerequisite_collection") as review_policy,
+                ):
+                    QTimer.singleShot(
+                        0,
+                        lambda: click_plan_action("Check Prerequisite Policy"),
+                    )
+                    window.review_plan()
+                    review_policy.assert_called_once_with()
+                    self.assertIsNone(window.active_run_id)
+
                 window.profile_combo.setCurrentText("Custom")
                 window.acquisition.profiles.clear_custom()
                 window.acquisition.profiles.set_custom("A12", True)
@@ -425,6 +480,13 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.assertFalse(window.cancel_run_button.isEnabled())
                 completion_prompt.assert_called_once()
                 self.assertEqual(launched_artifacts, ["A08"])
+                original_prerequisite_status = window._prerequisite_results["A08"]["status"]
+                for unsuccessful_status in ("partial", "failed"):
+                    window._prerequisite_results["A08"]["status"] = unsuccessful_status
+                    with patch("GUI.ui.main_window.QMessageBox") as completion_dialog:
+                        window._show_prerequisite_completion_prompt()
+                        completion_dialog.assert_not_called()
+                window._prerequisite_results["A08"]["status"] = original_prerequisite_status
                 window._prerequisite_completion_prompt_shown = False
 
                 def click_start_prompt_button() -> None:
@@ -441,12 +503,67 @@ class MainWindowSmokeTests(unittest.TestCase):
                     QTimer.singleShot(0, click_start_prompt_button)
                     window._show_prerequisite_completion_prompt()
                     start_acquisition.assert_called_once()
+
+                standard_plan = window._reviewed_plan
+                window._reviewed_plan = replace(standard_plan, profile="Standard")
+                window._prerequisite_completion_prompt_shown = False
+
+                def inspect_standard_completion(later: bool) -> None:
+                    prompt = QApplication.activeModalWidget()
+                    self.assertIsInstance(prompt, QMessageBox)
+                    self.assertEqual(prompt.windowTitle(), "Prerequisite Collection Completed")
+                    self.assertEqual(prompt.text(), "Prerequisites Collected Successfully")
+                    self.assertEqual(
+                        prompt.informativeText(),
+                        "The required prerequisite artifacts have been collected successfully. "
+                        "You can now start the Standard acquisition.",
+                    )
+                    self.assertIn(f"Case reference: {case.reference}", prompt.detailedText())
+                    self.assertIn("Profile: Standard", prompt.detailedText())
+                    self.assertIn("Prerequisite jobs completed: 1", prompt.detailedText())
+                    self.assertIn("Selected artifacts ready to run: 1", prompt.detailedText())
+                    expected = "Later" if later else "Start Standard Acquisition"
+                    button = next(
+                        candidate
+                        for candidate in prompt.findChildren(QPushButton)
+                        if candidate.text() == expected
+                    )
+                    self.assertEqual(
+                        button.property("buttonRole"),
+                        "secondary" if later else "primary",
+                    )
+                    button.click()
+
+                with patch.object(window, "start_acquisition") as start_standard:
+                    QTimer.singleShot(
+                        0,
+                        lambda: inspect_standard_completion(later=True),
+                    )
+                    window._show_prerequisite_completion_prompt()
+                    start_standard.assert_not_called()
+
+                window._prerequisite_completion_prompt_shown = False
+                with patch.object(window, "start_acquisition") as start_standard:
+                    QTimer.singleShot(
+                        0,
+                        lambda: inspect_standard_completion(later=False),
+                    )
+                    window._show_prerequisite_completion_prompt()
+                    start_standard.assert_called_once_with()
+                window._reviewed_plan = standard_plan
+                self.assertIsNone(window.active_run_id)
+                self.assertEqual(window._prerequisite_run_id, layout.run_id)
+                self.assertIsNotNone(window._current_prerequisite_inputs())
+                with patch("GUI.ui.main_window.QMessageBox") as duplicate_completion:
+                    window._show_prerequisite_completion_prompt()
+                    duplicate_completion.assert_not_called()
+
                 self.assertEqual(launched_destinations, [expected_destination])
                 self.assertEqual(
                     expected_destination,
                     layout.run_path
                     / "Prerequisite Artifact Result"
-                    / "A08 Registry Hives_Result",
+                    / "A08 - Registry Hives",
                 )
                 hive = expected_destination / "Registry Hives_Files" / "SYSTEM"
                 self.assertTrue(hive.is_file())
@@ -822,7 +939,7 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.application.processEvents()
                 self.assertFalse(window.acquisition_plan_panel.isVisible())
                 self.assertEqual(summary.toPlainText(), "Select artifacts and click Review Plan.")
-                self.assertLess(summary.minimumHeight(), 120)
+                self.assertGreaterEqual(summary.minimumHeight(), 150)
                 for profile in ("Quick", "Standard", "Custom"):
                     window.profile_combo.setCurrentText(profile)
                     if profile == "Custom":
@@ -893,7 +1010,7 @@ class MainWindowSmokeTests(unittest.TestCase):
                     window.start_acquisition_button.rect().topLeft(),
                 ).y()
                 self.assertLess(review_y, prerequisite_y)
-                self.assertLess(prerequisite_y, start_y)
+                self.assertEqual(prerequisite_y, start_y)
                 acquisition_scroll = window.pages["acquisition"].findChild(QScrollArea)
                 self.assertIsNotNone(acquisition_scroll)
                 for button in (
@@ -957,6 +1074,24 @@ class MainWindowSmokeTests(unittest.TestCase):
                 )
                 self.assertIsNone(window.findChild(QPushButton, "btnFullProfile"))
                 self.assertEqual(set(window.profile_buttons), {"Quick", "Standard", "Custom"})
+                self.assertEqual(
+                    {
+                        profile: card.accessibleName()
+                        for profile, card in window.profile_buttons.items()
+                    },
+                    {
+                        "Quick": "Quick (QCK)",
+                        "Standard": "Standard (STD)",
+                        "Custom": "Custom (CUS)",
+                    },
+                )
+                self.assertEqual(
+                    {
+                        profile: card.name
+                        for profile, card in window.profile_buttons.items()
+                    },
+                    {"Quick": "Quick", "Standard": "Standard", "Custom": "Custom"},
+                )
                 window.profile_combo.setCurrentText("Quick")
                 self.application.processEvents()
                 self.assertEqual(
@@ -1100,8 +1235,8 @@ class MainWindowSmokeTests(unittest.TestCase):
                 guide_dialog = CustosUseGuideDialog(window)
                 policy_dialog = PrerequisitePolicyDialog(window)
                 self.assertTrue(guide_dialog.content_text.isReadOnly())
-                self.assertIn("Quick, Standard, and Custom", guide_dialog.content_text.toPlainText())
-                self.assertIn("GUI supplies exact paths from the current reserved run", policy_dialog.content_text.toPlainText())
+                self.assertIn("Acquisition profiles", guide_dialog.content_text.toPlainText())
+                self.assertIn("Run-local paths are supplied explicitly", policy_dialog.content_text.toPlainText())
                 with patch("GUI.ui.main_window.CustosUseGuideDialog") as guide_factory:
                     window.findChild(QPushButton, "btnCustosUseGuide").click()
                 guide_factory.assert_called_once_with(window)
@@ -1119,7 +1254,7 @@ class MainWindowSmokeTests(unittest.TestCase):
                 self.application.processEvents()
                 self.assertLessEqual(guide_dialog.frameGeometry().width(), available.width())
                 self.assertLessEqual(guide_dialog.frameGeometry().height(), available.height())
-                guide_dialog.search_edit.setText("Reviewing a plan")
+                guide_dialog.search_edit.setText("Inspect Case")
                 guide_dialog.find_next()
                 self.assertIn("Found", guide_dialog.search_status.text())
                 policy_dialog.show()
@@ -1271,13 +1406,15 @@ class MainWindowSmokeTests(unittest.TestCase):
                 window.catalogue_search.setText("A02")
                 window.catalogue_table.setCurrentCell(1, 0)
                 window._show_catalogue_details()
+                window._resize_catalogue_details()
+                QApplication.processEvents()
                 self.assertEqual(window.catalogue_detail_status.text(), "Unchecked")
                 artifact_description = window.catalogue_detail_description.toPlainText()
                 self.assertIn("What it collects", artifact_description)
                 self.assertIn("Windows Toolhelp", artifact_description)
                 self.assertIn("system threads", artifact_description)
                 self.assertNotIn("primary_kind", artifact_description)
-                self.assertLessEqual(window.catalogue_detail_description.height(), 160)
+                self.assertLessEqual(window.catalogue_detail_description.height(), 360)
                 for heading in ("What it collects", "Source", "Output", "Requirements"):
                     cursor = window.catalogue_detail_description.document().find(heading)
                     self.assertFalse(cursor.isNull())
@@ -2014,18 +2151,1895 @@ class MainWindowSmokeTests(unittest.TestCase):
                 window._listing_key = (cases[1].case_id, "fixture-run")
                 window._listing_summary = "Run status: Partial."
                 window._outputs_ready(missing_directory, "")
-                self.assertEqual(window.output_table.rowCount(), 1)
-                self.assertEqual(window.output_table.item(0, 0).text(), "—")
-                self.assertEqual(
-                    window.output_table.item(0, 4).text(),
-                    "Recorded directory unavailable",
-                )
-                self.assertEqual(
-                    window.output_record_details.fields[1][2].text(),
-                    "Recorded output directory",
+                self.assertEqual(window.output_table.topLevelItemCount(), 1)
+                parent = window.output_table.topLevelItem(0)
+                self.assertEqual(parent.text(0), "—")
+                parent.setExpanded(True)
+                child = parent.child(0)
+                self.assertEqual(child.text(4), "Recorded directory unavailable")
+                self.assertIn(
+                    "Recorded outputs",
+                    window.output_record_details.fields[0][2].text(),
                 )
             finally:
                 window.close()
+
+    def test_audit_partial_event_uses_partial_badge_without_record_details_panel(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                details = {
+                    "artifact_id": "A02",
+                    "reason": "Fixture limitation",
+                    "diagnostic": "Long retained audit detail " * 100,
+                }
+                audit.record(
+                    "artifact.partial",
+                    severity="info",
+                    details=details,
+                )
+                window.stack.setCurrentWidget(window.pages["audit"])
+                window.resize(1500, 900)
+                window.show()
+                window.refresh_audit()
+                self.application.processEvents()
+
+                self.assertEqual(window.audit_table.rowCount(), 1)
+                partial_badge = window.audit_table.item(0, 1)
+                self.assertEqual(partial_badge.text(), "Partial")
+                self.assertEqual(partial_badge.data(Qt.UserRole + 1), "partial")
+                self.assertIn("Recorded severity: Info", partial_badge.toolTip())
+                self.assertFalse(hasattr(window, "audit_record_details"))
+
+                details_index = window.audit_table.model().index(0, 4)
+                details_rect = window.audit_table.visualRect(details_index)
+                details_link = window.audit_table.expandable_delegate.link_rect(
+                    details_rect,
+                    details_index,
+                )
+                self.assertTrue(details_link.isValid())
+                original_height = window.audit_table.rowHeight(0)
+                QTest.mouseClick(
+                    window.audit_table.viewport(),
+                    Qt.MouseButton.LeftButton,
+                    pos=details_link.center(),
+                )
+                self.application.processEvents()
+                event_id = str(window._visible_audit_events[0][0]["event_id"])
+                self.assertIn(
+                    event_id,
+                    window.audit_table.expandable_delegate.expanded_ids,
+                )
+                self.assertGreater(window.audit_table.rowHeight(0), original_height)
+                full_details = str(window._visible_audit_events[0][0]["details_json"])
+                self.assertEqual(
+                    window.audit_table.expandable_delegate.full_text(
+                        window.audit_table.model().index(0, 4)
+                    ),
+                    "Artifact ID: A02 · Error: Fixture limitation · "
+                    f"Diagnostic: {details['diagnostic']}",
+                )
+                window.copy_audit_event()
+                self.assertIn(
+                    "Long retained audit detail",
+                    self.application.clipboard().text(),
+                )
+                self.assertEqual(
+                    json.loads(self.application.clipboard().text())["details_json"],
+                    full_details,
+                )
+
+                expanded_index = window.audit_table.model().index(0, 4)
+                less_link = window.audit_table.expandable_delegate.link_rect(
+                    window.audit_table.visualRect(expanded_index),
+                    expanded_index,
+                )
+                QTest.mouseClick(
+                    window.audit_table.viewport(),
+                    Qt.MouseButton.LeftButton,
+                    pos=less_link.center(),
+                )
+                self.application.processEvents()
+                self.assertNotIn(
+                    event_id,
+                    window.audit_table.expandable_delegate.expanded_ids,
+                )
+                self.assertEqual(window.audit_table.rowHeight(0), original_height)
+            finally:
+                window.close()
+
+    def test_recorded_hash_card_shows_and_copies_the_complete_digest(self) -> None:
+        parent = QWidget()
+        layout = QVBoxLayout(parent)
+        layout.setContentsMargins(0, 0, 0, 0)
+        panel = RecordDetailsPanel(
+            parent,
+            compact=True,
+            evidence_actions=True,
+        )
+        layout.addWidget(panel)
+        parent.output_record_details = panel
+        first_digest = "ab" * 32
+        panel.set_record(
+            [
+                (
+                    "Artifact",
+                    "A07 - Scheduled Tasks\nEnumeration",
+                    "folder",
+                    "",
+                    1,
+                ),
+                ("Integrity Verification", "Verified", "check", "ready", 1),
+                ("Hash Algorithm", "SHA-256", "info", "", 1),
+                ("Recorded Hash", first_digest, "hash", "", 1),
+                ("File Format", "JSON - preview truncated", "file", "", 1),
+                ("Acquisition Outcome", "partial", "activity", "warning", 1),
+                ("Acquisition Profile", "Standard", "download", "", 1),
+                ("Evidence Location", r"C:\evidence\sample.json", "folder", "", 1),
+            ]
+        )
+        panel.set_evidence_location_path(r"C:\evidence\sample.json")
+        panel.recordedHashCopyRequested.connect(
+            lambda digest: MainWindow._copy_recorded_hash(parent, digest)
+        )
+        copy_button = panel.findChild(QPushButton, "btnCopyRecordedHash")
+        self.assertIsNotNone(copy_button)
+        displayed_hash = panel.fields[3][2]
+        hash_tile = panel.fields[3][3]
+        evidence_value = panel.fields[7][2]
+        evidence_tile = panel.fields[7][3]
+        open_button = panel.findChild(QPushButton, "btnOpenEvidenceFolder")
+        copy_path_button = panel.findChild(QPushButton, "btnCopyEvidencePath")
+        self.assertIsNotNone(open_button)
+        self.assertIsNotNone(copy_path_button)
+        self.assertEqual(evidence_value.text(), "")
+        self.assertEqual(evidence_value.toolTip(), "")
+        evidence_action_spy = QSignalSpy(panel.evidencePathAction)
+
+        original_stylesheet = self.application.styleSheet()
+        original_palette = QPalette(self.application.palette())
+        scheduled = []
+
+        def mapped_rect(widget, ancestor):
+            return QRect(widget.mapTo(ancestor, QPoint()), widget.size())
+
+        def assert_button_border(button):
+            image = button.grab().toImage()
+            scale = image.devicePixelRatio()
+            self.assertLessEqual(
+                abs(image.width() - button.width() * scale),
+                1,
+            )
+            self.assertLessEqual(
+                abs(image.height() - button.height() * scale),
+                1,
+            )
+            bottom = image.pixelColor(image.width() // 2, image.height() - 1)
+            top = image.pixelColor(image.width() // 2, 0)
+            self.assertEqual(bottom, top)
+            for corner_x, corner_y in (
+                (0, 0),
+                (image.width() - 1, 0),
+                (0, image.height() - 1),
+                (image.width() - 1, image.height() - 1),
+            ):
+                self.assertNotEqual(
+                    bottom,
+                    image.pixelColor(corner_x, corner_y),
+                )
+
+        try:
+            self.assertTrue(copy_button.isEnabled())
+            self.assertEqual(copy_button.toolTip(), "Copy complete recorded hash")
+            for theme_index, theme in enumerate(("light", "dark")):
+                apply_theme(self.application, theme)
+                for width, height in ((1366, 768), (1600, 900), (1920, 1080)):
+                    parent.resize(width, height)
+                    parent.show()
+                    parent.activateWindow()
+                    parent.raise_()
+                    self.application.processEvents()
+                    self.application.processEvents()
+
+                    self.assertEqual(displayed_hash.accessibleName(), first_digest)
+                    self.assertEqual(
+                        displayed_hash.property("recordedHash"),
+                        first_digest,
+                    )
+                    self.assertEqual(displayed_hash.toolTip(), first_digest)
+                    self.assertFalse(displayed_hash.wordWrap())
+                    self.assertNotIn("\n", displayed_hash.text())
+                    self.assertTrue(displayed_hash.text().endswith("\u2026"))
+                    self.assertEqual(
+                        displayed_hash.text(),
+                        displayed_hash.fontMetrics().elidedText(
+                            first_digest,
+                            Qt.TextElideMode.ElideRight,
+                            displayed_hash.contentsRect().width(),
+                        ),
+                    )
+                    self.assertGreaterEqual(
+                        copy_button.height(),
+                        copy_button.sizeHint().height(),
+                    )
+                    copy_rect = mapped_rect(copy_button, hash_tile)
+                    hash_value_rect = mapped_rect(displayed_hash, hash_tile)
+                    self.assertGreaterEqual(
+                        hash_value_rect.top() - copy_rect.bottom() - 1,
+                        8,
+                    )
+                    self.assertLessEqual(
+                        hash_value_rect.top() - copy_rect.bottom() - 1,
+                        10,
+                    )
+                    title = panel.fields[3][0]
+                    self.assertLessEqual(
+                        abs(
+                            copy_button.geometry().center().y()
+                            - title.geometry().center().y()
+                        ),
+                        1,
+                    )
+                    for field_index in (0, 1, 2):
+                        title, mark, value, tile = panel.fields[field_index]
+                        title_rect = mapped_rect(title, tile)
+                        value_rect = mapped_rect(value, tile)
+                        heading_value_gap = (
+                            value_rect.top() - title_rect.bottom() - 1
+                        )
+                        self.assertGreaterEqual(heading_value_gap, 8)
+                        self.assertLessEqual(heading_value_gap, 10)
+                        layout = tile.layout()
+                        top_padding = (
+                            title_rect.top() - layout.contentsMargins().top()
+                        )
+                        bottom_padding = (
+                            tile.height()
+                            - layout.contentsMargins().bottom()
+                            - value_rect.bottom()
+                            - 1
+                        )
+                        self.assertLessEqual(
+                            abs(top_padding - bottom_padding),
+                            2,
+                        )
+                        self.assertGreaterEqual(top_padding, 6)
+                        if field_index == 0 and width == 1366:
+                            self.assertGreater(
+                                value.height(),
+                                value.fontMetrics().height(),
+                            )
+                        self.assertTrue(
+                            layout.contentsRect().contains(title_rect)
+                        )
+                        self.assertTrue(
+                            layout.contentsRect().contains(value_rect)
+                        )
+                        self.assertLessEqual(
+                            abs(
+                                mapped_rect(mark, tile).center().y()
+                                - title_rect.center().y()
+                            ),
+                            1,
+                        )
+                    self.assertEqual(
+                        panel.fields[1][2].sizePolicy().verticalPolicy(),
+                        QSizePolicy.Policy.Fixed,
+                    )
+                    self.assertLessEqual(
+                        panel.fields[1][2].height(),
+                        panel.fields[1][2].sizeHint().height(),
+                    )
+                    self.assertLess(
+                        panel.fields[1][2].height(),
+                        panel.fields[1][3].height(),
+                    )
+                    self.assertIn(0, panel._vertically_centered_fields)
+                    self.assertIn(1, panel._vertically_centered_fields)
+                    self.assertIn(2, panel._vertically_centered_fields)
+                    self.assertEqual(
+                        panel._vertically_centered_fields,
+                        set(range(8)),
+                    )
+                    self.assertEqual(
+                        {
+                            panel.fields[index][3].height()
+                            for index in range(8)
+                        },
+                        {panel.fields[0][3].height()},
+                    )
+                    self.assertGreaterEqual(panel.fields[0][3].height(), 100)
+                    self.assertLessEqual(panel.fields[0][3].height(), 110)
+                    for button, tile in (
+                        (copy_button, hash_tile),
+                        (open_button, evidence_tile),
+                        (copy_path_button, evidence_tile),
+                    ):
+                        self.assertGreaterEqual(
+                            button.height(),
+                            button.sizeHint().height(),
+                        )
+                        for ancestor in (
+                            button.parentWidget(),
+                            tile,
+                            panel,
+                            parent,
+                        ):
+                            self.assertTrue(
+                                ancestor.contentsRect().contains(
+                                    mapped_rect(button, ancestor)
+                                ),
+                                f"{button.objectName()} clipped by "
+                                f"{ancestor.objectName() or type(ancestor).__name__}",
+                            )
+                        assert_button_border(button)
+
+                    self.assertEqual(open_button.width(), copy_path_button.width())
+                    self.assertEqual(open_button.height(), copy_path_button.height())
+                    self.assertEqual(open_button.y(), copy_path_button.y())
+                    evidence_title = panel.fields[7][0]
+                    evidence_title_rect = mapped_rect(
+                        evidence_title,
+                        evidence_tile,
+                    )
+                    evidence_buttons_bottom = max(
+                        mapped_rect(button, evidence_tile).bottom()
+                        for button in (open_button, copy_path_button)
+                    )
+                    evidence_layout = evidence_tile.layout()
+                    evidence_top_padding = (
+                        evidence_title_rect.top()
+                        - evidence_layout.contentsMargins().top()
+                    )
+                    evidence_bottom_padding = (
+                        evidence_tile.height()
+                        - evidence_layout.contentsMargins().bottom()
+                        - evidence_buttons_bottom
+                        - 1
+                    )
+                    self.assertLessEqual(
+                        abs(evidence_top_padding - evidence_bottom_padding),
+                        2,
+                    )
+
+                parent.resize(1366, 768)
+                self.application.processEvents()
+                self.application.processEvents()
+                if self.application.primaryScreen().devicePixelRatio() == 1.0:
+                    normal_image = copy_button.grab().toImage()
+                    QTest.mouseMove(
+                        copy_button,
+                        copy_button.rect().center(),
+                        10,
+                    )
+                    self.application.processEvents()
+                    self.assertTrue(copy_button.underMouse())
+                    hover_image = copy_button.grab().toImage()
+                    self.assertNotEqual(normal_image, hover_image)
+                    QTest.mousePress(
+                        copy_button,
+                        Qt.MouseButton.LeftButton,
+                        pos=copy_button.rect().center(),
+                    )
+                    self.application.processEvents()
+                    self.assertTrue(copy_button.isDown())
+                    pressed_image = copy_button.grab().toImage()
+                    self.assertNotEqual(hover_image, pressed_image)
+                    with patch(
+                        "GUI.ui.main_window.QTimer.singleShot",
+                        side_effect=lambda delay, callback: scheduled.append(
+                            (delay, callback)
+                        ),
+                    ):
+                        QTest.mouseRelease(
+                            copy_button,
+                            Qt.MouseButton.LeftButton,
+                            pos=copy_button.rect().center(),
+                        )
+                    self.assertEqual(
+                        self.application.clipboard().text(),
+                        first_digest,
+                    )
+                    self.assertEqual(copy_button.text(), "Copied")
+                    self.assertEqual(scheduled[-1][0], 1500)
+                    assert_button_border(copy_button)
+                    self.assertGreaterEqual(
+                        mapped_rect(displayed_hash, hash_tile).top()
+                        - mapped_rect(copy_button, hash_tile).bottom()
+                        - 1,
+                        8,
+                    )
+                    self.assertLessEqual(
+                        mapped_rect(displayed_hash, hash_tile).top()
+                        - mapped_rect(copy_button, hash_tile).bottom()
+                        - 1,
+                        10,
+                    )
+                    scheduled[-1][1]()
+                    self.assertEqual(copy_button.text(), "Copy")
+
+                    for button in (open_button, copy_path_button):
+                        normal_image = button.grab().toImage()
+                        QTest.mouseMove(button, button.rect().center(), 10)
+                        self.application.processEvents()
+                        self.assertTrue(button.underMouse())
+                        self.assertNotEqual(normal_image, button.grab().toImage())
+                        QTest.mousePress(
+                            button,
+                            Qt.MouseButton.LeftButton,
+                            pos=button.rect().center(),
+                        )
+                        self.application.processEvents()
+                        self.assertTrue(button.isDown())
+                        pressed_image = button.grab().toImage()
+                        self.assertNotEqual(normal_image, pressed_image)
+                        QTest.mouseRelease(
+                            button,
+                            Qt.MouseButton.LeftButton,
+                            pos=button.rect().center(),
+                        )
+                        self.application.processEvents()
+                    self.assertEqual(
+                        evidence_action_spy.count(),
+                        2 * (theme_index + 1),
+                    )
+
+            self.assertTrue(panel.fields[0][1].isVisible())
+            self.assertFalse(panel.fields[3][1].isVisible())
+            self.assertEqual(displayed_hash.accessibleName(), first_digest)
+
+            second_digest = "CD" * 32
+            panel.set_record(
+                [
+                    ("Artifact", "A07", "folder", "", 1),
+                    ("Integrity Verification", "Verified", "check", "ready", 1),
+                    ("Hash Algorithm", "SHA-256", "info", "", 1),
+                    ("Recorded Hash", second_digest, "hash", "", 1),
+                ]
+            )
+            self.assertEqual(
+                displayed_hash.property("recordedHash"),
+                second_digest,
+            )
+            self.assertEqual(displayed_hash.toolTip(), second_digest)
+            self.assertTrue(displayed_hash.text().endswith("\u2026"))
+            self.assertEqual(copy_button.property("recordedHash"), second_digest)
+            self.assertEqual(copy_button.text(), "Copy")
+            self.application.clipboard().setText("unchanged")
+            MainWindow._copy_recorded_hash(parent, first_digest)
+            self.assertEqual(self.application.clipboard().text(), "unchanged")
+            with patch("GUI.ui.main_window.QTimer.singleShot"):
+                QTest.mouseClick(copy_button, Qt.MouseButton.LeftButton)
+            self.assertEqual(self.application.clipboard().text(), second_digest)
+
+            panel.set_record(
+                [
+                    ("Artifact", "A07", "folder", "", 1),
+                    ("Integrity Verification", "Verified", "check", "ready", 1),
+                    ("Hash Algorithm", "SHA-256", "info", "", 1),
+                    ("Recorded Hash", "Not recorded", "hash", "", 1),
+                ]
+            )
+            self.assertFalse(copy_button.isEnabled())
+            self.assertEqual(displayed_hash.property("recordedHash"), "")
+            self.assertEqual(displayed_hash.toolTip(), "Not recorded")
+            panel.set_record(
+                [
+                    ("Artifact", "A07", "folder", "", 1),
+                    ("Integrity Verification", "Verified", "check", "ready", 1),
+                    ("Hash Algorithm", "SHA-256", "info", "", 1),
+                    ("Evidence Location", r"C:\evidence\sample.json", "folder", "", 1),
+                ]
+            )
+            for field_index in (0, 1, 2):
+                card_layout = panel.fields[field_index][3].layout()
+                self.assertEqual(card_layout.spacing(), 4)
+                self.assertFalse(
+                    card_layout.alignment() & Qt.AlignmentFlag.AlignTop
+                )
+            self.assertFalse(panel._vertically_centered_fields)
+        finally:
+            parent.close()
+            parent.deleteLater()
+            self.application.processEvents()
+            self.application.setStyleSheet("")
+            self.application.setPalette(original_palette)
+            self.application.setStyleSheet(original_stylesheet)
+
+    def test_audit_details_stay_bound_to_their_event_after_sort_and_filter(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                audit.record(
+                    "application.started",
+                    details={"registry_entries": 50},
+                )
+                audit.record(
+                    "case.opened",
+                    details={"name": "AS Testing", "reference": "001101"},
+                )
+                audit.record(
+                    "artifact.succeeded",
+                    details={"artifact_id": "A26", "exit_code": 0},
+                )
+                window.stack.setCurrentWidget(window.pages["audit"])
+                window.resize(1500, 900)
+                window.show()
+                window.refresh_audit()
+                self.application.processEvents()
+
+                events_by_id = {
+                    str(event["event_id"]): event
+                    for event, *_rest in window._visible_audit_events
+                }
+                self.assertEqual(len(events_by_id), 3)
+                row_by_id = {
+                    str(window.audit_table.item(row, 0).data(Qt.ItemDataRole.UserRole)): row
+                    for row in range(window.audit_table.rowCount())
+                }
+                self.assertEqual(set(row_by_id), set(events_by_id))
+                displayed = {
+                    action: window.audit_table.item(row_by_id[str(event["event_id"])], 4).text()
+                    for event in events_by_id.values()
+                    for action in (str(event["action"]),)
+                }
+                self.assertIn("Registry Entries: 50", displayed["application.started"])
+                self.assertIn("Name: AS Testing", displayed["case.opened"])
+                self.assertIn("Reference: 001101", displayed["case.opened"])
+                self.assertIn("Artifact ID: A26", displayed["artifact.succeeded"])
+                self.assertIn("Exit code: 0", displayed["artifact.succeeded"])
+                self.assertNotEqual(
+                    displayed["application.started"],
+                    displayed["case.opened"],
+                )
+
+                window.audit_table.sortItems(4, Qt.SortOrder.AscendingOrder)
+                self.application.processEvents()
+                selected_row = next(
+                    row
+                    for row in range(window.audit_table.rowCount())
+                    if "A26" in window.audit_table.item(row, 4).text()
+                )
+                selected_id = str(
+                    window.audit_table.item(selected_row, 0).data(
+                        Qt.ItemDataRole.UserRole
+                    )
+                )
+                window.audit_table.selectRow(selected_row)
+                window.audit_table.setCurrentCell(selected_row, 0)
+                window.copy_audit_event()
+                self.assertEqual(
+                    json.loads(self.application.clipboard().text())["event_id"],
+                    selected_id,
+                )
+                selected_index = window.audit_table.model().index(selected_row, 4)
+                self.assertEqual(
+                    window.audit_table.expandable_delegate.full_text(
+                        selected_index
+                    ),
+                    "Artifact ID: A26 · Exit code: 0",
+                )
+
+                window.audit_search.setText("A26")
+                window.refresh_audit()
+                self.application.processEvents()
+                self.assertEqual(window.audit_table.rowCount(), 1)
+                self.assertEqual(
+                    window.audit_table.item(0, 4).text(),
+                    "Artifact ID: A26 · Exit code: 0",
+                )
+            finally:
+                window.close()
+
+    def test_audit_details_format_only_targeted_collector_and_acquisition_events(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            events = (
+                (
+                    "artifact.succeeded",
+                    {"artifact_id": "A87", "error": "", "exit_code": 0},
+                    "Artifact ID: A87 · Exit code: 0",
+                ),
+                (
+                    "artifact.succeeded",
+                    {"artifact_id": "A86", "error": None, "exit_code": 0},
+                    "Artifact ID: A86 · Exit code: 0",
+                ),
+                (
+                    "artifact.succeeded",
+                    {"artifact_id": "A85", "exit_code": 0},
+                    "Artifact ID: A85 · Exit code: 0",
+                ),
+                (
+                    "artifact.started",
+                    {"artifact_id": "A93"},
+                    "Artifact ID: A93",
+                ),
+                (
+                    "artifact.partial",
+                    {
+                        "artifact_id": "A93",
+                        "error": "Output files were retained. " + ("Diagnostic detail " * 25),
+                        "exit_code": 2,
+                    },
+                    "Artifact ID: A93 · Exit code: 2 · Error: Output files were retained. "
+                    + ("Diagnostic detail " * 25),
+                ),
+                (
+                    "artifact.failed",
+                    {"artifact_id": "A10", "error": "Collector failed", "exit_code": 1},
+                    "Artifact ID: A10 · Exit code: 1 · Error: Collector failed",
+                ),
+                (
+                    "acquisition.partial",
+                    {
+                        "error": "41 successful, 9 partial, 0 failed, 0 cancelled, 0 preflight blocked."
+                    },
+                    "41 successful, 9 partial, 0 failed, 0 cancelled, 0 preflight blocked.",
+                ),
+                (
+                    "acquisition.succeeded",
+                    {
+                        "error": "50 successful, 0 partial, 0 failed, 0 cancelled, 0 preflight blocked."
+                    },
+                    "50 successful, 0 partial, 0 failed, 0 cancelled, 0 preflight blocked.",
+                ),
+                (
+                    "acquisition.partial",
+                    {"error": "Run failed due to an actual diagnostic."},
+                    "Error: Run failed due to an actual diagnostic.",
+                ),
+            )
+            try:
+                for action, details, _expected in events:
+                    audit.record(action, details=details)
+
+                window.stack.setCurrentWidget(window.pages["audit"])
+                window.resize(1500, 900)
+                window.show()
+                window.refresh_audit()
+                self.application.processEvents()
+
+                expected_by_event = {}
+                for event, _reference, _title, _summary, _utc in window._visible_audit_events:
+                    action = str(event["action"])
+                    raw = str(event["details_json"])
+                    decoded = json.loads(raw)
+                    expected = next(
+                        expected
+                        for expected_action, fixture, expected in events
+                        if expected_action == action
+                        and all(decoded.get(key) == value for key, value in fixture.items())
+                    )
+                    expected_by_event[str(event["event_id"])] = (raw, expected)
+
+                for row in range(window.audit_table.rowCount()):
+                    item = window.audit_table.item(row, 0)
+                    event_id = str(item.data(Qt.ItemDataRole.UserRole))
+                    raw, expected = expected_by_event[event_id]
+                    details_item = window.audit_table.item(row, 4)
+                    self.assertEqual(details_item.text(), expected)
+                    index = window.audit_table.model().index(row, 4)
+                    self.assertEqual(
+                        window.audit_table.expandable_delegate.full_text(index),
+                        expected,
+                    )
+                    window.audit_table.selectRow(row)
+                    window.audit_table.setCurrentCell(row, 0)
+                    self.assertEqual(
+                        json.loads(window._audit_text())["details_json"],
+                        raw,
+                    )
+                self.assertEqual(window.audit_table.rowCount(), len(events))
+            finally:
+                window.close()
+
+    def test_audit_completion_badges_are_structured_and_green_in_both_themes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            preferences = PreferenceService(database)
+            original_theme = preferences.get("theme")
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                preferences,
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                actions = (
+                    ("artifact.succeeded", "info"),
+                    ("acquisition.succeeded", "info"),
+                    ("artifact.partial", "info"),
+                    ("acquisition.partial", "error"),
+                    ("artifact.failed", "error"),
+                    ("acquisition.failed", "error"),
+                    ("artifact.cancelled", "warning"),
+                    ("application.warning", "warning"),
+                    ("application.started", "info"),
+                )
+                for action, severity in actions:
+                    audit.record(
+                        action,
+                        severity=severity,
+                        details={
+                            "message": f"{action} " + ("retained event details " * 20)
+                        },
+                    )
+
+                window.stack.setCurrentWidget(window.pages["audit"])
+                window.resize(1500, 900)
+                window.show()
+                window.refresh_audit()
+                self.application.processEvents()
+
+                row_by_action = {
+                    str(event["action"]): row
+                    for row, (event, _reference, _title, _summary, _utc)
+                    in enumerate(window._visible_audit_events)
+                }
+                for action in ("artifact.succeeded", "acquisition.succeeded"):
+                    item = window.audit_table.item(row_by_action[action], 1)
+                    self.assertEqual(item.text(), "Successful")
+                    self.assertEqual(item.data(Qt.UserRole + 1), "success")
+                for action in ("artifact.partial", "acquisition.partial"):
+                    item = window.audit_table.item(row_by_action[action], 1)
+                    self.assertEqual(item.text(), "Partial")
+                    self.assertEqual(item.data(Qt.UserRole + 1), "partial")
+                for action in ("artifact.failed", "acquisition.failed"):
+                    item = window.audit_table.item(row_by_action[action], 1)
+                    self.assertEqual(item.text(), "Error")
+                    self.assertEqual(item.data(Qt.UserRole + 1), "error")
+                self.assertEqual(
+                    window.audit_table.item(row_by_action["artifact.cancelled"], 1).text(),
+                    "Warning",
+                )
+                self.assertEqual(
+                    window.audit_table.item(row_by_action["application.started"], 1).text(),
+                    "Info",
+                )
+                partial_item = window.audit_table.item(
+                    row_by_action["acquisition.partial"],
+                    1,
+                )
+                self.assertIn("Recorded severity: Error", partial_item.toolTip())
+
+                for theme, color_index in (("light", 1), ("dark", 3)):
+                    preferences.set("theme", theme)
+                    window._apply_theme()
+                    self.application.processEvents()
+                    row = row_by_action["artifact.partial"]
+                    rect = window.audit_table.visualRect(
+                        window.audit_table.model().index(row, 1)
+                    )
+                    image = window.audit_table.viewport().grab().toImage()
+                    sampled = image.pixelColor(rect.left() + 16, rect.center().y())
+                    self.assertEqual(
+                        sampled,
+                        QColor(BADGE_COLORS["partial"][color_index]),
+                        f"Partial badge did not render with its approved {theme} green.",
+                    )
+            finally:
+                preferences.set("theme", str(original_theme))
+                window._apply_theme()
+                window.close()
+
+    def test_case_record_details_render_separate_dynamic_acquisition_cards(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            storage_parent = temporary_path / "cases"
+            storage_parent.mkdir()
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            case_service = CaseService(database, audit)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                case_service,
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                populated_case = case_service.create(
+                    "Stats fixture",
+                    "CASE-STATS",
+                    "GUI test",
+                    "",
+                    storage_parent,
+                )
+                empty_case = case_service.create(
+                    "Stats empty fixture",
+                    "CASE-EMPTY",
+                    "GUI test",
+                    "",
+                    storage_parent,
+                )
+                completed_case = case_service.create(
+                    "Stats completed fixture",
+                    "CASE-COMPLETED",
+                    "GUI test",
+                    "",
+                    storage_parent,
+                )
+
+                shared_output = temporary_path / "run-output-shared"
+                (shared_output / "artifacts" / "A02 - Running Processes").mkdir(
+                    parents=True
+                )
+                (shared_output / "artifacts" / "A02 - Running Processes"
+                 / "Running Processes - Inventory.json").write_bytes(b"x" * 1024)
+                other_output = temporary_path / "run-output-other"
+                (other_output / "artifacts" / "A14 - Browser Artifacts").mkdir(
+                    parents=True
+                )
+                (other_output / "artifacts" / "A14 - Browser Artifacts"
+                 / "Browser Artifacts - Inventory.json").write_bytes(b"y" * 2048)
+                empty_output = temporary_path / "run-output-empty"
+                empty_output.mkdir()
+
+                started = (
+                    "2025-01-01T00:00:00+00:00",
+                    "2025-01-02T00:00:00+00:00",
+                    "2025-01-03T00:00:00+00:00",
+                    "2025-01-04T00:00:00+00:00",
+                )
+                run_rows = (
+                    ("run-success", "quick", "succeeded", shared_output, started[0]),
+                    ("run-partial", "standard", "partial", shared_output, started[1]),
+                    ("run-failed", "custom", "failed", other_output, started[2]),
+                    ("run-cancelled", "custom", "cancelled", empty_output, started[3]),
+                )
+                with database.connect() as connection:
+                    for run_id, profile, status, output_path, timestamp in run_rows:
+                        connection.execute(
+                            """INSERT INTO runs
+                               (run_id, case_id, profile, selected_json, scheduled_json,
+                                blocked_json, status, output_path, created_at, started_at)
+                               VALUES (?, ?, ?, '[]', '[]', '[]', ?, ?, ?, ?)""",
+                            (
+                                run_id,
+                                populated_case.case_id,
+                                profile,
+                                status,
+                                str(output_path),
+                                timestamp,
+                                timestamp,
+                            ),
+                        )
+                    connection.execute(
+                        """INSERT INTO runs
+                           (run_id, case_id, profile, selected_json, scheduled_json,
+                            blocked_json, status, output_path, created_at, started_at)
+                           VALUES ('run-completed', ?, 'standard', '[]', '[]', '[]',
+                                   'completed', ?, ?, ?)""",
+                        (
+                            completed_case.case_id,
+                            str(empty_output),
+                            started[0],
+                            started[0],
+                        ),
+                    )
+
+                window.refresh_cases()
+                populated_row = next(
+                    row
+                    for row in range(window.case_table.rowCount())
+                    if window.case_table.item(row, 0).data(Qt.ItemDataRole.UserRole)
+                    == populated_case.case_id
+                )
+                window.case_table.selectRow(populated_row)
+                window._update_case_buttons()
+                visible_cards = {
+                    title.text(): value.text()
+                    for title, _icon, value, tile in window.case_record_details.fields
+                    if not tile.isHidden()
+                }
+                self.assertEqual(
+                    list(visible_cards),
+                    [
+                        "Total Acquisitions",
+                        "Successful Acquisitions",
+                        "Partial Acquisitions",
+                        "Failed Acquisitions",
+                        "Acquisition Profiles Used",
+                        "Latest Acquisition",
+                        "Latest Acquisition Outcome",
+                        "Distinct Artifacts Collected",
+                        "Total Recorded Evidence Size",
+                    ],
+                )
+                self.assertEqual(visible_cards["Total Acquisitions"], "4")
+                self.assertEqual(visible_cards["Successful Acquisitions"], "1")
+                self.assertEqual(visible_cards["Partial Acquisitions"], "1")
+                self.assertEqual(visible_cards["Failed Acquisitions"], "1")
+                self.assertEqual(
+                    visible_cards["Acquisition Profiles Used"],
+                    "Quick, Standard, Custom",
+                )
+                self.assertIn("2025-01-04 00:00:00", visible_cards["Latest Acquisition"])
+                self.assertEqual(visible_cards["Latest Acquisition Outcome"], "Cancelled")
+                self.assertEqual(visible_cards["Distinct Artifacts Collected"], "2")
+                self.assertEqual(visible_cards["Total Recorded Evidence Size"], "3.1 KB")
+                populated_tiles = [
+                    tile
+                    for _, _, _, tile in window.case_record_details.fields
+                    if not tile.isHidden()
+                ]
+                self.assertEqual(len(populated_tiles), 9)
+                window.case_record_details.layout().activate()
+                self.application.processEvents()
+                self.assertTrue(all(
+                    72 <= tile.height() <= 110
+                    for tile in populated_tiles
+                ))
+                self.assertLessEqual(window.case_record_details.height(), 260)
+                window.resize(1400, 900)
+                self.application.processEvents()
+                self.assertTrue(all(
+                    72 <= tile.height() <= 110
+                    for tile in populated_tiles
+                ))
+
+                empty_row = next(
+                    row
+                    for row in range(window.case_table.rowCount())
+                    if window.case_table.item(row, 0).data(Qt.ItemDataRole.UserRole)
+                    == empty_case.case_id
+                )
+                window.case_table.selectRow(empty_row)
+                window._update_case_buttons()
+                empty_cards = {
+                    title.text(): value.text()
+                    for title, _icon, value, tile in window.case_record_details.fields
+                    if not tile.isHidden()
+                }
+                self.assertEqual(empty_cards, {"Total Acquisitions": "0"})
+                window.case_record_details.updateGeometry()
+                window.case_record_details.layout().activate()
+                self.application.processEvents()
+                visible_tiles = [
+                    tile
+                    for _, _, _, tile in window.case_record_details.fields
+                    if not tile.isHidden()
+                ]
+                self.assertEqual(len(visible_tiles), 1)
+                self.assertLessEqual(visible_tiles[0].height(), 110)
+                self.assertGreaterEqual(visible_tiles[0].height(), 72)
+                self.assertLessEqual(window.case_record_details.height(), 180)
+
+                completed_row = next(
+                    row
+                    for row in range(window.case_table.rowCount())
+                    if window.case_table.item(row, 0).data(Qt.ItemDataRole.UserRole)
+                    == completed_case.case_id
+                )
+                window.case_table.selectRow(completed_row)
+                window._update_case_buttons()
+                completed_cards = {
+                    title.text(): value.text()
+                    for title, _icon, value, tile in window.case_record_details.fields
+                    if not tile.isHidden()
+                }
+                self.assertEqual(
+                    completed_cards["Latest Acquisition Outcome"],
+                    "Successful",
+                )
+                self.assertNotIn("Partial Acquisitions", completed_cards)
+                self.assertNotIn("Failed Acquisitions", completed_cards)
+                self.assertNotIn("Distinct Artifacts Collected", completed_cards)
+                self.assertNotIn("Total Recorded Evidence Size", completed_cards)
+            finally:
+                window.close()
+
+    def test_expandable_text_grid_toggles_rows_by_stable_identity(self) -> None:
+        app = self.application
+        table = ExpandableTextGrid(
+            ["Record", "Details"],
+            [1, 3],
+            "tableExpandableTextTest",
+            expandable_column=1,
+            minimum_widths={0: 80, 1: 170},
+        )
+        table.resize(430, 260)
+        table.setRowCount(3)
+        full_text = (
+            "A complete forensic event description that is intentionally long "
+            "enough to wrap over several lines and test independent row expansion."
+        )
+        records = (
+            ("RUN-B", full_text),
+            ("RUN-A", "Short text"),
+            ("RUN-C", full_text + " Additional text for a second expanded record."),
+        )
+        for row, (identity, text) in enumerate(records):
+            table.setItem(row, 0, QTableWidgetItem(identity))
+            item = QTableWidgetItem(text)
+            item.setData(Qt.ItemDataRole.UserRole, identity)
+            table.setItem(row, 1, item)
+            table.set_full_text(row, 1, text)
+        table.show()
+        app.processEvents()
+        table.setColumnWidth(1, 180)
+        app.processEvents()
+        double_clicks = QSignalSpy(table.itemDoubleClicked)
+
+        short_index = table.model().index(1, 1)
+        self.assertFalse(
+            table.expandable_delegate.has_more(
+                short_index,
+                table.visualRect(short_index),
+            )
+        )
+
+        first_index = table.model().index(0, 1)
+        first_link = table.expandable_delegate.link_rect(
+            table.visualRect(first_index),
+            first_index,
+        )
+        self.assertTrue(first_link.isValid())
+        initial_height = table.rowHeight(0)
+        QTest.mouseClick(
+            table.viewport(),
+            Qt.MouseButton.LeftButton,
+            pos=first_link.center(),
+        )
+        app.processEvents()
+        self.assertIn("RUN-B", table.expandable_delegate.expanded_ids)
+        self.assertGreater(table.rowHeight(0), initial_height)
+        self.assertEqual(table.expandable_delegate.full_text(first_index), full_text)
+        self.assertGreaterEqual(
+            table.visualRect(table.model().index(1, 1)).top(),
+            table.visualRect(first_index).bottom(),
+        )
+
+        second_index = table.model().index(2, 1)
+        second_link = table.expandable_delegate.link_rect(
+            table.visualRect(second_index),
+            second_index,
+        )
+        QTest.mouseClick(
+            table.viewport(),
+            Qt.MouseButton.LeftButton,
+            pos=second_link.center(),
+        )
+        app.processEvents()
+        self.assertEqual(
+            table.expandable_delegate.expanded_ids,
+            {"RUN-B", "RUN-C"},
+        )
+
+        table.sortItems(0, Qt.SortOrder.AscendingOrder)
+        app.processEvents()
+        table.refresh_expanded_rows()
+        self.assertEqual(
+            table.expandable_delegate.expanded_ids,
+            {"RUN-B", "RUN-C"},
+        )
+        expanded_height = table.rowHeight(1)
+        table.setColumnWidth(1, 140)
+        app.processEvents()
+        self.assertGreater(table.rowHeight(1), expanded_height)
+
+        run_b_row = next(
+            row
+            for row in range(table.rowCount())
+            if table.item(row, 0).text() == "RUN-B"
+        )
+        run_b_index = table.model().index(run_b_row, 1)
+        less_link = table.expandable_delegate.link_rect(
+            table.visualRect(run_b_index),
+            run_b_index,
+        )
+        QTest.mouseClick(
+            table.viewport(),
+            Qt.MouseButton.LeftButton,
+            pos=less_link.center(),
+        )
+        app.processEvents()
+        self.assertNotIn("RUN-B", table.expandable_delegate.expanded_ids)
+        self.assertIn("RUN-C", table.expandable_delegate.expanded_ids)
+        run_c_row = next(
+            row
+            for row in range(table.rowCount())
+            if table.item(row, 0).text() == "RUN-C"
+        )
+        run_c_index = table.model().index(run_c_row, 1)
+        run_c_link = table.expandable_delegate.link_rect(
+            table.visualRect(run_c_index),
+            run_c_index,
+        )
+        QTest.mouseDClick(
+            table.viewport(),
+            Qt.MouseButton.LeftButton,
+            pos=run_c_link.center(),
+        )
+        app.processEvents()
+        self.assertEqual(double_clicks.count(), 0)
+        table.close()
+
+    def test_history_outcomes_expand_in_place_and_survive_refresh(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            storage_parent = temporary_path / "cases"
+            storage_parent.mkdir()
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            case_service = CaseService(database, audit)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                case_service,
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                case = case_service.create(
+                    "History expansion fixture",
+                    "CASE-HISTORY",
+                    "GUI test",
+                    "",
+                    storage_parent,
+                )
+                run_id = "history-expansion-fixture-run"
+                output_path = temporary_path / "history-output"
+                output_path.mkdir()
+                timestamp = "2025-01-01T00:00:00+00:00"
+                statuses = (
+                    ["succeeded"] * 31
+                    + ["partial"] * 8
+                    + ["failed"] * 7
+                    + ["preflight_blocked"]
+                    + ["cancelled"] * 2
+                    + ["queued"]
+                )
+                with database.connect() as connection:
+                    connection.execute(
+                        """INSERT INTO runs
+                           (run_id, case_id, profile, selected_json, scheduled_json,
+                            blocked_json, status, output_path, created_at, started_at)
+                           VALUES (?, ?, 'quick', '[]', '[]', '[]', 'cancelled', ?, ?, ?)""",
+                        (run_id, case.case_id, str(output_path), timestamp, timestamp),
+                    )
+                    for sequence, status in enumerate(statuses):
+                        artifact = registry.artifacts[sequence]
+                        connection.execute(
+                            """INSERT INTO run_jobs
+                               (run_id, artifact_id, artifact_name, sequence, status)
+                               VALUES (?, ?, ?, ?, ?)""",
+                            (run_id, artifact.artifact_id, artifact.name, sequence, status),
+                        )
+
+                window.stack.setCurrentWidget(window.pages["history"])
+                window.resize(1250, 900)
+                window.show()
+                self.application.processEvents()
+                window.refresh_history()
+                window.history_table.setColumnWidth(5, 245)
+                self.application.processEvents()
+
+                self.assertEqual(window.history_table.rowCount(), 1)
+                self.assertGreater(window.history_table.height(), 450)
+                self.assertGreater(window.history_table.maximumHeight(), 300)
+                self.assertFalse(hasattr(window, "history_record_details"))
+                outcomes_index = window.history_table.model().index(0, 5)
+                full_outcomes = window.history_table.item(0, 5).text()
+                self.assertEqual(
+                    full_outcomes,
+                    "31 successful · 8 partial · 7 failed · 1 blocked · 2 cancelled · 1 skipped",
+                )
+                outcomes_link = window.history_table.expandable_delegate.link_rect(
+                    window.history_table.visualRect(outcomes_index),
+                    outcomes_index,
+                )
+                self.assertTrue(outcomes_link.isValid())
+                original_height = window.history_table.rowHeight(0)
+                QTest.mouseClick(
+                    window.history_table.viewport(),
+                    Qt.MouseButton.LeftButton,
+                    pos=outcomes_link.center(),
+                )
+                self.application.processEvents()
+                self.assertIn(
+                    run_id,
+                    window.history_table.expandable_delegate.expanded_ids,
+                )
+                self.assertGreater(window.history_table.rowHeight(0), original_height)
+                self.assertEqual(window._selected_history_run_id(), run_id)
+                self.assertEqual(
+                    window.history_table.expandable_delegate.full_text(
+                        window.history_table.model().index(0, 5)
+                    ),
+                    full_outcomes,
+                )
+
+                window.history_search.setText("History expansion fixture")
+                QTest.qWait(220)
+                self.assertIn(
+                    run_id,
+                    window.history_table.expandable_delegate.expanded_ids,
+                )
+                self.assertGreater(window.history_table.rowHeight(0), original_height)
+
+                outcomes_index = window.history_table.model().index(0, 5)
+                less_link = window.history_table.expandable_delegate.link_rect(
+                    window.history_table.visualRect(outcomes_index),
+                    outcomes_index,
+                )
+                QTest.mouseClick(
+                    window.history_table.viewport(),
+                    Qt.MouseButton.LeftButton,
+                    pos=less_link.center(),
+                )
+                self.application.processEvents()
+                self.assertNotIn(
+                    run_id,
+                    window.history_table.expandable_delegate.expanded_ids,
+                )
+                self.assertEqual(window.history_table.rowHeight(0), original_height)
+
+                window.resize(900, 900)
+                self.application.processEvents()
+                window.history_table.setRowCount(61)
+                for row in range(61):
+                    for column in range(window.history_table.columnCount()):
+                        window.history_table.setItem(
+                            row,
+                            column,
+                            QTableWidgetItem(
+                                "Prerequisites Collected"
+                                if row == 60 and column == 2
+                                else "Successful"
+                                if column == 2
+                                else f"record-{row}"
+                            ),
+                        )
+                window.history_table.fit()
+                required_status_width = (
+                    window.history_table.fontMetrics().horizontalAdvance(
+                        "Prerequisites Collected"
+                    )
+                    + 36
+                )
+                self.assertGreaterEqual(
+                    window.history_table.columnWidth(2),
+                    required_status_width,
+                )
+                self.assertGreater(
+                    window.history_table.horizontalScrollBar().maximum(),
+                    0,
+                )
+                window.history_table.horizontalScrollBar().setValue(
+                    window.history_table.horizontalScrollBar().maximum()
+                )
+                self.assertEqual(
+                    window.history_table.horizontalScrollBar().value(),
+                    window.history_table.horizontalScrollBar().maximum(),
+                )
+            finally:
+                window.close()
+
+    def test_output_groups_expand_search_and_use_decimal_sizes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            app_data = temporary_path / "local" / "CustosForensicSuite"
+            app_data.mkdir(parents=True)
+
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(app_data / "metadata.sqlite3")
+            audit = AuditService(database)
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                PreferenceService(database),
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            try:
+                window.stack.setCurrentWidget(window.pages["outputs"])
+                window.resize(1366, 768)
+                window.show()
+                self.application.processEvents()
+                run_path = temporary_path / "acquisitions" / "RUN-fixture-run"
+                report_folder = run_path / "A02 - Running Processes"
+                report_folder.mkdir(parents=True)
+                report = report_folder / "processes_inventory.json"
+                report.write_text("{}", encoding="utf-8")
+                missing_report = report_folder / "missing_unrelated.json"
+                evidence_directory = report_folder / "Nested Evidence Ω"
+                evidence_directory.mkdir()
+                nested_report = evidence_directory / "nested_inventory.json"
+                nested_report.write_text("{}", encoding="utf-8")
+                ram_folder = run_path / "A01 - RAM"
+                ram_folder.mkdir()
+                ram_image = ram_folder / "RAM Image.raw"
+                ram_image.write_bytes(b"")
+                registry_folder = run_path / "A08 - Registry Hives"
+                event_folder = run_path / "A09 - Windows Event Logs"
+                defender_folder = run_path / "A26 - Windows Defender Logs"
+                registry_folder.mkdir(parents=True)
+                event_folder.mkdir(parents=True)
+                defender_folder.mkdir(parents=True)
+                registry_report = registry_folder / "A08_registry_hives_manifest.json"
+                event_report = event_folder / "A09_windows_event_logs_exports.json"
+                defender_report = defender_folder / "Windows Defender Logs.json"
+                registry_report.write_text("{}", encoding="utf-8")
+                event_report.write_text("{}", encoding="utf-8")
+                defender_report.write_text("{}", encoding="utf-8")
+                now = datetime.now(timezone.utc).isoformat()
+                with database.transaction() as connection:
+                    connection.execute(
+                        """INSERT INTO cases
+                           (case_id, name, reference, examiner, description, status,
+                            storage_path, created_at, updated_at)
+                           VALUES (?, ?, ?, ?, '', 'open', ?, ?, ?)""",
+                        (
+                            "fixture-case",
+                            "Fixture case",
+                            "FIXTURE",
+                            "Examiner",
+                            str(temporary_path / "cases"),
+                            now,
+                            now,
+                        ),
+                    )
+                    connection.execute(
+                        """INSERT INTO runs
+                           (run_id, case_id, profile, selected_json, scheduled_json,
+                            blocked_json, status, output_path, created_at, started_at)
+                           VALUES (?, ?, 'Standard', '[]', '[]', '[]', 'succeeded', ?, ?, ?)""",
+                        (
+                            "fixture-run",
+                            "fixture-case",
+                            str(run_path),
+                            now,
+                            now,
+                        ),
+                    )
+                window.output_case_combo.blockSignals(True)
+                window.output_run_combo.blockSignals(True)
+                window.output_case_combo.clear()
+                window.output_case_combo.addItem("Fixture case", "fixture-case")
+                window.output_run_combo.clear()
+                window.output_run_combo.addItem("Fixture run", "fixture-run")
+                window.output_case_combo.blockSignals(False)
+                window.output_run_combo.blockSignals(False)
+                window._selected_run_path = lambda: run_path
+                window._listing_key = ("fixture-case", "fixture-run")
+                window._listing_summary = "Run status: Succeeded."
+                window._outputs_ready(
+                    [
+                        OutputFile(
+                            ram_image,
+                            0,
+                            0,
+                            artifact_id="A01",
+                            artifact_name="RAM",
+                            status="available",
+                            acquisition_status="succeeded",
+                        ),
+                        OutputFile(
+                            report,
+                            27000,
+                            0,
+                            artifact_id="A02",
+                            artifact_name="Running Processes",
+                            status="available",
+                            acquisition_status="succeeded",
+                        ),
+                        OutputFile(
+                            missing_report,
+                            0,
+                            0,
+                            artifact_id="A02",
+                            artifact_name="Running Processes",
+                            status="unavailable",
+                            acquisition_status="succeeded",
+                            error_text="Recorded output file is missing.",
+                        ),
+                        OutputFile(
+                            evidence_directory,
+                            0,
+                            0,
+                            artifact_id="A02",
+                            artifact_name="Running Processes",
+                            status="available",
+                            is_directory=True,
+                        ),
+                        OutputFile(
+                            nested_report,
+                            2,
+                            0,
+                            artifact_id="A02",
+                            artifact_name="Running Processes",
+                            status="available",
+                            acquisition_status="succeeded",
+                        ),
+                        OutputFile(
+                            registry_report.resolve(),
+                            2,
+                            0,
+                            artifact_id="A08",
+                            artifact_name="Registry Hives",
+                            display_label=(
+                                "A08 · Registry Hives — Registry Hives - Manifest.json"
+                            ),
+                            acquisition_status="succeeded",
+                        ),
+                        OutputFile(
+                            event_report.resolve(),
+                            2,
+                            0,
+                            artifact_id="A09",
+                            artifact_name="Windows Event Logs",
+                            display_label=(
+                                "A09 · Windows Event Logs — Windows Event Logs - Exports.json"
+                            ),
+                            acquisition_status="succeeded",
+                        ),
+                        OutputFile(
+                            defender_report.resolve(),
+                            2,
+                            0,
+                            artifact_id="A26",
+                            artifact_name="Windows Defender Logs",
+                            acquisition_status="succeeded",
+                        ),
+                    ],
+                    "",
+                )
+                self.application.processEvents()
+
+                groups = {
+                    window.output_table.topLevelItem(index).text(0):
+                    window.output_table.topLevelItem(index)
+                    for index in range(window.output_table.topLevelItemCount())
+                }
+                self.assertEqual(
+                    set(groups),
+                    {"A01", "A02", "A08", "A09", "A26"},
+                )
+                self.assertEqual(window.output_table.topLevelItemCount(), 5)
+                self.assertGreater(window.output_table.height(), 300)
+                self.assertGreater(
+                    window.output_table.height(),
+                    window.output_record_details.height(),
+                )
+                self.assertGreaterEqual(
+                    window.output_table.height()
+                    / (
+                        window.output_table.height()
+                        + window.output_record_details.height()
+                    ),
+                    0.65,
+                )
+                for artifact_id, display_name, original_name in (
+                    ("A08", "Registry Hives - Manifest.json", registry_report.name),
+                    ("A09", "Windows Event Logs - Exports.json", event_report.name),
+                ):
+                    window._populate_output_children(groups[artifact_id])
+                    child = groups[artifact_id].child(0)
+                    self.assertEqual(child.text(1), display_name)
+                    self.assertIn(f"File: {original_name}", child.toolTip(1))
+
+                parent = groups["A02"]
+                self.assertEqual(parent.text(0), "A02")
+                self.assertEqual(
+                    parent.text(3),
+                    "27.0 KB",
+                    f"A02 entries: "
+                    f"{[(item.path.name, item.size, item.status) for item in window._output_groups[('fixture-run', 'A02')]]}",
+                )
+                self.assertNotIn("incomplete", parent.text(3).casefold())
+                self.assertIn("Known size subtotal: 27.0 KB", parent.toolTip(3))
+                self.assertIn("unavailable for 2 recorded entries", parent.toolTip(3))
+                self.assertFalse(parent.isExpanded())
+                self.assertFalse(parent.icon(0).isNull())
+                window._output_item_clicked(parent, 0)
+                self.assertTrue(parent.isExpanded())
+                report_child = next(
+                    parent.child(index)
+                    for index in range(parent.childCount())
+                    if parent.child(index).text(1) == report.name
+                )
+                self.assertEqual(
+                    window.output_table.sizeHintForRow(
+                        window.output_table.indexOfTopLevelItem(parent)
+                    ),
+                    window.output_table.parent_row_height,
+                )
+                self.assertEqual(
+                    report_child.sizeHint(0).height(),
+                    window.output_table.child_row_height,
+                )
+                window.output_table.setCurrentItem(report_child)
+                window._show_output_details()
+                evidence_buttons = {
+                    button.objectName(): button
+                    for button in window.output_record_details.findChildren(QPushButton)
+                    if button.objectName()
+                    in {"btnOpenEvidenceFolder", "btnCopyEvidencePath"}
+                }
+                self.assertEqual(
+                    set(evidence_buttons),
+                    {"btnOpenEvidenceFolder", "btnCopyEvidencePath"},
+                )
+                self.assertEqual(
+                    len(
+                        [
+                            button
+                            for button in window.output_record_details.findChildren(
+                                QPushButton
+                            )
+                            if button.objectName().startswith(
+                                ("btnOpenEvidence", "btnCopyEvidence")
+                            )
+                        ]
+                    ),
+                    2,
+                )
+                open_button = evidence_buttons["btnOpenEvidenceFolder"]
+                copy_button = evidence_buttons["btnCopyEvidencePath"]
+                self.assertEqual(open_button.text(), "Open folder")
+                self.assertEqual(copy_button.text(), "Copy path")
+                self.assertTrue(
+                    open_button.isEnabled(),
+                    f"recorded evidence path was not resolved: "
+                    f"{window.output_record_details._evidence_location_path}",
+                )
+                self.application.processEvents()
+                self.assertEqual(open_button.height(), copy_button.height())
+                self.assertEqual(open_button.width(), copy_button.width())
+                self.assertEqual(open_button.y(), copy_button.y())
+                evidence_value = next(
+                    value
+                    for title, _mark, value, _tile in window.output_record_details.fields
+                    if title.text() == "Evidence Location"
+                )
+                self.assertEqual(evidence_value.text(), "")
+                self.assertEqual(evidence_value.toolTip(), "")
+                evidence_action_spy = QSignalSpy(
+                    window.output_record_details.evidencePathAction
+                )
+                clicked_spy = QSignalSpy(open_button.clicked)
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_url, patch(
+                    "GUI.ui.main_window.QProcess.startDetached",
+                ) as start_explorer:
+                    open_button.click()
+                self.assertEqual(
+                    clicked_spy.count(),
+                    1,
+                    f"evidence button did not click; enabled={open_button.isEnabled()}, "
+                    f"visible={open_button.isVisible()}",
+                )
+                self.assertEqual(
+                    evidence_action_spy.count(),
+                    1,
+                    f"evidence path action was not emitted; "
+                    f"path={window.output_record_details._evidence_location_path!r}",
+                )
+                self.assertEqual(open_url.call_count, 1)
+                self.assertEqual(
+                    Path(open_url.call_args.args[0].toLocalFile()),
+                    report_folder.resolve(),
+                )
+                start_explorer.assert_not_called()
+                copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(report.resolve()),
+                )
+                self.assertEqual(copy_button.text(), "Copied")
+                copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(report.resolve()),
+                )
+                self.assertEqual(copy_button.text(), "Copied")
+                window.output_table.setCurrentItem(parent)
+                window._show_output_details()
+                parent_open_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnOpenEvidenceFolder",
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_directory:
+                    parent_open_button.click()
+                self.assertEqual(
+                    Path(open_directory.call_args.args[0].toLocalFile()),
+                    report_folder.resolve(),
+                )
+                parent_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                self.assertEqual(parent_copy_button.text(), "Copy path")
+                parent_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(report_folder.resolve()),
+                )
+                self.assertEqual(parent_copy_button.text(), "Copied")
+                registry_parent = groups["A08"]
+                registry_child = registry_parent.child(0)
+                window.output_table.setCurrentItem(registry_child)
+                window._show_output_details()
+                registry_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                registry_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(registry_report.resolve()),
+                )
+                registry_open_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnOpenEvidenceFolder",
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_registry_folder:
+                    registry_open_button.click()
+                self.assertEqual(
+                    Path(open_registry_folder.call_args.args[0].toLocalFile()),
+                    registry_folder.resolve(),
+                )
+                window._populate_output_children(groups["A01"])
+                window._populate_output_children(groups["A26"])
+                event_child = groups["A09"].child(0)
+                window.output_table.setCurrentItem(event_child)
+                window._show_output_details()
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_event_folder:
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).click()
+                self.assertEqual(
+                    Path(open_event_folder.call_args.args[0].toLocalFile()),
+                    event_folder.resolve(),
+                )
+                ram_child = groups["A01"].child(0)
+                window.output_table.setCurrentItem(ram_child)
+                window._show_output_details()
+                ram_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                ram_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(ram_image.resolve()),
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_ram_folder:
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).click()
+                self.assertEqual(
+                    Path(open_ram_folder.call_args.args[0].toLocalFile()),
+                    ram_folder.resolve(),
+                )
+                defender_child = groups["A26"].child(0)
+                window.output_table.setCurrentItem(defender_child)
+                window._show_output_details()
+                defender_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                defender_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(defender_report.resolve()),
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_defender_folder:
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).click()
+                self.assertEqual(
+                    Path(open_defender_folder.call_args.args[0].toLocalFile()),
+                    defender_folder.resolve(),
+                )
+                missing_child = next(
+                    parent.child(index)
+                    for index in range(parent.childCount())
+                    if parent.child(index).text(1) == missing_report.name
+                )
+                window.output_table.setCurrentItem(missing_child)
+                window._show_output_details()
+                self.assertFalse(
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).isEnabled()
+                )
+                self.assertFalse(
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnCopyEvidencePath",
+                    ).isEnabled()
+                )
+                directory_child = next(
+                    parent.child(index)
+                    for index in range(parent.childCount())
+                    if parent.child(index).text(1) == evidence_directory.name
+                )
+                window.output_table.setCurrentItem(directory_child)
+                window._show_output_details()
+                directory_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                self.assertTrue(directory_copy_button.isEnabled())
+                directory_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(evidence_directory.resolve()),
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_selected_directory:
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).click()
+                self.assertEqual(
+                    Path(open_selected_directory.call_args.args[0].toLocalFile()),
+                    evidence_directory.resolve(),
+                )
+                self.assertEqual(
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnCopyEvidencePath",
+                    ).text(),
+                    "Copied",
+                )
+                nested_child = next(
+                    parent.child(index)
+                    for index in range(parent.childCount())
+                    if parent.child(index).text(1) == nested_report.name
+                )
+                window.output_table.setCurrentItem(nested_child)
+                window._show_output_details()
+                nested_copy_button = window.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                nested_copy_button.click()
+                self.assertEqual(
+                    self.application.clipboard().text(),
+                    str(nested_report.resolve()),
+                )
+                with patch(
+                    "GUI.ui.main_window.QDesktopServices.openUrl",
+                    return_value=True,
+                ) as open_nested_folder:
+                    window.output_record_details.findChild(
+                        QPushButton,
+                        "btnOpenEvidenceFolder",
+                    ).click()
+                self.assertEqual(
+                    Path(open_nested_folder.call_args.args[0].toLocalFile()),
+                    evidence_directory.resolve(),
+                )
+                window.output_search.setText("processes_inventory")
+                QTest.qWait(220)
+                parent = window.output_table.topLevelItem(0)
+                self.assertEqual(window.output_table.topLevelItemCount(), 1)
+                self.assertTrue(parent.isExpanded())
+                self.assertEqual(parent.child(0).text(1), report.name)
+            finally:
+                window.close()
+                self.application.processEvents()
+                self.assertGreater(window.audit_table.height(), 450)
+                window.deleteLater()
+                self.application.sendPostedEvents(
+                    None,
+                    QEvent.Type.DeferredDelete,
+                )
+
 
     def test_monitor_reports_failed_run_and_reason(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -2041,17 +4055,27 @@ class MainWindowSmokeTests(unittest.TestCase):
             audit = AuditService(database)
             preferences = PreferenceService(database)
             preferences.set("storage_parent", str(storage_parent))
-            window = MainWindow(
-                PROJECT_ROOT,
-                database,
-                registry,
-                CaseService(database, audit),
-                audit,
-                preferences,
-                AcquisitionService(database, audit, registry),
-                OutputDiscoveryService(database, registry),
-                ReadinessService(PROJECT_ROOT, registry),
-            )
+            case_service = CaseService(database, audit)
+            acquisition = AcquisitionService(database, audit, registry)
+            output_discovery = OutputDiscoveryService(database, registry)
+            readiness = ReadinessService(PROJECT_ROOT, registry)
+
+            def create_window() -> MainWindow:
+                created = MainWindow(
+                    PROJECT_ROOT,
+                    database,
+                    registry,
+                    case_service,
+                    audit,
+                    preferences,
+                    acquisition,
+                    output_discovery,
+                    readiness,
+                )
+                created._resource_timer.stop()
+                return created
+
+            window = create_window()
             try:
                 case = window.case_service.create(
                     "Failure fixture",
@@ -2089,48 +4113,116 @@ class MainWindowSmokeTests(unittest.TestCase):
                 )
                 run_store.finish_run(layout.run_id, run_path, "failed", summary)
 
-                window.resize(1366, 768)
-                window.show()
-                window.navigate("monitor")
-                window.refresh_monitor(layout.run_id)
-                self.application.processEvents()
-                self.assertIn("Acquisition finished with failures", window.monitor_status.text())
-                self.assertIn("1 selected artifact(s) blocked before execution", window.monitor_status.text())
-                self.assertNotIn("Traceback", window.monitor_status.text())
-                self.assertEqual(window.monitor_status.toolTip(), summary)
-                self.assertEqual(
-                    window.monitor_scroll.horizontalScrollBarPolicy(),
-                    Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+                window.close()
+                resolutions = (
+                    (1366, 768, True),
+                    (1600, 900, True),
+                    (1920, 1080, False),
                 )
-                self.assertLessEqual(
-                    window.monitor_scroll.widget().width(),
-                    window.monitor_scroll.viewport().width(),
-                )
-                self.assertEqual(window.monitor_scroll.horizontalScrollBar().maximum(), 0)
-                self.assertEqual(window.monitor_scroll.verticalScrollBar().maximum(), 0)
-                stable_geometry = (
-                    window.monitor_content.height(),
-                    window.monitor_metrics["queued"].height(),
-                    window.monitor_charts["cpu"].height(),
-                    window.monitor_table.height(),
-                    window.run_timeline.height(),
-                    window.cancel_current_button.y(),
-                )
-                window.monitor_table.setRowCount(50)
-                self.application.processEvents()
-                self.assertEqual(
-                    stable_geometry,
-                    (
-                        window.monitor_content.height(),
-                        window.monitor_metrics["queued"].height(),
-                        window.monitor_charts["cpu"].height(),
-                        window.monitor_table.height(),
-                        window.run_timeline.height(),
-                        window.cancel_current_button.y(),
-                    ),
-                )
-                window.refresh_monitor(layout.run_id)
-                self.application.processEvents()
+                for index, (width, height, vertical_scroll_expected) in enumerate(
+                    resolutions
+                ):
+                    window = create_window()
+                    window._set_active_case(case)
+                    try:
+                        window.resize(width, height)
+                        window.show()
+                        window.navigate("monitor")
+                        window.refresh_monitor(layout.run_id)
+                        QTest.qWait(20)
+
+                        self.assertEqual((window.width(), window.height()), (width, height))
+                        self.assertIn(
+                            "Acquisition finished with failures",
+                            window.monitor_status.text(),
+                        )
+                        self.assertIn(
+                            "1 selected artifact(s) blocked before execution",
+                            window.monitor_status.text(),
+                        )
+                        self.assertNotIn("Traceback", window.monitor_status.text())
+                        self.assertEqual(window.monitor_status.toolTip(), summary)
+                        scroll = window.monitor_scroll
+                        self.assertEqual(
+                            scroll.horizontalScrollBarPolicy(),
+                            Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+                        )
+                        self.assertLessEqual(
+                            scroll.widget().width(),
+                            scroll.viewport().width(),
+                        )
+                        self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
+                        vertical = scroll.verticalScrollBar()
+                        if vertical_scroll_expected:
+                            self.assertGreater(vertical.maximum(), 0)
+                            for target in (
+                                window.monitor_status,
+                                window.monitor_current_detail,
+                                window.monitor_plots,
+                                window.monitor_table,
+                            ):
+                                scroll.ensureWidgetVisible(target)
+                                self.application.processEvents()
+                                target_top = target.mapTo(
+                                    scroll.viewport(), QPoint(0, 0)
+                                ).y()
+                                self.assertLess(target_top, scroll.viewport().height())
+                                self.assertGreater(
+                                    target_top + target.height(), 0
+                                )
+                            vertical.setValue(vertical.maximum())
+                            self.application.processEvents()
+                            content_bottom = scroll.widget().mapTo(
+                                scroll.viewport(),
+                                QPoint(0, scroll.widget().height()),
+                            ).y()
+                            self.assertLessEqual(
+                                content_bottom, scroll.viewport().height()
+                            )
+                        else:
+                            self.assertEqual(vertical.maximum(), 0)
+
+                        stable_geometry = (
+                            window.monitor_content.height(),
+                            window.monitor_metrics["queued"].height(),
+                            window.monitor_charts["cpu"].height(),
+                            window.monitor_table.height(),
+                            window.run_timeline.height(),
+                            window.cancel_current_button.y(),
+                        )
+                        window.monitor_table.setRowCount(50)
+                        self.application.processEvents()
+                        self.assertEqual(
+                            stable_geometry,
+                            (
+                                window.monitor_content.height(),
+                                window.monitor_metrics["queued"].height(),
+                                window.monitor_charts["cpu"].height(),
+                                window.monitor_table.height(),
+                                window.run_timeline.height(),
+                                window.cancel_current_button.y(),
+                            ),
+                        )
+                        window.refresh_monitor(layout.run_id)
+                        self.application.processEvents()
+                        self.assertEqual(
+                            window.monitor_scroll.horizontalScrollBar().maximum(),
+                            0,
+                        )
+                        if vertical_scroll_expected:
+                            self.assertGreater(
+                                window.monitor_scroll.verticalScrollBar().maximum(),
+                                0,
+                            )
+                        else:
+                            self.assertEqual(
+                                window.monitor_scroll.verticalScrollBar().maximum(),
+                                0,
+                            )
+                    finally:
+                        if index < len(resolutions) - 1:
+                            window.close()
+
                 self.assertEqual(window.monitor_metrics["failed"].value_label.text(), "1")
                 self.assertEqual(window.monitor_table.rowCount(), 2)
                 self.assertIn(reason, window.monitor_current_detail.text())
