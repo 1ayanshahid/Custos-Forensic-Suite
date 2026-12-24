@@ -92,7 +92,7 @@ GUI/
 | [ui/prerequisite_dialog.py](./ui/prerequisite_dialog.py) | Scrollable prerequisite review with a preflight-gated collection action. |
 | [ui/case_details_dialog.py](./ui/case_details_dialog.py) | Scrollable case/run details and safe open-folder/copy-path actions. |
 | [ui/help_dialogs.py](./ui/help_dialogs.py) | Searchable Use Guide and prerequisite-policy dialogs. |
-| [ui/design_tokens.py](./ui/design_tokens.py) | Light, Dark, and Graphite palettes. |
+| [ui/design_tokens.py](./ui/design_tokens.py) | Light, Dark, and Ember Glass palettes (with Graphite preference compatibility). |
 
 ## Startup and administrator access
 
@@ -167,11 +167,12 @@ New case folders use this general layout:
         ├── logs\
         └── acquisitions\
             └── RUN-<run id>\
-                ├── <Artifact Name>_Result\
+                ├── <Artifact ID> - <Artifact Name>\
+                │   └── <Artifact Name> - <Output Type>.json
                 └── run.json
 ```
 
-Historical case/run paths are retained; the browser reads the database-recorded path and does not reconstruct old locations from a current naming convention. Existing historical layouts are browsed in place. The run manifest records selected/scheduled work and outputs; SQLite records run and per-job status, path, logs, and error text. No historical evidence is moved, renamed, recreated, or deleted to make it appear available.
+New artifact result folders and application-generated JSON reports use the registered artifact name and readable separators. Physical run directories remain `RUN-<run id>`; the GUI presents a stable case/profile/UTC-start reference without replacing the internal run ID. Historical case/run paths, `_Result` folders, and legacy report filenames remain readable in place. The browser reads the database-recorded path and does not reconstruct old locations from a current naming convention. The run manifest records selected/scheduled work and outputs; SQLite records run and per-job status, path, logs, and error text. No historical evidence is moved, renamed, recreated, or deleted to make it appear available.
 
 Dashboard **Open Case** presents the stored case list, then a scrollable details dialog. The dialog separates the examiner entered in case metadata from actors recorded in application audit events and uses “Not recorded” where metadata is absent. **Open Case** activates a case only when its recorded output folder is available; **Open Output Folder**, **Copy Path**, and **Close** do not alter case records.
 
@@ -283,4 +284,3 @@ The recorded Quick-run relay incident and the unverified Scheduled Tasks WinErro
 The development reference is [protected_baseline.sha256](./protected_baseline.sha256). It contains SHA-256 entries for protected collector Python entry points and per-artifact `launch.bat` files. **Every path in the manifest is relative to the repository root**, not to `GUI/` or this README.
 
 The baseline helps reviewers notice source/launcher changes. It is not used by the running GUI, is not automatically checked at startup, and is not an evidence hash, case-integrity check, chain-of-custody record, or guarantee that collectors are correct. Preserve its bytes and report existing mismatches; do not regenerate entries to conceal them.
-
