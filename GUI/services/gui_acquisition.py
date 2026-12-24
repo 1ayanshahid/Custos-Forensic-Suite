@@ -33,7 +33,12 @@ from GUI.services.elevated_collector import (
     is_windows_administrator,
     request_cancellation,
 )
-from GUI.services.json_v2 import TOOL_VERSION, build_output_filename
+from GUI.services.json_v2 import (
+    TOOL_VERSION,
+    build_output_filename,
+    legacy_output_filename,
+)
+from GUI.ui.presentation import readable_run_references
 
 
 @dataclass(frozen=True)
@@ -211,8 +216,12 @@ def _inventory_output_file(artifact: Artifact, purpose: str) -> Path:
     )
 
 
+def artifact_result_folder_name(artifact: Artifact) -> str:
+    return sanitize_windows_component(f"{artifact.artifact_id} - {artifact.name}")
+
+
 def _artifact_destination(artifact: Artifact, run_path: Path) -> ArtifactDestination:
-    name = f"{sanitize_windows_component(artifact.name)}_Result"
+    name = artifact_result_folder_name(artifact)
     directory = run_path / name
     output = artifact.output
     interface = output.get("interface")
@@ -253,7 +262,7 @@ def build_run_layout(
     destinations: dict[str, ArtifactDestination] = {}
     for artifact_id in plan.scheduled_ids:
         artifact = registry.by_id[artifact_id]
-        component = f"{sanitize_windows_component(artifact.name)}_Result"
+        component = artifact_result_folder_name(artifact)
         folded = component.casefold()
         if folded in names:
             raise ServiceError(
@@ -271,12 +280,35 @@ def build_run_layout(
         run_id = reuse.run_id
         run_path = reuse.run_path
     else:
+        run_path = None
         for _ in range(10):
             run_id = uuid.uuid4().hex
-            run_path = case_root / "acquisitions" / f"RUN-{run_id}"
-            if not run_path.exists() and not run_path.is_symlink():
+            reference = readable_run_references(
+                [(case.reference, plan.profile, utc_now(), run_id)]
+            )[run_id]
+            component = (
+                f"RUN-{run_id}"
+                if reference == run_id
+                else sanitize_windows_component(reference)
+            )
+            candidate = case_root / "acquisitions" / component
+            if not candidate.exists() and not candidate.is_symlink():
+                run_path = candidate
+                break
+            for suffix_width in range(6, len(run_id) + 1):
+                suffix = run_id[-suffix_width:].upper()
+                suffixed_component = sanitize_windows_component(
+                    f"{component[: 120 - len(suffix) - 1]}-{suffix}"
+                )
+                candidate = case_root / "acquisitions" / suffixed_component
+                if not candidate.exists() and not candidate.is_symlink():
+                    run_path = candidate
+                    break
+            if run_path is not None:
                 break
         else:
+            raise ServiceError("Could not reserve a unique acquisition run directory.")
+        if run_path is None:
             raise ServiceError("Could not reserve a unique acquisition run directory.")
 
     prerequisite_destinations: dict[str, ArtifactDestination] = {}
@@ -286,9 +318,7 @@ def build_run_layout(
         artifact = registry.by_id.get(artifact_id)
         if artifact is None:
             raise ServiceError(f"Unknown prerequisite artifact: {artifact_id}")
-        component = sanitize_windows_component(
-            f"{artifact_id} {artifact.name}_Result"
-        )
+        component = sanitize_windows_component(f"{artifact_id} - {artifact.name}")
         if component.casefold() in prerequisite_names:
             raise ServiceError(f"Prerequisite result folder collision for {artifact_id}.")
         prerequisite_names.add(component.casefold())
@@ -369,8 +399,10 @@ class GuiCollectorAdapter:
         environment = os.environ.copy()
         for key in (
             "CUSTOS_RUN_ID",
+            "CUSTOS_ACQUISITION_RUN_REFERENCE",
             "CUSTOS_CASE_ID",
             "CUSTOS_CASE_REFERENCE",
+            "CUSTOS_CASE_ROOT",
             "CUSTOS_ACQUISITION_PROFILE",
             "CUSTOS_SOURCE_COMPUTER",
             "CUSTOS_TOOL_VERSION",
@@ -392,6 +424,15 @@ class GuiCollectorAdapter:
                 timezone.utc
             ).isoformat(timespec="microseconds").replace("+00:00", "Z"),
         }
+        for candidate in (destination.directory, *destination.directory.parents):
+            if candidate.parent.name.casefold() == "acquisitions":
+                environment_overrides[
+                    "CUSTOS_ACQUISITION_RUN_REFERENCE"
+                ] = candidate.name
+                environment_overrides["CUSTOS_CASE_ROOT"] = str(
+                    candidate.parent.parent.resolve()
+                )
+                break
         if run_id:
             environment_overrides["CUSTOS_RUN_ID"] = run_id
         if case_id:
@@ -694,7 +735,8 @@ class GuiCollectorAdapter:
                     raise json.JSONDecodeError("Expected ',' or '}'", "", 0)
 
         if (
-            header.get("schema_version") != "2.0"
+            header.get("schema_version") not in (None, "2.0")
+            or header.get("document_type") not in {"artifact_data", "integrity_report"}
             or not isinstance(header.get("collection"), dict)
         ):
             return None
@@ -728,7 +770,10 @@ class GuiCollectorAdapter:
             return None
         if not isinstance(value, dict):
             return None
-        if value.get("schema_version") == "2.0" and value.get("document_type") == "artifact_data":
+        if (
+            value.get("schema_version") in (None, "2.0")
+            and value.get("document_type") == "artifact_data"
+        ):
             data = value.get("data")
             collection = value.get("collection")
             diagnostics = value.get("diagnostics")
@@ -745,7 +790,10 @@ class GuiCollectorAdapter:
                     if isinstance(section, list):
                         summary[key] = section
             return summary
-        if value.get("schema_version") == "2.0" and value.get("document_type") == "integrity_report":
+        if (
+            value.get("schema_version") in (None, "2.0")
+            and value.get("document_type") == "integrity_report"
+        ):
             integrity = value.get("integrity")
             collection = value.get("collection")
             diagnostics = value.get("diagnostics")
@@ -913,7 +961,10 @@ class GuiCollectorAdapter:
                 continue
             if not isinstance(value, dict):
                 continue
-            if value.get("schema_version") == "2.0" and value.get("document_type") == "artifact_data":
+            if (
+                value.get("schema_version") in (None, "2.0")
+                and value.get("document_type") == "artifact_data"
+            ):
                 data = value.get("data")
                 diagnostics = value.get("diagnostics")
                 errors = data.get("collection_errors") if isinstance(data, dict) else None
@@ -1059,18 +1110,25 @@ class GuiCollectorAdapter:
 
     @classmethod
     def _a93_integrity_verified(cls, output_directory: Path) -> bool:
-        expected = build_output_filename(
-            "A93",
-            "Microsoft Defender Metadata",
-            "integrity",
-        ).casefold()
+        expected_names = {
+            build_output_filename(
+                "A93",
+                "Microsoft Defender Metadata",
+                "integrity",
+            ).casefold(),
+            legacy_output_filename(
+                "A93",
+                "Microsoft Defender Metadata",
+                "integrity",
+            ).casefold(),
+        }
         candidates = [
             path
             for path in output_directory.iterdir()
             if path.is_file()
             and not path.is_symlink()
             and (
-                path.name.casefold() == expected
+                path.name.casefold() in expected_names
                 or path.name.casefold().endswith("hash & timestamp report.json")
             )
         ]
@@ -1107,7 +1165,7 @@ class GuiCollectorAdapter:
                 break
             cursor = cursor.parent
         if image_path.is_symlink() or not resolved_image.is_relative_to(resolved_directory):
-            return "A01 collector-declared RAM image is outside RAM_Result or is a symbolic link."
+            return "A01 collector-declared RAM image is outside its result directory or is a symbolic link."
         if resolved_image.suffix.casefold() != ".raw":
             return f"A01 collector-declared RAM image has an unsupported format: {resolved_image.name}"
         if not resolved_image.is_file():
@@ -1186,6 +1244,11 @@ class GuiRunStore:
 
         logs_root = layout.case_root / "logs"
         acquisitions_root = layout.case_root / "acquisitions"
+        log_path = logs_root / f"{layout.run_path.name}.log"
+        if log_path.exists() or log_path.is_symlink():
+            raise ServiceError(
+                f"The acquisition log already exists and will not be overwritten: {log_path}"
+            )
         for path, label in ((logs_root, "Case logs"), (acquisitions_root, "Acquisitions")):
             self._reject_symlink(path, label)
             path.mkdir(exist_ok=True)
@@ -1229,6 +1292,7 @@ class GuiRunStore:
         run_metadata = {
             "schema_version": 1,
             "run_id": layout.run_id,
+            "run_reference": layout.run_path.name,
             "case_id": case.case_id,
             "profile": plan.profile,
             "status": "queued",
@@ -1274,7 +1338,6 @@ class GuiRunStore:
         with run_json.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(run_metadata, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
-        log_path = logs_root / f"RUN-{layout.run_id}.log"
         with log_path.open("x", encoding="utf-8", newline="\n"):
             pass
 
@@ -1731,6 +1794,20 @@ class GuiRunStore:
         metadata.update(values)
         self._write_manifest(run_path, metadata)
 
+    def record_prerequisite_publication(
+        self,
+        run_path: Path,
+        artifact_id: str,
+        publication: dict[str, Any],
+    ) -> None:
+        metadata = self._read_manifest(run_path)
+        publications = metadata.get("prerequisite_publications", {})
+        if not isinstance(publications, dict):
+            raise ServiceError("Run prerequisite publication metadata is malformed.")
+        publications[artifact_id] = publication
+        metadata["prerequisite_publications"] = publications
+        self._write_manifest(run_path, metadata)
+
     @staticmethod
     def _read_manifest(run_path: Path) -> dict[str, Any]:
         path = run_path / "run.json"
@@ -1765,7 +1842,18 @@ class GuiRunStore:
         try:
             metadata = GuiRunStore._read_manifest(run_path)
             case_root = Path(metadata["case_path"])
-            log_path = case_root / "logs" / f"RUN-{metadata['run_id']}.log"
+            run_reference = metadata.get("run_reference")
+            if run_reference is None:
+                log_name = f"RUN-{metadata['run_id']}.log"
+            elif (
+                not isinstance(run_reference, str)
+                or not run_reference
+                or Path(run_reference).name != run_reference
+            ):
+                raise ServiceError("The run log reference is invalid.")
+            else:
+                log_name = f"{run_reference}.log"
+            log_path = case_root / "logs" / log_name
             if log_path.is_symlink():
                 raise ServiceError(f"Run log cannot be a symbolic link: {log_path}")
             with log_path.open("a", encoding="utf-8", newline="\n") as handle:
