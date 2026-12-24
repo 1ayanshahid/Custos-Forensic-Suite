@@ -3,16 +3,19 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QPointF, Qt
+from PySide6.QtCore import QPointF, Qt, QTimer
 from PySide6.QtGui import QMouseEvent
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QDialogButtonBox,
     QLabel,
+    QLineEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -28,6 +31,7 @@ from GUI.services.core import (
 from GUI.services.outputs import OutputDiscoveryService
 from GUI.services.readiness import ReadinessService
 from GUI.ui.components import StatusBadge, NotificationToast
+from GUI.ui.inspection import FileInspection
 from GUI.ui.main_window import AcquisitionPlanDialog, MainWindow
 from GUI.ui.studio_pages import MonitorActivityResizeHandle, OutcomeDonut
 from GUI.ui.studio_widgets import button
@@ -42,6 +46,94 @@ class GuiFinalMinorCorrectionsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.app = QApplication.instance() or QApplication([])
+
+    def test_find_page_shortcut_is_ctrl_f_and_button_still_opens_palette(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_path = Path(temporary_directory)
+            storage = temporary_path / "storage"
+            storage.mkdir()
+            registry = ArtifactRegistry.load(REGISTRY_PATH)
+            database = Database(temporary_path / "metadata.sqlite3")
+            audit = AuditService(database)
+            preferences = PreferenceService(database)
+            preferences.set("storage_parent", str(storage))
+            window = MainWindow(
+                PROJECT_ROOT,
+                database,
+                registry,
+                CaseService(database, audit),
+                audit,
+                preferences,
+                AcquisitionService(database, audit, registry),
+                OutputDiscoveryService(database, registry),
+                ReadinessService(PROJECT_ROOT, registry),
+            )
+            window._resource_timer.stop()
+            window.show()
+            window.activateWindow()
+            window.setFocus()
+            self.app.processEvents()
+
+            try:
+                shortcut_sequences = [shortcut.key().toString() for shortcut in window._shortcuts]
+                self.assertEqual(shortcut_sequences.count("Ctrl+F"), 1)
+                self.assertNotIn("Ctrl+K", shortcut_sequences)
+                self.assertIn("Ctrl+F", window.command_button.text())
+                self.assertIn("Ctrl+F", window.command_button.toolTip())
+
+                def open_and_close_palette(trigger) -> list[str]:
+                    placeholders: list[str] = []
+
+                    def close_palette() -> None:
+                        dialog = self.app.activeModalWidget()
+                        if isinstance(dialog, QDialog):
+                            query = dialog.findChild(QLineEdit)
+                            if query is not None:
+                                placeholders.append(query.placeholderText())
+                            dialog.reject()
+
+                    QTimer.singleShot(0, close_palette)
+                    trigger()
+                    self.app.processEvents()
+                    return placeholders
+
+                self.assertEqual(
+                    open_and_close_palette(
+                        lambda: QTest.keyClick(
+                            window, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier
+                        )
+                    ),
+                    ["Type an action or page name"],
+                )
+                self.assertEqual(
+                    open_and_close_palette(
+                        lambda: QTest.keyClick(
+                            window, Qt.Key.Key_K, Qt.KeyboardModifier.ControlModifier
+                        )
+                    ),
+                    [],
+                )
+                self.assertEqual(
+                    open_and_close_palette(window.command_button.click),
+                    ["Type an action or page name"],
+                )
+
+                inspection = FileInspection(
+                    window,
+                    SimpleNamespace(path=temporary_path / "sample.txt"),
+                    "searchable file content",
+                )
+                inspection.show()
+                self.app.processEvents()
+                QTest.keyClick(
+                    inspection, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier
+                )
+                self.assertTrue(inspection.find.hasFocus())
+                inspection.close()
+            finally:
+                window.close()
+                window.deleteLater()
+                self.app.processEvents()
 
     def test_prerequisite_status_badge_has_complete_required_width(self) -> None:
         badge = StatusBadge("Prerequisite required", "warning")
@@ -87,13 +179,13 @@ class GuiFinalMinorCorrectionsTests(unittest.TestCase):
             "Synthetic review details",
             confirmation=False,
         )
-        dialog.offer_action("Start acquisition", "start")
+        dialog.offer_action("Start Acquisition", "start", hide_keep_plan=True)
 
         keep = dialog.button_box.button(QDialogButtonBox.StandardButton.Ok)
         start = next(
             candidate
             for candidate in dialog.button_box.buttons()
-            if candidate.text() == "Start acquisition"
+            if candidate.text() == "Start Acquisition"
         )
         back = next(
             candidate
@@ -101,9 +193,33 @@ class GuiFinalMinorCorrectionsTests(unittest.TestCase):
             if candidate.text() == "Back"
         )
         self.assertEqual(keep.property("buttonRole"), "secondary")
+        self.assertTrue(keep.isHidden())
         self.assertEqual(start.property("buttonRole"), "primary")
         self.assertEqual(back.property("buttonRole"), "secondary")
         self.assertTrue(start.isEnabled())
+        start.click()
+        self.assertEqual(dialog.requested_action, "start")
+        self.assertEqual(dialog.result(), QDialog.DialogCode.Accepted)
+        dialog.deleteLater()
+        parent.deleteLater()
+
+    def test_acquisition_confirmation_action_is_primary_and_tracks_action(self) -> None:
+        parent = QWidget()
+        dialog = AcquisitionPlanDialog(
+            parent,
+            "Acquisition plan",
+            "",
+            "Synthetic review details",
+            confirmation=True,
+            confirmation_action=("Start Acquisition", "start"),
+        )
+
+        start = dialog.button_box.button(QDialogButtonBox.StandardButton.Yes)
+        back = dialog.button_box.button(QDialogButtonBox.StandardButton.No)
+        self.assertEqual(start.text(), "Start Acquisition")
+        self.assertEqual(start.property("buttonRole"), "primary")
+        self.assertEqual(back.text(), "Back")
+        self.assertEqual(back.property("buttonRole"), "secondary")
         start.click()
         self.assertEqual(dialog.requested_action, "start")
         self.assertEqual(dialog.result(), QDialog.DialogCode.Accepted)
@@ -127,6 +243,8 @@ class GuiFinalMinorCorrectionsTests(unittest.TestCase):
 
         self.assertEqual(enabled_dialog.collect_button.property("buttonRole"), "primary")
         self.assertEqual(enabled_dialog.cancel_button.property("buttonRole"), "secondary")
+        self.assertEqual(enabled_dialog.collect_button.text(), "Start Prerequisite Collection")
+        self.assertEqual(enabled_dialog.cancel_button.text(), "Back")
         self.assertTrue(enabled_dialog.collect_button.isEnabled())
         self.assertFalse(disabled_dialog.collect_button.isEnabled())
         self.assertEqual(disabled_dialog.collect_button.property("buttonRole"), "primary")
