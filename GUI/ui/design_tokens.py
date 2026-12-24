@@ -58,7 +58,7 @@ class Palette:
 DARK = Palette(
     background="#101827",
     content_background="#101827",
-    sidebar="#101827",
+    sidebar="#192438",
     surface="#192438",
     raised="#233149",
     input_background="#233149",
@@ -279,6 +279,21 @@ def stylesheet(theme: str) -> str:
     bg, surf, fg = palette.background, palette.surface, palette.text
     edge, mut, soft = palette.border, palette.muted, palette.raised
     sel, blue = palette.navigation_selected, palette.navigation_text
+    light_scrollbars = theme == "light"
+    scrollbar_handle = "#8492A6" if light_scrollbars else edge
+    secondary_normal = "#E8F0FE" if light_scrollbars else soft
+    secondary_hover = "#DCE8FF" if light_scrollbars else sel
+    secondary_pressed = "#CBDDFF" if light_scrollbars else edge
+    secondary_text = "#245ADB" if light_scrollbars else fg
+    secondary_border = "#245ADB" if light_scrollbars else edge
+    dropdown_closed = "#E8F0FE" if light_scrollbars else soft
+    scrollbar_state_rules = ""
+    if light_scrollbars:
+        scrollbar_state_rules = """
+        QScrollBar::handle:vertical:hover,QScrollBar::handle:horizontal:hover {background:#64748B;}
+        QScrollBar::handle:vertical:pressed,QScrollBar::handle:horizontal:pressed {background:#475569;}
+        """
+    sel, blue = palette.navigation_selected, palette.navigation_text
     css=f"""
     QWidget {{font: 13px "Segoe UI"; color:{fg};}}
     QMainWindow,QScrollArea,QScrollArea>QWidget>QWidget,QFrame#body {{background:{bg};border:none}}
@@ -292,24 +307,25 @@ def stylesheet(theme: str) -> str:
     QLabel#tag {{background:{sel};color:{blue};border-radius:10px;padding:4px 9px;font-size:11px;font-weight:600}}
     QPushButton,QComboBox,QLineEdit,QTextEdit {{background:{surf};border:1px solid {edge};border-radius:9px;padding:7px 12px;min-height:18px}}
     QLineEdit,QTextEdit {{background:{soft};selection-background-color:#275ada}}
-    QComboBox {{padding-right:22px;}} 
+    QComboBox {{padding-right:22px;background:{dropdown_closed};}} 
     QPushButton {{font-weight:500}} QPushButton:disabled {{color:{mut};background:{soft}}}
     QPushButton[buttonRole="secondary"] {{
-        background:{soft};
-        color:{fg};
-        border:1px solid {edge};
+        background:{secondary_normal};
+        color:{secondary_text};
+        border:1px solid {secondary_border};
         border-radius:9px;
         padding:8px 15px;
         font-weight:600;
     }}
     QPushButton[buttonRole="secondary"]:hover {{
-        background:{sel};
-        color:{blue};
-        border:1px solid {blue};
+        background:{secondary_hover};
+        color:{secondary_text};
+        border:1px solid {secondary_border};
     }}
     QPushButton[buttonRole="secondary"]:pressed {{
-        background:{edge};
-        color:{fg};
+        background:{secondary_pressed};
+        color:{secondary_text};
+        border:1px solid {secondary_border};
     }}
     QPushButton[buttonRole="fold"] {{padding:0;border:0;background:transparent;border-radius:9px}}
     QPushButton[buttonRole="fold"]:hover,QPushButton[buttonRole="fold"]:focus {{background:{sel};border:1px solid {blue}}}
@@ -328,9 +344,13 @@ def stylesheet(theme: str) -> str:
     QTableWidget::item {{padding:0px 10px;border:0;border-bottom:1px solid {edge}}}
     QTableWidget::item:hover {{background:{soft}}} QHeaderView {{background:{soft};border:none}}
     QHeaderView::section {{background:{soft};color:{mut};border:0;padding:0 11px;font-size:12px;font-weight:600}}
+    QTreeWidget#tableOutputs {{background:{surf};border:0;outline:0;selection-background-color:{sel};selection-color:{fg}}}
+    QTreeWidget#tableOutputs::item {{padding:0px 10px;border:0;border-bottom:1px solid {edge}}}
+    QTreeWidget#tableOutputs::item:hover {{background:{soft}}}
+    QTreeWidget#tableOutputs QHeaderView::section {{background:{soft};color:{mut};border:0;padding:0 11px;font-size:12px;font-weight:600}}
     QMenu::item {{padding:7px 18px}} QProgressBar {{background:{edge};border:0;border-radius:5px;max-height:10px}}
     QProgressBar::chunk {{background:#3275ee;border-radius:5px}}
-    QScrollBar:vertical {{background:{bg};width:9px}} QScrollBar::handle:vertical {{background:{edge};min-height:30px;border-radius:4px}}
+    QScrollBar:vertical {{background:{bg};width:9px}} QScrollBar::handle:vertical {{background:{scrollbar_handle};min-height:30px;border-radius:4px}}
     QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {{height:0}}
     QLabel#verified,QLabel#review,QLabel#unchecked {{border-radius:9px;padding:4px 10px;font-weight:600}}
     QLabel#verified {{background:{'#173e36' if dark else '#e1f6ed'};color:{'#7ee7c2' if dark else '#086548'}}}
@@ -345,14 +365,14 @@ def stylesheet(theme: str) -> str:
     QMenu#themeChoiceMenu::indicator {{width:0;height:0}}
     QMenu#themeChoiceMenu::item:checked {{background:{sel};color:{blue};font-weight:600}}
     QMenu#themeChoiceMenu::item:checked:selected {{background:{sel};color:{blue};font-weight:600}}
-    QComboBox#comboGraphInterval {{padding:7px 30px 7px 12px;min-height:20px}}
+    QComboBox#comboGraphInterval {{background:{dropdown_closed};padding:7px 30px 7px 12px;min-height:20px}}
     QComboBox#comboGraphInterval::drop-down {{width:28px;border:0;background:transparent}}
     QComboBox#comboGraphInterval::down-arrow {{image:none;width:0;height:0}}
     QComboBox#comboGraphInterval QAbstractItemView {{background:{surf};color:{fg};border:1px solid {edge};border-radius:10px;padding:5px;outline:0;}}
     QComboBox#comboGraphInterval QAbstractItemView::item {{min-height:24px;padding:7px 10px;border-radius:7px;}}
     QComboBox#comboGraphInterval QAbstractItemView::item:hover,
     QComboBox#comboGraphInterval QAbstractItemView::item:selected {{background:{sel};color:{blue};}}
-    QComboBox#comboMonitorFilter {{background:{soft};color:{fg};border:1px solid {edge};border-radius:10px;padding:7px 30px 7px 12px;min-height:20px;}}
+    QComboBox#comboMonitorFilter {{background:{dropdown_closed};color:{fg};border:1px solid {edge};border-radius:10px;padding:7px 30px 7px 12px;min-height:20px;}}
     QComboBox#comboMonitorFilter:hover {{border-color:{blue};}}
     QComboBox#comboMonitorFilter:focus {{border:1px solid {blue};}}
     QComboBox#comboMonitorFilter::drop-down {{width:28px;border:0;background:transparent;}}
@@ -362,11 +382,38 @@ def stylesheet(theme: str) -> str:
     QComboBox#comboMonitorFilter QAbstractItemView::item:hover,
     QComboBox#comboMonitorFilter QAbstractItemView::item:selected {{background:{sel};color:{blue};}}
     QDialog#caseSelectionDialog {{background:{surf};}}
+    QDialog#acquisitionSelectionDialog {{background:{surf};border:1px solid {edge};border-radius:14px;padding:4px}}
+    QDialog#readinessCheckDialog {{background:{surf};border:1px solid {edge};border-radius:14px}}
+    QTableWidget#readinessCheckTable {{background:{surf};border:1px solid {edge};gridline-color:{edge};border-radius:10px}}
+    QTableWidget#readinessCheckTable::item {{padding:8px 10px;border:0}}
+    QComboBox#comboOutputCase,QComboBox#comboOutputRun {{
+        background:{dropdown_closed};color:{fg};border:1px solid {edge};border-radius:10px;
+        padding:8px 34px 8px 12px;min-height:38px;
+    }}
+    QComboBox#comboOutputCase:hover,QComboBox#comboOutputRun:hover {{
+        border:1px solid {blue};
+    }}
+    QComboBox#comboOutputCase::drop-down,QComboBox#comboOutputRun::drop-down {{
+        width:32px;border:0;background:transparent;
+    }}
+    QComboBox#comboOutputCase QAbstractItemView,QComboBox#comboOutputRun QAbstractItemView {{
+        background:{surf};color:{fg};border:1px solid {edge};border-radius:10px;
+        padding:5px;outline:0;
+    }}
+    QComboBox#comboOutputCase QAbstractItemView::item,QComboBox#comboOutputRun QAbstractItemView::item {{
+        min-height:30px;padding:6px 10px;border-radius:7px;
+    }}
+    QComboBox#comboOutputCase QAbstractItemView::item:hover,
+    QComboBox#comboOutputCase QAbstractItemView::item:selected,
+    QComboBox#comboOutputRun QAbstractItemView::item:hover,
+    QComboBox#comboOutputRun QAbstractItemView::item:selected {{
+        background:{sel};color:{blue};
+    }}
     QListWidget#caseSelectionList {{background:{soft};color:{fg};border:1px solid {edge};border-radius:10px;padding:5px;outline:0;}}
     QListWidget#caseSelectionList::item {{padding:7px 10px;border-bottom:1px solid {edge};border-radius:7px;}}
     QListWidget#caseSelectionList::item:hover {{background:{sel};}}
     QListWidget#caseSelectionList::item:selected {{background:{sel};color:{blue};font-weight:600;}}
-    QPushButton[buttonRole="casePick"] {{background:{soft};border:1px solid {edge};border-radius:16px;padding:8px 34px 8px 14px;font-weight:600}}
+    QPushButton[buttonRole="casePick"] {{background:{dropdown_closed};border:1px solid {edge};border-radius:16px;padding:8px 34px 8px 14px;font-weight:600}}
     QPushButton[buttonRole="casePick"]:hover,QPushButton[buttonRole="casePick"]:focus {{background:{sel};color:{blue};border-color:{blue}}}
     QToolButton#caseRunToggle {{background:transparent;color:{fg};border:0;padding:4px 2px;text-align:left;font-weight:600;}}
     QToolButton#caseRunToggle:hover,QToolButton#caseRunToggle:focus {{color:{blue};}}
@@ -383,8 +430,8 @@ def stylesheet(theme: str) -> str:
      QFrame#panel {background:rgba(54,50,49,199);border:1px solid rgba(255,245,235,53);border-radius:18px;}
      QFrame#field {background:rgba(255,249,246,20);}
      QFrame#side,QFrame#top {background:#2b2929;}
-     QPushButton[buttonRole="primary"] {background:#ff916c;color:#271811;border:0;border-radius:16px}
-     QPushButton[buttonRole="primary"]:hover {background:#ffac89;}
+     QPushButton[buttonRole="primary"] {background:#ff916c;color:#271811;border-color:#ff916c}
+     QPushButton[buttonRole="primary"]:hover {background:#ffac89;border-color:#ffac89;}
      """
 
     disabled = palette.disabled_background if glass else surf
@@ -436,12 +483,45 @@ def stylesheet(theme: str) -> str:
         QTabWidget::pane {{border:1px solid {edge};background:{surf};}}
         QTabBar::tab {{background:{soft};color:{mut};padding:8px 12px;border:0;}}
         QTabBar::tab:selected {{background:{sel};color:{blue};}}
+        QDialog#artifactDetailsDialog QTabWidget::pane {{
+            background:transparent; border:1px solid transparent;
+        }}
+        QDialog#artifactDetailsDialog QStackedWidget {{background:transparent;}}
+        QDialog#artifactDetailsDialog QTabBar::tab {{
+            background:{soft}; color:{fg}; border:1px solid {edge}; border-radius:9px;
+            padding:4px 7px; margin:0 4px 6px 0;
+        }}
+        QDialog#artifactDetailsDialog QTabBar::tab:hover {{
+            border-color:{blue}; color:{blue};
+        }}
+        QDialog#artifactDetailsDialog QTabBar::tab:selected {{
+            background:{sel}; color:{blue}; border-color:{blue};
+        }}
+        QDialog#artifactDetailsDialog QTextBrowser {{
+            background:{soft}; color:{fg}; border:1px solid {edge}; border-radius:10px;
+            padding:6px;
+        }}
+        QDialog#artifactDetailsDialog QTextBrowser:focus {{border-color:{palette.focus};}}
+        QDialog#artifactDetailsDialog QScrollBar:vertical {{background:transparent;}}
+        QDialog#artifactDetailsDialog QPushButton[buttonRole="secondary"]:hover,
+        QDialog#artifactDetailsDialog QPushButton:focus {{border-color:{palette.focus};}}
         QPlainTextEdit#textDiagnostics {{font-family:Consolas,monospace;}}
         QScrollBar:horizontal {{background:{bg};height:10px;}}
-        QScrollBar::handle:horizontal {{background:{edge};min-width:30px;border-radius:4px;}}
+        QScrollBar::handle:horizontal {{background:{scrollbar_handle};min-width:30px;border-radius:4px;}}
         QScrollBar::sub-line:horizontal, QScrollBar::add-line:horizontal {{width:0;}}
+        QTableWidget#caseDetailsTable {{
+            border:1px solid {edge};
+            gridline-color:{edge};
+        }}
+        QTableWidget#caseDetailsTable::item {{border:0;padding:0px 10px;}}
+        QTableWidget#caseDetailsTable QHeaderView {{border:0;}}
+        QTableWidget#caseDetailsTable QHeaderView::section {{
+            border:0;
+            border-right:1px solid {edge};
+            border-bottom:1px solid {edge};
+        }}
         QAbstractItemView {{selection-background-color:{sel};selection-color:{fg};}}
-    """
+    """ + scrollbar_state_rules
 
 
 def apply_theme(app: QApplication, theme: str) -> Palette:
