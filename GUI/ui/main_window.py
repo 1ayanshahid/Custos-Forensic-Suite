@@ -4,7 +4,10 @@ import json
 import html
 import logging
 import os
+import re
 import sqlite3
+import stat
+import unicodedata
 from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,12 +29,14 @@ from PySide6.QtCore import (
 from PySide6.QtGui import (
     QDesktopServices,
     QIcon,
+    QFont,
     QKeySequence,
     QPainter,
     QPixmap,
     QShortcut,
     QTextCursor,
     QTextOption,
+    QTransform,
 )
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -57,6 +62,7 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QTextBrowser,
+    QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -89,9 +95,14 @@ from GUI.services.gui_acquisition import (
     GuiCollectorAdapter,
     GuiRunStore,
     RunLayout,
+    artifact_result_folder_name,
     build_run_layout,
     finalize_new_case_layout,
     sanitize_windows_component,
+)
+from GUI.services.prerequisite_publication import (
+    PrerequisitePublicationError,
+    publish_verified_prerequisite_copy,
 )
 from GUI.ui.components import RecordDetailsPanel, ResourceChart, StatusBadge, StatusDelegate
 from GUI.ui.studio_pages import StudioPages, OutcomeDonut
@@ -105,9 +116,19 @@ from GUI.ui.design_tokens import (
     apply_theme,
     color_for,
 )
-from GUI.ui.help_dialogs import CustosUseGuideDialog, PrerequisitePolicyDialog
+from GUI.ui.help_dialogs import (
+    CustosUseGuideDialog,
+    PrerequisitePolicyDialog,
+    ReadinessCheckDialog,
+)
 from GUI.ui.icons import svg_icon
 from GUI.ui.prerequisite_dialog import PrerequisiteReviewDialog
+from GUI.ui.presentation import format_decimal_size, readable_run_references
+from GUI.ui.studio_widgets import OutputTreeItem
+
+
+_OUTPUT_ROW_KIND_ROLE = Qt.ItemDataRole.UserRole
+_OUTPUT_ROW_KEY_ROLE = Qt.ItemDataRole.UserRole + 1
 
 
 class CaseDialog(QDialog):
@@ -152,6 +173,7 @@ class CaseDialog(QDialog):
         self.browse_storage.setIcon(
             svg_icon("folder", palette.secondary, 18) if palette else svg_icon("folder")
         )
+        self.browse_storage.setProperty("buttonRole", "secondary")
         self.browse_storage.setEnabled(case is None)
         storage_row = QHBoxLayout()
         storage_row.addWidget(self.storage_parent_edit, 1)
@@ -314,6 +336,7 @@ class CaseSelectionDialog(QDialog):
         buttons.addStretch(1)
         cancel = QPushButton("Cancel")
         cancel.setObjectName("btnCaseSelectionCancel")
+        cancel.setProperty("buttonRole", "secondary")
         self.open_button = QPushButton("Open case")
         self.open_button.setObjectName("btnCaseSelectionOpen")
         self.open_button.setProperty("buttonRole", "primary")
@@ -411,11 +434,13 @@ class AcquisitionPlanDialog(QDialog):
         summary: str,
         details: str,
         confirmation: bool,
+        confirmation_action: tuple[str, str] | None = None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(title)
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setSizeGripEnabled(True)
+        self.requested_action = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 16, 20, 16)
@@ -448,7 +473,7 @@ class AcquisitionPlanDialog(QDialog):
             if confirmation
             else QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
         )
-        buttons.accepted.connect(self.accept)
+        buttons.accepted.connect(self._accept_buttons)
         buttons.rejected.connect(self.reject)
         if confirmation:
             yes_button = buttons.button(QDialogButtonBox.StandardButton.Yes)
@@ -457,8 +482,15 @@ class AcquisitionPlanDialog(QDialog):
             no_button.setAutoDefault(False)
             no_button.setDefault(True)
             no_button.setText("Back")
-            yes_button.setText("Confirm destination")
-            self._set_button_role(yes_button, "secondary")
+            yes_button.setText(
+                confirmation_action[0]
+                if confirmation_action is not None
+                else "Confirm destination"
+            )
+            self._set_button_role(
+                yes_button,
+                "primary" if confirmation_action is not None else "secondary",
+            )
             self._set_button_role(no_button, "secondary")
         else:
             keep_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
@@ -467,9 +499,14 @@ class AcquisitionPlanDialog(QDialog):
             back = buttons.addButton("Back", QDialogButtonBox.RejectRole)
             back.setDefault(True)
             self._set_button_role(back, "secondary")
-        self.requested_action = None
+        self.confirmation_action = confirmation_action
         layout.addWidget(buttons)
         self.button_box = buttons
+
+    def _accept_buttons(self) -> None:
+        if self.confirmation_action is not None:
+            self.requested_action = self.confirmation_action[1]
+        self.accept()
 
     @staticmethod
     def _set_button_role(button: QPushButton, role: str) -> None:
@@ -478,11 +515,15 @@ class AcquisitionPlanDialog(QDialog):
         button.style().polish(button)
         button.update()
 
-    def offer_action(self, caption, key):
+    def offer_action(self, caption, key, *, hide_keep_plan=False):
         action = self.button_box.addButton(caption, QDialogButtonBox.ActionRole)
         action.setAutoDefault(False)
         action.setDefault(False)
         self._set_button_role(action, "primary")
+        if hide_keep_plan:
+            keep_button = self.button_box.button(QDialogButtonBox.StandardButton.Ok)
+            if keep_button is not None:
+                keep_button.hide()
 
         def request():
             self.requested_action = key
@@ -650,6 +691,17 @@ class MainWindow(StudioPages, QMainWindow):
         self.a09_confirmed = False
         self._process_handled = False
         self._output_files: list[OutputFile] = []
+        self._output_groups: dict[tuple[str, str], list[OutputFile]] = {}
+        self._output_group_children: dict[tuple[str, str], list[OutputFile]] = {}
+        self._integrity_report_cache: dict[
+            tuple[str, str, str, str],
+            tuple[tuple[str, int, int, int, int], dict[str, Any]],
+        ] = {}
+        self._output_lookup: dict[str, OutputFile] = {}
+        self._output_run_references: dict[str, str] = {}
+        self._history_run_references: dict[str, str] = {}
+        self._activity_run_references: dict[str, str] = {}
+        self._case_summary_cache: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {}
         self._output_context_pinned = False
         self._monitor_run_id: str | None = None
         self._monitor_rows: list[Any] = []
@@ -888,11 +940,7 @@ class MainWindow(StudioPages, QMainWindow):
 
     @staticmethod
     def _human_size(size: int) -> str:
-        value = float(max(0, size))
-        for unit in ("bytes", "KiB", "MiB", "GiB", "TiB"):
-            if value < 1024 or unit == "TiB":
-                return f"{int(value):,} bytes" if unit == "bytes" else f"{value:.1f} {unit}"
-            value /= 1024
+        return format_decimal_size(size)
 
     @staticmethod
     def _local_file_timestamp(value: float) -> tuple[str, str]:
@@ -946,7 +994,6 @@ class MainWindow(StudioPages, QMainWindow):
             self.review_prerequisite_collection
         )
         self.findChild(QPushButton, "btnCustosUseGuide").clicked.connect(self.show_use_guide)
-        self.prerequisite_policy_button.clicked.connect(self.show_prerequisite_policy)
         for search in (self.catalogue_search,):
             search.textChanged.connect(self._filter_catalogue)
         self.catalogue_category.currentTextChanged.connect(self._filter_catalogue)
@@ -972,11 +1019,13 @@ class MainWindow(StudioPages, QMainWindow):
         self._reader.ready.connect(self._outputs_ready)
         self._listing_key = None
         self._all_files = []
-        self._batch_timer = QTimer(self)
-        self._batch_timer.setSingleShot(True)
-        self._batch_timer.timeout.connect(self._next_output_batch)
+        self._case_details_output_cache = {}
         self._debounce(self.output_search, self._filter_outputs)
-        self.output_table.itemSelectionChanged.connect(self._show_output_details)
+        self.output_table.currentItemChanged.connect(self._show_output_details)
+        self.output_table.itemExpanded.connect(self._populate_output_children)
+        self.output_table.itemCollapsed.connect(self._output_group_collapsed)
+        self.output_table.itemClicked.connect(self._output_item_clicked)
+        self.output_table.itemDoubleClicked.connect(self._output_item_double_clicked)
         self.findChild(QPushButton, "btnOpenOutputFolder").clicked.connect(self.open_output_folder)
         self.findChild(QPushButton, "btnPreviewOutput").clicked.connect(self.preview_output)
         self.findChild(QPushButton, "btnCopyOutputPath").clicked.connect(self.copy_output_path)
@@ -991,7 +1040,6 @@ class MainWindow(StudioPages, QMainWindow):
         self.findChild(QPushButton, "btnCopyRunId").clicked.connect(self.copy_run_id)
         self._debounce(self.audit_search, self.refresh_audit)
         self.audit_severity.currentTextChanged.connect(self.refresh_audit)
-        self.audit_table.itemSelectionChanged.connect(self._show_audit_details)
         self.findChild(QPushButton, "btnRefreshAudit").clicked.connect(self.refresh_audit)
         self.findChild(QPushButton, "btnRefreshReadiness").clicked.connect(
             lambda: self._refresh_settings_readiness(record=True)
@@ -1010,7 +1058,6 @@ class MainWindow(StudioPages, QMainWindow):
         self.resource_interval.currentIndexChanged.connect(
             lambda *_: self.set_resource_interval(self.resource_interval.currentData())
         )
-        self.findChild(QPushButton, "btnChooseStorageParent").clicked.connect(self.choose_storage_parent)
         self.findChild(QPushButton, "linkCollectorGuides").clicked.connect(
             lambda: self.open_local_path(self.project_root / "Artifacts Collectors")
         )
@@ -1046,9 +1093,8 @@ class MainWindow(StudioPages, QMainWindow):
             ("Alt+0", lambda: self.navigate("help")),
             ("Ctrl+N", self.create_case),
             ("Ctrl+O", self._open_case_selector),
-            ("Ctrl+F", self._local_find),
+            ("Ctrl+F", self.open_command_palette),
             ("F1", lambda: self.navigate("help")),
-            ("Ctrl+K", self.open_command_palette),
             ("F5", self.refresh_active_page),
             ("Ctrl+R", self.refresh_active_page),
             ("Ctrl+Q", self.close),
@@ -1104,21 +1150,16 @@ class MainWindow(StudioPages, QMainWindow):
     def _success(self, message: str) -> None:
         self._notify(message, "success")
 
-    def _notify(self, message: str, tone: str = "info") -> None:
+    def _notify(self, message: str, tone: str = "info", *, title: str = "") -> None:
         if not self.preferences.get("notifications"):
             return
         palette = self._palette
         tone_color = color_for(palette, tone)
         icon_name = "check" if tone == "success" else ("info" if tone != "error" else "shield")
-        lower = message.casefold()
-        if "prerequisite" in lower and "cancel" in lower:
-            title = "Prerequisite collection cancelled"
-        elif "artifact" in lower and "cancel" in lower:
-            title = "Artifact collection cancelled"
-        elif "acquisition" in lower and "cancel" in lower:
-            title = "Acquisition cancelled"
-        else:
-            title = "Custos notification"
+        if not title:
+            title = ("Prerequisite collection cancelled"
+                     if message.startswith("Prerequisite collection cancelled")
+                     else "Custos notification")
         self.toast.show_message(message, icon_name, tone_color, title=title)
 
     def resizeEvent(self, event: Any) -> None:
@@ -1256,29 +1297,188 @@ class MainWindow(StudioPages, QMainWindow):
         self.findChild(QPushButton, "btnCaseReopen").setEnabled(case is not None and case.status == "closed")
         if case is None:
             self.case_record_details.set_record([])
-
             return
-        updated_utc, original_time = self._local_timestamp(case.updated_at)
-        self.case_record_details.set_record(
-            [
-                ("Case name", case.name, "folder", "", 1),
-                ("Reference", case.reference, "layers", "", 1),
-                ("Examiner", case.examiner, "info", "", 1),
-                (
-                    "Status",
-                    case.status.title(),
-                    "activity",
-                    "ready" if case.status == "open" else "neutral",
-                    1,
-                ),
-                ("Updated (UTC)", updated_utc, "history", "", 1),
-                ("Updated (PKT)", self._pakistan_timestamp(case.updated_at), "history", "", 1),
-            ]
+        summary = self._case_acquisition_summary(case.case_id)
+        fields = [
+            ("Total Acquisitions", str(summary["total_runs"]), "history", "", 1),
+        ]
+        if summary["successful"]:
+            fields.append(
+                ("Successful Acquisitions", str(summary["successful"]), "check", "", 1)
+            )
+        if summary["partial"]:
+            fields.append(
+                ("Partial Acquisitions", str(summary["partial"]), "activity", "", 1)
+            )
+        if summary["failed"]:
+            fields.append(
+                ("Failed Acquisitions", str(summary["failed"]), "shield", "", 1)
+            )
+        if summary["profiles"]:
+            fields.append(
+                ("Acquisition Profiles Used", summary["profiles"], "layers", "", 1)
+            )
+        if summary["total_runs"]:
+            latest_status, latest_tone = self._run_job_status(summary["latest_status"])
+            if summary["latest_status"] == "completed":
+                latest_status, latest_tone = "Successful", "ready"
+            if summary["latest_timestamp"]:
+                fields.append(
+                    (
+                        "Latest Acquisition",
+                        f"{summary['latest_started']} UTC",
+                        "clock",
+                        "",
+                        1,
+                    )
+                )
+            fields.append(
+                ("Latest Acquisition Outcome", latest_status, "activity", latest_tone, 1)
+            )
+            if summary["artifact_count"]:
+                fields.append(
+                    (
+                        "Distinct Artifacts Collected",
+                        str(summary["artifact_count"]),
+                        "folder",
+                        "",
+                        1,
+                    )
+                )
+            if summary["evidence_file_count"]:
+                size = summary["total_size"]
+                if summary["size_warning"]:
+                    size = f"{size} · incomplete"
+                fields.append(
+                    ("Total Recorded Evidence Size", size, "database", "", 1)
+                )
+        self.case_record_details.set_record(fields)
+        if not summary["total_runs"]:
+            self.case_record_details.setToolTip("No acquisition records are associated with this case.")
+        else:
+            latest = self._local_timestamp(
+                str(summary["latest_timestamp"])
+            )[0]
+            self.case_record_details.setToolTip(
+                f"Latest acquisition timestamp (UTC): {latest}\n"
+                f"Latest acquisition outcome: {summary['latest_status']}\n"
+                f"Distinct recorded files: {summary['evidence_file_count']}\n"
+                f"Total recorded size: {summary['total_size']}"
+                + (
+                    f"\nSize total is incomplete: {summary['size_warning']}"
+                    if summary["size_warning"]
+                    else ""
+                )
+            )
+
+    def _case_acquisition_summary(self, case_id: str) -> dict[str, Any]:
+        with self.database.connect() as connection:
+            runs = list(
+                connection.execute(
+                    "SELECT run_id, profile, status, output_path, created_at, started_at "
+                    "FROM runs WHERE case_id=? ORDER BY created_at DESC",
+                    (case_id,),
+                )
+            )
+        signature = tuple(
+            tuple(
+                row[key]
+                for key in ("run_id", "profile", "status", "output_path", "created_at", "started_at")
+            )
+            for row in runs
         )
-        self.case_record_details.setToolTip(
-            f"Description: {case.description or 'Not provided'}\n"
-            f"Evidence destination: {case.storage_path}\nStored timestamp: {original_time}"
+        cached = self._case_summary_cache.get(case_id)
+        if cached is not None and cached[0] == signature:
+            return cached[1]
+
+        statuses = [str(run["status"]) for run in runs]
+        profile_counts: dict[str, int] = {}
+        for run in runs:
+            profile = str(run["profile"])
+            profile_counts[profile] = profile_counts.get(profile, 0) + 1
+        latest = max(
+            runs,
+            key=lambda run: str(run["started_at"] or run["created_at"] or ""),
+            default=None,
         )
+        latest_timestamp = (
+            str(latest["started_at"] or latest["created_at"])
+            if latest is not None
+            else None
+        )
+        latest_started = (
+            self._local_timestamp(latest_timestamp)[0]
+            if latest_timestamp
+            else "Unavailable"
+        )
+        artifact_ids: set[str] = set()
+        seen_paths: set[str] = set()
+        total_bytes = 0
+        evidence_file_count = 0
+        size_incomplete = False
+        warnings: list[str] = []
+        for run in runs:
+            try:
+                outputs = self.output_discovery.list_files(
+                    Path(str(run["output_path"])),
+                    run_id=str(run["run_id"]),
+                )
+            except (ServiceError, OSError) as exc:
+                size_incomplete = True
+                warnings.append(f"{run['run_id']}: {exc}")
+                continue
+            for output in outputs:
+                if output.status == "unavailable" or output.is_directory:
+                    size_incomplete = True
+                    continue
+                if output.artifact_id:
+                    artifact_ids.add(output.artifact_id)
+                path_key = self._output_path_key(output.path)
+                if path_key in seen_paths:
+                    continue
+                seen_paths.add(path_key)
+                total_bytes += output.size
+                evidence_file_count += 1
+
+        latest_status = str(latest["status"]) if latest is not None else "unavailable"
+        profile_order = {"quick": 0, "standard": 1, "custom": 2}
+        profiles = sorted(
+            profile_counts,
+            key=lambda profile: (
+                profile_order.get(profile.casefold(), 3),
+                profile.casefold(),
+            ),
+        )
+        profile_labels = {"quick": "Quick", "standard": "Standard", "custom": "Custom"}
+        displayed_profiles = [
+            profile_labels.get(profile.casefold(), profile)
+            for profile in profiles
+        ]
+        summary = {
+            "total_runs": len({str(run["run_id"]) for run in runs}),
+            "successful": sum(status in {"succeeded", "completed"} for status in statuses),
+            "partial": statuses.count("partial"),
+            "failed": sum(
+                status in {"failed", "failed_to_start", "output_validation_failed"}
+                for status in statuses
+            ),
+            "cancelled": statuses.count("cancelled"),
+            "profiles": ", ".join(displayed_profiles),
+            "latest_started": latest_started,
+            "latest_timestamp": latest_timestamp,
+            "latest_status": latest_status,
+            "artifact_count": len(artifact_ids),
+            "evidence_file_count": evidence_file_count,
+            "total_size": format_decimal_size(total_bytes),
+            "size_warning": (
+                "Some recorded outputs could not be inspected."
+                if size_incomplete
+                else ""
+            ),
+            "warnings": warnings,
+        }
+        self._case_summary_cache[case_id] = signature, summary
+        return summary
 
 
     def create_case(self) -> None:
@@ -1303,7 +1503,6 @@ class MainWindow(StudioPages, QMainWindow):
             selected_parent = StorageService.validate_parent(dialog.storage_parent)
             self.preferences.set("storage_parent", str(selected_parent))
             self.preferences.set("storage_parent_migrated", True)
-            self.storage_parent_label.setText(str(selected_parent))
             self.audit.record(
                 "settings.storage_parent_changed",
                 details={"path": str(selected_parent), "source": "case_creation"},
@@ -1339,7 +1538,13 @@ class MainWindow(StudioPages, QMainWindow):
 
     def _show_case_details(self, case_id: str) -> None:
         try:
-            snapshot = load_case_details(self.database, self.case_service, case_id)
+            snapshot = load_case_details(
+                self.database,
+                self.case_service,
+                case_id,
+                output_discovery=self.output_discovery,
+                output_cache=self._case_details_output_cache,
+            )
             dialog = CaseDetailsDialog(self, snapshot)
             dialog.finished.connect(dialog.deleteLater)
             if (
@@ -2168,7 +2373,9 @@ class MainWindow(StudioPages, QMainWindow):
         self.cancel_current = False
         self.run_store.mark_prerequisite_phase_started(layout.run_id, run_path)
         self.navigate("monitor")
-        self.monitor_status.setText(f"Collecting prerequisites for run {layout.run_id}.")
+        self.monitor_status.setText(
+            f"Collecting prerequisites for {self._readable_run_reference(layout.run_id)}."
+        )
         self._update_acquisition_controls()
         self.refresh_monitor(layout.run_id)
         self._start_next_prerequisite_job()
@@ -2461,6 +2668,58 @@ class MainWindow(StudioPages, QMainWindow):
                 "inputs": {},
             }
             self._prerequisite_failures_for(artifact_id, reason or status.replace("_", " "))
+        plan = self._reviewed_plan or self._run_plan
+        layout = self._pending_prerequisite_layout
+        if (
+            artifact_id in {"A08", "A09"}
+            and status in {"succeeded", "partial"}
+            and plan is not None
+            and artifact_id in plan.selected_ids
+            and layout is not None
+            and layout.run_id == self.active_run_id
+            and artifact_id in layout.prerequisite_destinations
+        ):
+            source_directory = layout.prerequisite_destinations[artifact_id].directory
+            destination_directory = run_path / artifact_result_folder_name(
+                self.registry.by_id[artifact_id]
+            )
+            publication = {
+                "status": "failed",
+                "source_directory": str(source_directory),
+                "destination_directory": str(destination_directory),
+            }
+            try:
+                manifest = publish_verified_prerequisite_copy(
+                    source_directory,
+                    destination_directory,
+                    artifact_id,
+                )
+                publication.update(
+                    status="verified",
+                    file_count=len(manifest["files"]),
+                    verification_manifest=str(
+                        destination_directory / ".custos-prerequisite-mirror.json"
+                    ),
+                )
+                self._append_diagnostics(
+                    f"[{artifact_id}] Published verified prerequisite output to {destination_directory}."
+                )
+            except (OSError, PrerequisitePublicationError) as exc:
+                publication["error"] = str(exc)
+                self._append_diagnostics(
+                    f"[{artifact_id}] Could not publish the prerequisite output folder: {exc}"
+                )
+            try:
+                self.run_store.record_prerequisite_publication(
+                    run_path,
+                    artifact_id,
+                    publication,
+                )
+            except (ServiceError, OSError) as exc:
+                self._append_diagnostics(
+                    f"[{artifact_id}] Could not record prerequisite publication status: {exc}"
+                )
+
         self._complete_prerequisite_process(process, artifact_id, exit_code, status, reason)
 
     def _validate_prerequisite_exports(
@@ -2771,30 +3030,85 @@ class MainWindow(StudioPages, QMainWindow):
                     f"Could not persist the refreshed prerequisite plan: {exc}"
                 )
         self.refresh_monitor(run_id)
-        if phase_status == "prerequisites_collected":
+        if phase_status == "prerequisites_collected" and not cancelled and not failed:
             self._show_prerequisite_completion_prompt()
 
     def _show_prerequisite_completion_prompt(self) -> None:
-        if self._prerequisite_completion_prompt_shown or self._reviewed_plan is None:
+        plan = self._reviewed_plan
+        signature = self._selection_signature()
+        if (
+            self._prerequisite_completion_prompt_shown
+            or plan is None
+            or self._reviewed_layout is None
+            or self._reviewed_signature != signature
+            or self.active_case is None
+            or self.active_case.status != "open"
+            or self._prerequisite_run_id is None
+            or self._prerequisite_run_signature != signature
+            or self._reviewed_layout.run_id != self._prerequisite_run_id
+            or not plan.scheduled_ids
+            or plan.blocked
+            or self._prerequisite_failures
+        ):
             return
-        if not self._reviewed_plan.scheduled_ids:
+        ready_ids = set(plan.scheduled_ids).union(plan.fulfilled_ids)
+        if set(plan.selected_ids).difference(ready_ids):
             return
+        prerequisite_ids = tuple(
+            dict.fromkeys(link.prerequisite_id for link in self._prerequisite_links)
+        )
+        statuses = {
+            key: self._prerequisite_results.get(key, {}).get("status")
+            for key in prerequisite_ids
+        }
+        allowed = {"succeeded", "partial"} if plan.profile == "Standard" else {"succeeded"}
+        if not statuses or any(value not in allowed for value in statuses.values()):
+            return
+        partial_ids = [key for key, value in statuses.items() if value == "partial"]
+        current_inputs = self._current_prerequisite_inputs()
+        if any(
+            prerequisite_id not in current_inputs.get(artifact_id, {})
+            for artifact_id in plan.selected_ids
+            for prerequisite_id in self.registry.by_id[artifact_id].prerequisites
+        ):
+            return
+
         self._prerequisite_completion_prompt_shown = True
-        profile = self._reviewed_plan.profile
-        start_label = (
-            f"Start {profile} Acquisition"
-            if profile != "Custom"
-            else "Start Acquisition"
-        )
+        profile = plan.profile
         dialog = QMessageBox(self)
-        dialog.setWindowTitle("Prerequisites collected")
         dialog.setIcon(QMessageBox.Icon.Information)
-        dialog.setText("Prerequisite collection completed successfully.")
-        dialog.setInformativeText(
-            f"The validated prerequisite exports are ready. Start the reviewed {profile} acquisition profile now?"
-        )
+        if profile == "Standard":
+            dialog.setWindowTitle("Prerequisite Collection Completed")
+            dialog.setText("Prerequisite collection completed" if partial_ids else "Prerequisites Collected Successfully")
+            detail = (
+                f"Partial results for {', '.join(partial_ids)}. Required inputs passed validation."
+                if partial_ids else "The required prerequisite artifacts have been collected successfully."
+            )
+            dialog.setInformativeText(f"{detail} You can now start the Standard acquisition.")
+            completed_jobs = len(statuses)
+            case_reference = self.active_case.reference
+            dialog.setDetailedText(
+                f"Case reference: {case_reference}\n"
+                f"Profile: {profile}\n"
+                f"Prerequisite jobs completed: {completed_jobs}\n"
+                f"Selected artifacts ready to run: {len(plan.scheduled_ids)}"
+            )
+            start_label = "Start Standard Acquisition"
+        else:
+            dialog.setWindowTitle("Prerequisites collected")
+            dialog.setText("Prerequisite collection completed successfully.")
+            dialog.setInformativeText(
+                f"The validated prerequisite exports are ready. Start the reviewed {profile} acquisition profile now?"
+            )
+            start_label = (
+                f"Start {profile} Acquisition"
+                if profile != "Custom"
+                else "Start Acquisition"
+            )
         start_button = dialog.addButton(start_label, QMessageBox.ButtonRole.AcceptRole)
-        dialog.addButton("Later", QMessageBox.ButtonRole.RejectRole)
+        later_button = dialog.addButton("Later", QMessageBox.ButtonRole.RejectRole)
+        AcquisitionPlanDialog._set_button_role(start_button, "primary")
+        AcquisitionPlanDialog._set_button_role(later_button, "secondary")
         dialog.exec()
         if dialog.clickedButton() is start_button:
             self.start_acquisition()
@@ -2983,9 +3297,6 @@ class MainWindow(StudioPages, QMainWindow):
             f"{dependencies}"
             "<h3>OUTPUT LOCATION</h3>"
             f"<p>{html.escape(output)}</p>"
-            "<p><b>Output size estimate:</b> unavailable from the current plan.<br>"
-            "<b>RAM capture size estimate:</b> unavailable when RAM is selected.<br>"
-            "<b>Duration estimate:</b> unavailable.</p>"
             "<h3>ACTION REQUIRED</h3>"
             f"<p>{html.escape(action)}</p>"
         )
@@ -3218,19 +3529,47 @@ class MainWindow(StudioPages, QMainWindow):
                     "Confirm the displayed destination for this new run.</p>"
                 )
             if show_dialog:
+                requires_prerequisites = any(
+                    self.registry.by_id[artifact_id].prerequisites
+                    and not all(
+                        prerequisite_id
+                        in self._current_prerequisite_inputs().get(artifact_id, {})
+                        for prerequisite_id in self.registry.by_id[artifact_id].prerequisites
+                    )
+                    for artifact_id in plan.selected_ids
+                )
+                dialog_action = None
+                if self.active_case and self.active_case.status == "open":
+                    if plan.profile == "Standard" and requires_prerequisites:
+                        dialog_action = ("Check Prerequisite Policy", "prerequisites")
+                    elif not plan.blocked and (plan.scheduled_ids or plan.fulfilled_ids):
+                        caption = (
+                            "Start Acquisition"
+                            if plan.profile in {"Quick", "Standard"}
+                            else "Start acquisition"
+                        )
+                        dialog_action = (caption, "start")
+                    elif requires_prerequisites:
+                        dialog_action = ("Review prerequisites", "prerequisites")
                 dialog = AcquisitionPlanDialog(
                     self,
                     "Acquisition plan",
                     "",
                     message,
                     confirmation=layout.requires_storage_confirmation,
+                    confirmation_action=(
+                        dialog_action
+                        if layout.requires_storage_confirmation
+                        and plan.profile in {"Quick", "Standard"}
+                        else None
+                    ),
                 )
-                # Confirmation alone never starts a collector. Require an explicit action click.
-                if self.active_case and self.active_case.status == "open" and not layout.requires_storage_confirmation:
-                    if not plan.blocked and (plan.scheduled_ids or plan.fulfilled_ids):
-                        dialog.offer_action("Start acquisition", "start")
-                    elif any(self.registry.by_id[code].prerequisites for code in plan.selected_ids):
-                        dialog.offer_action("Review prerequisites", "prerequisites")
+                if not layout.requires_storage_confirmation and dialog_action is not None:
+                    dialog.offer_action(
+                        dialog_action[0],
+                        dialog_action[1],
+                        hide_keep_plan=plan.profile in {"Quick", "Standard"},
+                    )
                 if dialog.exec() != QDialog.DialogCode.Accepted:
                     dialog.deleteLater()
                     self._invalidate_plan_review()
@@ -3268,7 +3607,7 @@ class MainWindow(StudioPages, QMainWindow):
             )
             if show_dialog and dialog.requested_action == "start":
                 self.start_acquisition()
-            elif show_dialog and dialog.requested_action == "prerequisites" and self.collect_prerequisite_button.isEnabled():
+            elif show_dialog and dialog.requested_action == "prerequisites":
                 self.review_prerequisite_collection()
         except ServiceError as exc:
             self._error(exc)
@@ -3405,7 +3744,9 @@ class MainWindow(StudioPages, QMainWindow):
             self.a09_confirmed = "A28" in plan.scheduled_ids
             self.run_store.mark_run_started(run_id, run_path)
             self.navigate("monitor")
-            self.monitor_status.setText(f"Run {run_id} is starting.")
+            self.monitor_status.setText(
+                f"Run {self._readable_run_reference(run_id)} is starting."
+            )
             self._update_acquisition_controls()
             self.refresh_activity_timeline()
             self._start_next_job()
@@ -3744,7 +4085,7 @@ class MainWindow(StudioPages, QMainWindow):
             self.monitor_status.setText(message)
             self._append_diagnostics(message)
             if self.stack.currentWidget() is not self.pages["monitor"]:
-                self._notify(message, tone)
+                self._notify(message, tone, title=self._activity_title(f"acquisition.{status}"))
         except (ServiceError, sqlite3.Error, OSError) as exc:
             self._error(exc)
         self.active_run_id = None
@@ -3792,6 +4133,10 @@ class MainWindow(StudioPages, QMainWindow):
             self._monitor_run_id = run_id
         target = run_id if run_id is not None else self.active_run_id
         self.monitor_current_detail.setToolTip("")
+        self.monitor_copy_path.hide()
+        self.monitor_copy_path.setToolTip("")
+        self.monitor_current_progress.show()
+        self.monitor_current_artifact.setToolTip("Current collector")
         if target is None:
             self._monitor_run_active = False
             self._monitor_started_at = None
@@ -3880,6 +4225,7 @@ class MainWindow(StudioPages, QMainWindow):
         self._monitor_completed_at = self._parse_timestamp(run["completed_at"])
         self._monitor_run_active = run["status"] in {"queued", "running"} and self.active_run_id == target
         case = self.case_service.get(run["case_id"])
+        run_reference = self._readable_run_reference(str(target))
         started_text, started_tooltip = self._local_timestamp(run["started_at"] or run["created_at"])
         status_messages = {
             "failed": "Acquisition finished with failures",
@@ -3891,7 +4237,7 @@ class MainWindow(StudioPages, QMainWindow):
         summary = run["error_summary"] or ""
         status_text = status_messages.get(run["status"])
         if status_text is None:
-            status_text = f"Run {target} · {run['status'].replace('_', ' ').title()}"
+            status_text = f"{run_reference} · {run['status'].replace('_', ' ').title()}"
         if blocked_rows:
             if run["status"] == "succeeded":
                 status_text = "Acquisition completed with selected artifacts blocked"
@@ -3901,21 +4247,12 @@ class MainWindow(StudioPages, QMainWindow):
             status_text
         )
         self.monitor_status.setToolTip(summary)
-        if getattr(self, "_monitor_short_id_target", None) != target:
-            known_ids = [str(item["run_id"]) for item in self.acquisition.query_runs(None, "")]
-            prefix_length = 10
-            while prefix_length < len(str(target)) and any(
-                item != str(target) and item[:prefix_length] == str(target)[:prefix_length]
-                for item in known_ids
-            ):
-                prefix_length += 1
-            self._monitor_short_id_target = target
-            self._monitor_short_id = str(target)[:prefix_length]
         self.monitor_run_meta.setText(
-            f"{case.name} · {run['profile']} · {self._monitor_short_id} · Started {started_text} UTC"
+            f"{case.name} · {run['profile']} · {run_reference} · Started {started_text} UTC"
         )
         self.monitor_run_meta.setToolTip(
-            f"Run ID: {target}\nStored timestamp: {started_tooltip}\n"
+            f"Run reference (UTC): {run_reference}\nInternal run ID: {target}\n"
+            f"Stored timestamp: {started_tooltip}\n"
             f"Output location: {run['output_path']}"
         )
         run_tone = {
@@ -4022,7 +4359,16 @@ class MainWindow(StudioPages, QMainWindow):
             completed_count += counts["queued"]
         total = len(rows)
         self.monitor_current_progress.setValue(int(completed_count / total * 100) if total else 0)
-        if current_row is not None:
+        if run["status"] in {"succeeded", "partial"}:
+            folder = str(run["output_path"] or "")
+            self.monitor_current_progress.hide()
+            self.monitor_current_artifact.setText("Acquisition completed")
+            self.monitor_current_artifact.setToolTip("")
+            self.monitor_current_detail.setText(f"Output folder: {folder or 'Unavailable'}")
+            self.monitor_current_detail.setToolTip(folder)
+            self.monitor_copy_path.setToolTip(folder)
+            self.monitor_copy_path.setVisible(bool(folder))
+        elif current_row is not None:
             self.monitor_current_artifact.setText(
                 self._job_caption(current_row)
             )
@@ -4286,8 +4632,13 @@ class MainWindow(StudioPages, QMainWindow):
             self.dashboard_latest_summary.setText(str(latest_run["profile"]))
             self.dashboard_duration.setText(duration)
             self.dashboard_total.setText(str(total_latest))
+            latest_reference = self._readable_run_reference(
+                str(latest_run["run_id"])
+            )
             self.dashboard_latest_summary.setToolTip(
-                f"Run {latest_run['run_id']}\nCompleted {latest_run['completed_at'] or 'time unavailable'}"
+                f"Run reference (UTC): {latest_reference}\n"
+                f"Internal run ID: {latest_run['run_id']}\n"
+                f"Completed {latest_run['completed_at'] or 'time unavailable'}"
             )
             self.dashboard_outcome_empty.hide()
             self.dashboard_outcome_chart.setVisible(total_latest > 0)
@@ -4355,6 +4706,32 @@ class MainWindow(StudioPages, QMainWindow):
 
     def refresh_activity_timeline(self) -> None:
         events = self.audit.query(limit=30)
+        with self.database.connect() as connection:
+            runs = list(
+                connection.execute(
+                    "SELECT c.reference, r.profile, r.started_at, r.created_at, "
+                    "r.run_id, r.output_path "
+                    "FROM runs r JOIN cases c ON c.case_id=r.case_id"
+                )
+            )
+        activity_references = readable_run_references(
+            (
+                str(run["reference"]),
+                str(run["profile"]),
+                run["started_at"] or run["created_at"],
+                str(run["run_id"]),
+                str(run["output_path"]),
+            )
+            for run in runs
+        )
+        self._activity_run_references = {
+            run_id: (
+                "Run reference unavailable"
+                if reference == run_id
+                else reference
+            )
+            for run_id, reference in activity_references.items()
+        }
         self.activity_timeline.set_events(
             [self._activity_event(event) for event in events[:16]],
             self._palette,
@@ -4404,7 +4781,10 @@ class MainWindow(StudioPages, QMainWindow):
         artifact_name = self.registry.by_id.get(str(artifact_id))
         context = artifact_name.name if artifact_name else case_name
         if not context and event["run_id"]:
-            context = f"Run {str(event['run_id'])[:8]}"
+            context = self._activity_run_references.get(
+                str(event["run_id"]),
+                "Acquisition reference unavailable",
+            )
         return {
             "timestamp": str(event["timestamp"]),
             "severity": str(event["severity"]),
@@ -4513,12 +4893,43 @@ class MainWindow(StudioPages, QMainWindow):
         case_id = self.output_case_combo.currentData()
         self.output_run_combo.blockSignals(True)
         self.output_run_combo.clear()
+        self._output_run_references = {}
         if case_id:
-            for run in self.output_discovery.list_runs(str(case_id)):
-                created, _ = self._local_timestamp(run["created_at"])
+            case = self.case_service.get(str(case_id))
+            runs = self.output_discovery.list_runs(str(case_id))
+            self._output_run_references = readable_run_references(
+                (
+                    case.reference,
+                    str(run["profile"]),
+                    run["started_at"],
+                    str(run["run_id"]),
+                    (
+                        str(run["output_path"])
+                        if "output_path" in run.keys()
+                        else ""
+                    ),
+                )
+                for run in runs
+            )
+            for run in runs:
+                run_id = str(run["run_id"])
+                reference = self._output_run_references[run_id]
+                if reference == run_id:
+                    reference = "Run reference unavailable"
+                    self._output_run_references[run_id] = reference
+                started = run["started_at"] or run["created_at"]
+                started_utc, original = self._local_timestamp(str(started))
                 self.output_run_combo.addItem(
-                    f"{run['profile']} · {run['status']} · {created}",
+                    f"{reference} · {run['status']} · {started_utc} UTC",
                     run["run_id"],
+                )
+                index = self.output_run_combo.count() - 1
+                self.output_run_combo.setItemData(
+                    index,
+                    f"Run reference (UTC): {reference}\n"
+                    f"Internal run ID: {run['run_id']}\n"
+                    f"Stored start: {original}",
+                    Qt.ItemDataRole.ToolTipRole,
                 )
         run_index = self.output_run_combo.findData(selected_run_id) if selected_run_id else -1
         if run_index >= 0:
@@ -4532,15 +4943,19 @@ class MainWindow(StudioPages, QMainWindow):
     def _clear_output_listing(self) -> None:
         self._reader.invalidate()
         self._listing_key = None
-        self._batch_timer.stop()
         self._all_files = []
+        self._case_details_output_cache.clear()
+        self._output_groups = {}
+        self._output_group_children = {}
+        self._integrity_report_cache = {}
+        self._output_lookup = {}
         self._unavailable = None
         self._output_files = []
         self.output_context.setText("Choose case and run")
         self.output_context.setToolTip("Browse recorded outputs")
         self.output_count_label.setText("0 records")
         self.output_record_details.set_record([])
-        self.output_table.setRowCount(0)
+        self.output_table.clear()
         self.output_table.hide()
         self.output_run_summary.setText("Select an acquisition run to review its outcomes.")
         self.outputs_empty.show()
@@ -4560,6 +4975,30 @@ class MainWindow(StudioPages, QMainWindow):
                 (run_id, case_id),
             ).fetchone()
         return None if row is None else Path(row["output_path"])
+
+    def _readable_run_reference(self, run_id: str) -> str:
+        with self.database.connect() as connection:
+            rows = list(
+                connection.execute(
+                    "SELECT c.reference, r.profile, r.started_at, r.created_at, "
+                    "r.run_id, r.output_path "
+                    "FROM runs r JOIN cases c ON c.case_id=r.case_id "
+                    "WHERE r.case_id=(SELECT case_id FROM runs WHERE run_id=?)",
+                    (run_id,),
+                )
+            )
+        references = readable_run_references(
+            (
+                str(row["reference"]),
+                str(row["profile"]),
+                row["started_at"] or row["created_at"],
+                str(row["run_id"]),
+                str(row["output_path"]),
+            )
+            for row in rows
+        )
+        reference = references.get(run_id, "Run reference unavailable")
+        return "Run reference unavailable" if reference == run_id else reference
 
     def _run_job_outcome_summary(self, run_id: str, case_id: str | None = None) -> str:
         with self.database.connect() as connection:
@@ -4644,9 +5083,16 @@ class MainWindow(StudioPages, QMainWindow):
             return
         try:
             case = self.case_service.get(case_id)
-            context = f"{case.reference or case.name}   /   {str(run_id)[:10]}   /   Read only"
-            self.output_context.setText(self.fontMetrics().elidedText(context, Qt.ElideMiddle, 340).replace("&", "&&"))
-            self.output_context.setToolTip(f"{case.name}\n{run_id}\nChoose another case or run")
+            reference = self._output_run_references.get(
+                str(run_id),
+                "Run reference unavailable",
+            )
+            context = f"{reference}   /   Read only"
+            self.output_context.setText(context.replace("&", "&&"))
+            self.output_context.setToolTip(
+                f"{case.name}\nRun reference (UTC): {reference}\n"
+                f"Internal run ID: {run_id}\nChoose another case or run"
+            )
             self._listing_summary = self._run_job_outcome_summary(str(run_id), str(case_id))
             self.output_run_summary.setText(self._listing_summary)
             path = self._selected_run_path()
@@ -4675,21 +5121,135 @@ class MainWindow(StudioPages, QMainWindow):
         if not self._listing_key or not self._listing_key[1] or self._unavailable is None:
             return
         needle = self.output_search.text().strip().casefold()
-        self._output_files = [
-            e for e in self._all_files if not needle or needle in " ".join((
-                e.artifact_id or "", e.artifact_name or "", e.display_label, str(e.path), e.status or "Available",
-                str(e.size), self._human_size(e.size), e.error_text or "",
-            )).casefold()
-        ]
-        self._batch_timer.stop()
-        self.output_table.setRowCount(0)
+        run_id = str(self._listing_key[1])
+        self._output_groups = {}
+        self._output_group_children = {}
+        self._output_lookup = {}
+        seen_paths: dict[tuple[str, str], set[str]] = {}
+        for output in self._all_files:
+            artifact_key = output.artifact_id or f"UNMAPPED:{output.path.parent}".casefold()
+            group_key = (run_id, artifact_key)
+            group = self._output_groups.setdefault(group_key, [])
+            path_key = self._output_path_key(output.path)
+            if path_key not in seen_paths.setdefault(group_key, set()):
+                group.append(output)
+                self._output_lookup[path_key] = output
+                seen_paths[group_key].add(path_key)
+
+        self._output_files = []
+        self.output_table.clear()
+        self.output_table.setSortingEnabled(True)
+        self.output_table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
         self.output_record_details.set_record([])
+        groups_added = 0
+        for group_key, entries in sorted(
+            self._output_groups.items(),
+            key=lambda value: value[0][1].casefold(),
+        ):
+            matches = [
+                output for output in entries
+                if not needle or needle in " ".join(
+                    (
+                        output.artifact_id or "",
+                        output.artifact_name or "",
+                        output.display_label,
+                        output.path.name,
+                        str(output.path),
+                        output.status or "Available",
+                        output.acquisition_status or "",
+                        str(output.size),
+                        format_decimal_size(output.size),
+                        output.error_text,
+                    )
+                ).casefold()
+            ]
+            if not matches:
+                continue
+            entries.sort(key=lambda output: (output.path.name.casefold(), str(output.path).casefold()))
+            self._output_group_children[group_key] = matches
+            self._output_files.extend(matches)
+            artifact = self.registry.by_id.get(group_key[1])
+            artifact_id = artifact.artifact_id if artifact is not None else "—"
+            artifact_name = artifact.name if artifact is not None else (
+                entries[0].artifact_name or "Recorded outputs"
+            )
+            outcomes = {output.acquisition_status for output in entries if output.acquisition_status}
+            available = [
+                output for output in entries
+                if output.status != "unavailable" and not output.is_directory
+            ]
+            unavailable = sum(
+                output.status == "unavailable" or output.is_directory
+                for output in entries
+            )
+            if len(outcomes) == 1:
+                status_text, tone = self._run_job_status(next(iter(outcomes)))
+            elif outcomes:
+                status_text, tone = "Mixed outcomes", "warning"
+            elif available and unavailable:
+                status_text, tone = "Mixed availability", "warning"
+            elif available:
+                status_text, tone = "Available", "ready"
+            else:
+                status_text, tone = "Unavailable", "error"
+            total_bytes = sum(output.size for output in available)
+            total_text = format_decimal_size(total_bytes) if available else "Unavailable"
+            parent = OutputTreeItem(
+                [
+                    artifact_id,
+                    artifact_name,
+                    status_text,
+                    total_text,
+                    f"{len(entries)} files",
+                ]
+            )
+            parent.setData(0, _OUTPUT_ROW_KIND_ROLE, "group")
+            parent.setData(0, _OUTPUT_ROW_KEY_ROLE, group_key)
+            parent.setData(2, Qt.ItemDataRole.UserRole + 1, tone)
+            parent.setData(3, Qt.ItemDataRole.UserRole + 1, total_bytes)
+            self._set_output_group_icon(parent, False)
+            self.output_table.set_item_row_height(
+                parent,
+                self.output_table.parent_row_height,
+            )
+            size_tooltip = (
+                f"Known size subtotal: {format_decimal_size(total_bytes)}. "
+                f"Size information is unavailable for {unavailable} recorded entries."
+                if unavailable and available
+                else (
+                    f"Size unavailable for {unavailable} recorded entries."
+                    if unavailable
+                    else f"Recorded size: {total_bytes:,} bytes"
+                )
+            )
+            font = QFont(parent.font(0))
+            font.setWeight(QFont.Weight.DemiBold)
+            for column in range(5):
+                parent.setFont(column, font)
+                parent.setToolTip(
+                    column,
+                    f"Artifact: {artifact_id} · {artifact_name}\n"
+                    f"Files: {len(entries)} ({len(available)} available, "
+                    f"{unavailable} unavailable)\nRecorded size: {total_bytes:,} bytes\n"
+                    f"Internal run ID: {group_key[0]}"
+                )
+            parent.setToolTip(3, size_tooltip)
+            self.output_table.addTopLevelItem(parent)
+            placeholder = OutputTreeItem(parent)
+            placeholder.setText(1, "Expand to inspect recorded files")
+            placeholder.setData(0, _OUTPUT_ROW_KIND_ROLE, "placeholder")
+            placeholder.setFlags(Qt.ItemFlag.NoItemFlags)
+            if needle:
+                self._populate_output_children(parent)
+                parent.setExpanded(True)
+            groups_added += 1
+
         count = len(self._output_files)
         warning = f" · {self._unavailable} unavailable in run" if self._unavailable else ""
-        self.output_count_label.setText(f"{count} records{warning}")
-        self.output_table.setVisible(bool(count))
-        self.outputs_empty.setVisible(not count)
-        if not count:
+        self.output_count_label.setText(f"{groups_added} artifacts · {count} files{warning}")
+        self.output_table.setVisible(bool(groups_added))
+        self.outputs_empty.setVisible(not groups_added)
+        if not groups_added:
             self.outputs_empty.title_label.setText(
                 "No matching search results" if needle else "No recorded outputs for this acquisition"
             )
@@ -4699,31 +5259,44 @@ class MainWindow(StudioPages, QMainWindow):
                 else "Choose another run or check its recorded output location."
             )
             return
-        self._next_output_batch()
-        self.output_table.selectRow(0)
+        first = self.output_table.topLevelItem(0)
+        if first is not None:
+            self.output_table.setCurrentItem(first)
+        self.output_table.fit()
         self._show_output_details()
 
-    def _next_output_batch(self):
-        start = self.output_table.rowCount()
-        end = min(start + 100, len(self._output_files))
-        self.output_table.setRowCount(end)
-        for row in range(start, end):
-            output = self._output_files[row]
+    @staticmethod
+    def _output_path_key(path: Path) -> str:
+        return os.path.normcase(os.path.abspath(os.path.normpath(str(path))))
+
+    def _set_output_group_icon(self, item, expanded: bool) -> None:
+        pixmap = svg_icon("chevron", self._palette.muted, 14).pixmap(14, 14)
+        if not expanded:
+            pixmap = pixmap.transformed(
+                QTransform().rotate(-90),
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        item.setIcon(0, QIcon(pixmap))
+
+    def _populate_output_children(self, item, *_args: Any) -> None:
+        if item.data(0, _OUTPUT_ROW_KIND_ROLE) != "group":
+            return
+        self._set_output_group_icon(item, True)
+        if item.childCount() and item.child(0).data(0, _OUTPUT_ROW_KIND_ROLE) != "placeholder":
+            return
+        item.takeChildren()
+        group_key = item.data(0, _OUTPUT_ROW_KEY_ROLE)
+        for output in self._output_group_children.get(group_key, []):
             artifact = self.registry.by_id.get(output.artifact_id or "")
             artifact_name = output.artifact_name or (
-                artifact.name
-                if artifact
-                else "Recorded output directory"
-                if output.is_directory
-                else "Artifact mapping unavailable"
+                artifact.name if artifact is not None else "Recorded output"
             )
-            status_text = "Unavailable" if output.status == "unavailable" else "Available"
-            status_tone = "error" if output.status == "unavailable" else "ready"
-            if output.is_directory and output.status == "unavailable":
+            unavailable = output.status == "unavailable" or output.is_directory
+            status_text = "Unavailable" if unavailable else "Available"
+            tone = "error" if unavailable else "ready"
+            if output.is_directory:
                 inspection = "Recorded directory unavailable"
-            elif output.is_directory:
-                inspection = "Directory"
-            elif output.status == "unavailable":
+            elif unavailable:
                 inspection = output.error_text or "Access unavailable"
             elif output.path.suffix.casefold() == ".raw":
                 inspection = "Binary · metadata only"
@@ -4733,94 +5306,676 @@ class MainWindow(StudioPages, QMainWindow):
                 inspection = "Read-only inspection"
             else:
                 inspection = "Metadata only"
-            size_text = self._human_size(output.size) if output.status != "unavailable" else "—"
+            display_name = output.path.name
+            if output.artifact_id in {"A08", "A09"}:
+                _separator, _marker, alias = output.display_label.rpartition(" — ")
+                if alias:
+                    display_name = alias
+            child = OutputTreeItem(
+                [
+                    "",
+                    display_name,
+                    status_text,
+                    format_decimal_size(output.size) if not unavailable else "Unavailable",
+                    inspection,
+                ]
+            )
+            child.setData(0, _OUTPUT_ROW_KIND_ROLE, "file")
+            child.setData(0, _OUTPUT_ROW_KEY_ROLE, self._output_path_key(output.path))
+            child.setData(2, Qt.ItemDataRole.UserRole + 1, tone)
+            child.setData(
+                3,
+                Qt.ItemDataRole.UserRole + 1,
+                output.size if not unavailable else -1,
+            )
             tooltip = (
                 f"Artifact: {artifact_name}\nFile: {output.path.name}\n"
-                f"Path: {output.path}\nInspection: {inspection}"
+                + (
+                    f"Displayed as: {display_name}\n"
+                    if display_name != output.path.name
+                    else ""
+                )
+                + f"Path: {output.path}\nAvailability: {status_text}\n"
+                f"Acquisition outcome: {output.acquisition_status or 'Not recorded'}\n"
+                f"Recorded size: {output.size:,} bytes\nInspection: {inspection}"
                 + (f"\n\n{output.error_text}" if output.error_text else "")
             )
-            self._set_table_item(
-                self.output_table,
-                row,
-                0,
-                output.artifact_id or "—",
-                tooltip=tooltip,
+            for column in range(5):
+                child.setToolTip(column, tooltip)
+            self.output_table.set_item_row_height(
+                child,
+                self.output_table.child_row_height,
             )
-            self._set_table_item(
-                self.output_table,
-                row,
-                1,
-                output.path.name,
-                tooltip=tooltip,
-            )
-            status = self._set_table_item(self.output_table, row, 2, status_text, tooltip=tooltip)
-            status.setData(Qt.UserRole + 1, status_tone)
-            self._set_table_item(
-                self.output_table,
-                row,
-                3,
-                size_text,
-                tooltip=f"{output.size:,} bytes" if output.status != "unavailable" else tooltip,
-            )
-            self._set_table_item(self.output_table, row, 4, inspection, tooltip=tooltip)
-        if start == 0:
-            self.output_table.fit()
-        if end < len(self._output_files):
-            self._batch_timer.start(12)
+            item.addChild(child)
+        self.output_table.fit()
 
-    def _show_output_details(self) -> None:
+    def _output_group_collapsed(self, item) -> None:
+        if item.data(0, _OUTPUT_ROW_KIND_ROLE) == "group":
+            self._set_output_group_icon(item, False)
+
+    def _output_item_clicked(self, item, column: int) -> None:
+        if column == 0 and item.data(0, _OUTPUT_ROW_KIND_ROLE) == "group":
+            item.setExpanded(not item.isExpanded())
+
+    def _output_item_double_clicked(self, item, _column: int) -> None:
+        if item.data(0, _OUTPUT_ROW_KIND_ROLE) == "group":
+            item.setExpanded(not item.isExpanded())
+        else:
+            self.preview_output()
+
+    def _show_output_details(self, *_args: Any) -> None:
+        item = self.output_table.currentItem()
+        if item is None:
+            self.output_record_details.set_record([])
+            return
+        if item.data(0, _OUTPUT_ROW_KIND_ROLE) == "group":
+            key = item.data(0, _OUTPUT_ROW_KEY_ROLE)
+            entries = self._output_groups.get(key, [])
+            if not entries:
+                self.output_record_details.set_record([])
+                return
+            artifact = self.registry.by_id.get(key[1])
+            artifact_id = artifact.artifact_id if artifact is not None else "—"
+            artifact_name = artifact.name if artifact is not None else (
+                entries[0].artifact_name or "Recorded outputs"
+            )
+            available = sum(
+                output.status != "unavailable" and not output.is_directory
+                for output in entries
+            )
+            unavailable = len(entries) - available
+            run_path = self._selected_run_path()
+            started = profile = "Unavailable"
+            evidence_path = ""
+            try:
+                with self.database.connect() as connection:
+                    run = connection.execute(
+                        "SELECT profile, started_at, output_path FROM runs WHERE run_id=?",
+                        (key[0],),
+                    ).fetchone()
+                if run is not None:
+                    profile = str(run["profile"])
+                    if run["started_at"]:
+                        started = self._local_timestamp(str(run["started_at"]))[0]
+                    if run_path is not None:
+                        evidence_path = self._artifact_output_directory(
+                            run_path,
+                            key[1],
+                            entries,
+                        )
+                        if evidence_path:
+                            try:
+                                resolved, _metadata = (
+                                    self.output_discovery.resolve_recorded_output(
+                                        run_path,
+                                        Path(evidence_path),
+                                    )
+                                )
+                                evidence_path = str(resolved)
+                            except ServiceError:
+                                evidence_path = ""
+            except sqlite3.Error as exc:
+                self._error(f"Could not load acquisition details: {exc}")
+            self.output_record_details.set_record(
+                [
+                    ("Artifact", f"{artifact_id} · {artifact_name}", "folder", "", 1),
+                    ("Total Recorded Files", str(len(entries)), "layers", "", 1),
+                    ("Available Files", str(available), "check", "", 1),
+                    ("Recorded Outcome", item.text(2), "activity", item.data(2, Qt.ItemDataRole.UserRole + 1), 1),
+                    ("Started (UTC)", started, "history", "", 1),
+                    ("Acquisition Profile", profile, "download", "", 1),
+                    ("Evidence Location", evidence_path, "folder", "", 1),
+                ]
+            )
+            self.output_record_details.set_evidence_location_path(
+                evidence_path,
+            )
+            self.output_record_details.setToolTip(f"Internal run ID: {key[0]}")
+            return
         output = self._selected_output()
         if output is None:
             self.output_record_details.set_record([])
             return
         artifact = self.registry.by_id.get(output.artifact_id or "")
         artifact_name = output.artifact_name or (
-            artifact.name
-            if artifact
-            else "Recorded output directory"
-            if output.is_directory
-            else "Artifact mapping unavailable"
+            artifact.name if artifact is not None else "Recorded output"
         )
-        status = "Unavailable" if output.status == "unavailable" else "Available"
-        tone = "error" if output.status == "unavailable" else "ready"
-        if output.is_directory and output.status == "unavailable":
-            inspection = "Recorded directory unavailable"
-        elif output.is_directory:
-            inspection = "Directory"
-        elif output.status == "unavailable":
-            inspection = output.error_text or "Access unavailable"
-        elif output.path.suffix.casefold() == ".raw":
-            inspection = "Binary · metadata only"
-        elif output.path.suffix.casefold() in (".csv", ".json"):
-            inspection = "Structured data"
-        elif output.path.suffix.casefold() in self.output_discovery.PREVIEW_SUFFIXES:
-            inspection = "Read-only inspection"
-        else:
-            inspection = "Metadata only"
-        self.output_record_details.set_record(
+        facts, warnings = self._output_record_facts(output)
+        fields = [
+            ("Artifact", f"{output.artifact_id or '—'} · {artifact_name}", "folder", "", 1),
+        ]
+        for title, icon in (
+            ("Hash Algorithm", "verified"),
+            ("Recorded Hash", "verified"),
+            ("Recorded Data Count", "layers"),
+            ("Recorded Field Count", "info"),
+            ("Collection Timestamp (UTC)", "history"),
+            ("File Format", "audit"),
+        ):
+            value = facts.get(title)
+            if value is not None:
+                fields.append((title, str(value), icon, "", 1))
+        fields.extend(
             [
-                ("ID", output.artifact_id or "—", "layers", "", 1),
-                ("Artifact", artifact_name, "folder", "", 1),
-                ("File name", output.path.name, "audit", "", 1),
-                ("Size", self._human_size(output.size) if status == "Available" else "—", "dashboard", "", 1),
-                ("Status", status, "activity", tone, 1),
-                ("Inspection", inspection, "info", "", 1),
+                ("Acquisition Outcome", output.acquisition_status or "Not recorded", "activity", "", 1),
+                ("Acquisition Profile", self._selected_run_profile(), "download", "", 1),
+                ("Evidence Location", str(output.path), "folder", "", 1),
             ]
         )
-        created = (
-            self._local_file_timestamp(output.created_at)[0]
-            if output.created_at is not None
-            else "Unavailable"
-        )
-        modified = self._local_file_timestamp(output.modified_at)[0]
+        self.output_record_details.set_record(fields)
+        evidence_path = ""
+        run_path = self._selected_run_path()
+        if run_path is not None and output.status != "unavailable":
+            try:
+                resolved, _metadata = self.output_discovery.resolve_recorded_output(
+                    run_path,
+                    output.path,
+                )
+                evidence_path = str(resolved)
+            except ServiceError:
+                evidence_path = ""
+        self.output_record_details.set_evidence_location_path(evidence_path)
         self.output_record_details.setToolTip(
-            f"{output.path}\nCreated: {created}\nModified: {modified}"
-            + (f"\nDetails: {output.error_text}" if output.error_text else "")
+            f"Recorded size: {format_decimal_size(output.size)}"
+            + (f"\nInspection limitations: {'; '.join(warnings)}" if warnings else "")
+            + (f"\nOutput detail: {output.error_text}" if output.error_text else "")
+        )
+    def _artifact_output_directory(
+        self,
+        run_path: Path,
+        artifact_id: str,
+        entries: list[OutputFile],
+    ) -> str:
+        artifact = self.registry.by_id.get(artifact_id)
+        if artifact is None:
+            return ""
+        directory_names = {
+            f"{artifact.artifact_id} - {artifact.name}".casefold(),
+            f"{artifact.name}_Result".casefold(),
+            f"{artifact.artifact_id} {artifact.name}_Result".casefold(),
+            f"{artifact.artifact_id} - {artifact.name}_Result".casefold(),
+        }
+        for output in entries:
+            if output.status == "unavailable":
+                continue
+            directory = output.path if output.is_directory else output.path.parent
+            for candidate in (directory, *directory.parents):
+                if candidate.name.casefold() in directory_names:
+                    if candidate == run_path or run_path in candidate.parents:
+                        return str(candidate)
+                if candidate == run_path:
+                    break
+        return ""
+
+    def _selected_run_profile(self) -> str:
+        run_id = self.output_run_combo.currentData()
+        if not run_id:
+            return "Unavailable"
+        with self.database.connect() as connection:
+            row = connection.execute(
+                "SELECT profile FROM runs WHERE run_id=?",
+                (str(run_id),),
+            ).fetchone()
+        return str(row["profile"]) if row is not None else "Unavailable"
+
+    @staticmethod
+    def _is_integrity_report_output(output: OutputFile) -> bool:
+        compact_name = "".join(
+            character
+            for character in output.path.stem.casefold()
+            if character.isalnum()
+        )
+        return (
+            "integrityreport" in compact_name
+            or ("hash" in compact_name and "timestampreport" in compact_name)
+            or compact_name.endswith("integrity")
         )
 
+    @staticmethod
+    def _integrity_path_key(value: str) -> tuple[bool, tuple[str, ...]] | None:
+        normalized = os.fsdecode(value).strip().replace("\\", "/")
+        if normalized.startswith("//?/UNC/"):
+            normalized = "//" + normalized[8:]
+        elif normalized.startswith("//?/"):
+            normalized = normalized[4:]
+        if not normalized or "\x00" in normalized:
+            return None
+        is_absolute = normalized.startswith("/") or (
+            len(normalized) >= 3
+            and normalized[1] == ":"
+            and normalized[2] == "/"
+        )
+        parts = [
+            part
+            for part in normalized.split("/")
+            if part not in {"", "."}
+        ]
+        if any(part == ".." for part in parts):
+            return None
+        return (
+            is_absolute,
+            tuple(unicodedata.normalize("NFC", part).casefold() for part in parts),
+        )
+
+    def _load_integrity_report(
+        self,
+        report: OutputFile,
+        run_path: Path,
+        case_id: str,
+        run_id: str,
+        artifact_id: str,
+    ) -> dict[str, Any]:
+        if report.status == "unavailable":
+            raise ServiceError(
+                report.error_text or "The recorded integrity report is unavailable."
+            )
+        cache_key = (case_id, run_id, artifact_id, str(report.path).casefold())
+        signature = self.output_discovery.output_signature(run_path, report.path)
+        cached = self._integrity_report_cache.get(cache_key)
+        if cached is not None and cached[0] == signature:
+            return cached[1]
+        document, signature = self.output_discovery.read_integrity_report(
+            run_path,
+            report.path,
+        )
+        self._integrity_report_cache[cache_key] = (signature, document)
+        return document
+
+    @staticmethod
+    def _integrity_payload(
+        document: dict[str, Any],
+        *,
+        run_id: str,
+        artifact_id: str,
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        document_type = document.get("document_type")
+        if document_type and document_type not in {"integrity_report", "integrity"}:
+            raise ServiceError("The associated JSON is not an integrity report.")
+        metadata = document.get("metadata")
+        if isinstance(metadata, dict):
+            report_artifact_id = metadata.get("artifact_id")
+            report_run_id = metadata.get("acquisition_run_id")
+        else:
+            report_artifact_id = document.get("artifact_id")
+            report_run_id = document.get("acquisition_run_id")
+        if report_artifact_id and str(report_artifact_id) != artifact_id:
+            raise ServiceError("The integrity report belongs to a different artifact.")
+        if report_run_id and str(report_run_id) != run_id:
+            raise ServiceError("The integrity report belongs to a different acquisition run.")
+
+        integrity = document.get("integrity")
+        if not isinstance(integrity, dict):
+            data = document.get("data")
+            integrity = data if isinstance(data, dict) else document
+        entries = integrity.get(
+            "files",
+            integrity.get("outputs", integrity.get("legacy_files", [])),
+        )
+        if isinstance(entries, dict):
+            normalized_entries = []
+            for recorded_path, details in entries.items():
+                if isinstance(details, dict):
+                    entry = dict(details)
+                    entry.setdefault("relative_path", str(recorded_path))
+                else:
+                    entry = {"relative_path": str(recorded_path), "sha256": details}
+                normalized_entries.append(entry)
+            entries = normalized_entries
+        if not isinstance(entries, list):
+            raise ServiceError("The integrity report has unsupported file metadata.")
+        return integrity, [entry for entry in entries if isinstance(entry, dict)]
+
+    def _integrity_entry_matches(
+        self,
+        record: dict[str, Any],
+        output: OutputFile,
+        report: OutputFile,
+        run_path: Path,
+        entries: list[OutputFile],
+    ) -> bool:
+        recorded_path = record.get("relative_path") or record.get("path")
+        if not isinstance(recorded_path, str) or not recorded_path:
+            recorded_path = record.get("file_name")
+        if not isinstance(recorded_path, str) or not recorded_path:
+            return False
+        recorded_key = self._integrity_path_key(recorded_path)
+        if recorded_key is None:
+            return False
+        if recorded_key[0]:
+            return recorded_key == self._integrity_path_key(str(output.path))
+
+        candidate_keys = set()
+        for base in (report.path.parent, run_path):
+            try:
+                relative_path = output.path.relative_to(base)
+            except ValueError:
+                continue
+            key = self._integrity_path_key(str(relative_path))
+            if key is not None:
+                candidate_keys.add(key)
+        if recorded_key in candidate_keys:
+            return True
+        if len(recorded_key[1]) != 1 or recorded_key[1][0] != output.path.name.casefold():
+            return False
+        same_name_count = sum(
+            entry.path.name.casefold() == output.path.name.casefold()
+            for entry in entries
+            if not entry.is_directory and not self._is_integrity_report_output(entry)
+        )
+        return same_name_count == 1
+
+    @staticmethod
+    def _integrity_entry_state(
+        record: dict[str, Any],
+        integrity: dict[str, Any],
+    ) -> tuple[str, str]:
+        status = str(record.get("verification_status") or "").strip().casefold()
+        status = status.replace("-", "_").replace(" ", "_")
+        source_hash = record.get("source_hash")
+        destination_hash = record.get("destination_hash")
+        expected_hash = record.get("sha256")
+        verification_hash = record.get("verification_sha256")
+        comparison_flags = (
+            record.get("source_copy_hash_match"),
+            record.get("hash_match"),
+            record.get("sha256_match"),
+        )
+        mismatch = (
+            any(value is False for value in comparison_flags)
+            or (
+                isinstance(verification_hash, str)
+                and isinstance(expected_hash, str)
+                and verification_hash.casefold() != expected_hash.casefold()
+            )
+            or (
+                isinstance(source_hash, str)
+                and isinstance(destination_hash, str)
+                and source_hash.casefold() != destination_hash.casefold()
+            )
+        )
+        compared_equal = (
+            any(value is True for value in comparison_flags)
+            or (
+                isinstance(verification_hash, str)
+                and isinstance(expected_hash, str)
+                and verification_hash.casefold() == expected_hash.casefold()
+            )
+            or (
+                isinstance(source_hash, str)
+                and isinstance(destination_hash, str)
+                and source_hash.casefold() == destination_hash.casefold()
+            )
+        )
+        error = record.get("error")
+        unavailable_statuses = {
+            "unavailable",
+            "not_available",
+            "error",
+            "verification_error",
+        }
+        not_applicable_statuses = {
+            "not_applicable",
+            "not_applicable_to_file",
+        }
+        if mismatch or status in {
+            "failed",
+            "verification_failed",
+            "hash_mismatch",
+            "mismatch",
+            "mismatched",
+        }:
+            state = "Verification Failed"
+        elif error or status in unavailable_statuses:
+            state = "Unavailable"
+        elif status in not_applicable_statuses:
+            state = "Not Applicable"
+        elif status == "verified" or compared_equal:
+            state = "Verified"
+        else:
+            state = "Not Verified"
+
+        algorithm = integrity.get("hash_algorithm")
+        method = record.get("verification_method") or integrity.get("verification_method")
+        verified_at = (
+            record.get("verification_timestamp_utc")
+            or record.get("verified_at_utc")
+        )
+        generated_at = integrity.get("generated_at_utc")
+        details = []
+        if isinstance(algorithm, str) and algorithm:
+            details.append(algorithm)
+        if isinstance(method, str) and method:
+            details.append(method)
+        if isinstance(verified_at, str) and verified_at:
+            details.append(f"Recorded verification time: {verified_at}.")
+        elif isinstance(generated_at, str) and generated_at:
+            details.append(f"Integrity report generated at {generated_at} UTC.")
+        if state == "Verified":
+            tooltip = (
+                "Verified in the associated recorded integrity report. "
+                "This is a recorded result, not a fresh verification."
+            )
+        elif state == "Verification Failed":
+            tooltip = "The associated integrity report records a failed verification."
+        elif state == "Unavailable":
+            tooltip = str(error or "The report could not determine this file's integrity.")
+        elif state == "Not Applicable":
+            tooltip = "The associated integrity report marks this file as not applicable."
+        elif expected_hash:
+            tooltip = "A digest is recorded, but no confirmed comparison is recorded."
+        else:
+            tooltip = "No successful per-file verification result is recorded."
+        if details:
+            tooltip += " " + " ".join(details)
+        return state, tooltip
+
+    def _integrity_verification_facts(
+        self,
+        output: OutputFile,
+        run_path: Path | None,
+    ) -> dict[str, Any]:
+        facts: dict[str, Any] = {
+            "Integrity Verification": "Not Verified",
+            "_integrity_tone": "neutral",
+            "_integrity_tooltip": "",
+        }
+
+        def set_state(state: str, tooltip: str) -> dict[str, Any]:
+            facts["Integrity Verification"] = state
+            facts["_integrity_tone"] = {
+                "Verified": "ready",
+                "Verification Failed": "error",
+                "Unavailable": "warning",
+                "Not Applicable": "neutral",
+                "Not Verified": "neutral",
+            }[state]
+            facts["_integrity_tooltip"] = tooltip
+            return facts
+
+        if output.status == "unavailable":
+            return set_state(
+                "Unavailable",
+                output.error_text or "The selected evidence file is unavailable.",
+            )
+        if output.is_directory:
+            return set_state("Not Applicable", "Directories are not individually hash-verified.")
+        if run_path is None:
+            return set_state("Unavailable", "The selected acquisition run is unavailable.")
+        try:
+            resolved_output, metadata = self.output_discovery.resolve_recorded_output(
+                run_path,
+                output.path,
+            )
+        except ServiceError as exc:
+            return set_state("Unavailable", str(exc))
+        if not stat.S_ISREG(metadata.st_mode):
+            return set_state("Not Applicable", "The selected output is not a regular evidence file.")
+        artifact_id = output.artifact_id or ""
+        run_id = str(self.output_run_combo.currentData() or "")
+        case_id = str(self.output_case_combo.currentData() or "")
+        if not artifact_id or not run_id or not case_id:
+            return set_state("Unavailable", "The selected case, run, or artifact identity is missing.")
+
+        group_entries = self._output_groups.get((run_id, artifact_id), [])
+        reports = [
+            entry
+            for entry in group_entries
+            if self._is_integrity_report_output(entry)
+        ]
+        selected_is_report = self._is_integrity_report_output(output)
+        selected_path_key = self._output_path_key(output.path)
+        associated_reports = [
+            report
+            for report in reports
+            if self._output_path_key(report.path) != selected_path_key
+        ]
+        if not associated_reports:
+            if selected_is_report:
+                return set_state(
+                    "Not Applicable",
+                    "Integrity reports are excluded from verification by their own report.",
+                )
+            return set_state(
+                "Unavailable",
+                "No associated integrity report is available for this artifact.",
+            )
+
+        matches: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        report_errors: list[str] = []
+        for report in associated_reports:
+            try:
+                document = self._load_integrity_report(
+                    report,
+                    run_path,
+                    case_id,
+                    run_id,
+                    artifact_id,
+                )
+                integrity, records = self._integrity_payload(
+                    document,
+                    run_id=run_id,
+                    artifact_id=artifact_id,
+                )
+            except ServiceError as exc:
+                report_errors.append(str(exc))
+                continue
+            matching_records = [
+                record
+                for record in records
+                if self._integrity_entry_matches(
+                    record,
+                    output,
+                    report,
+                    run_path,
+                    group_entries,
+                )
+            ]
+            if len(matching_records) > 1:
+                report_errors.append(
+                    f"Integrity report {report.path.name} contains ambiguous entries for this file."
+                )
+            elif matching_records:
+                matches.append((matching_records[0], integrity))
+
+        if report_errors:
+            return set_state("Unavailable", "; ".join(report_errors))
+        if len(matches) > 1:
+            return set_state(
+                "Unavailable",
+                "Multiple integrity reports contain a matching entry; association is ambiguous.",
+            )
+        if not matches:
+            return set_state(
+                "Unavailable",
+                "The associated integrity report does not contain this evidence file.",
+            )
+
+        record, integrity = matches[0]
+        state, tooltip = self._integrity_entry_state(record, integrity)
+        algorithm = integrity.get("hash_algorithm")
+        if isinstance(algorithm, str) and algorithm:
+            facts["Hash Algorithm"] = algorithm
+        digest = record.get("sha256")
+        if isinstance(digest, str) and digest:
+            facts["Recorded Hash"] = digest
+        return set_state(state, tooltip)
+
+    def _output_record_facts(self, output: OutputFile) -> tuple[dict[str, Any], list[str]]:
+        warnings: list[str] = []
+        run_path = self._selected_run_path()
+        facts = self._integrity_verification_facts(output, run_path)
+        if facts["Integrity Verification"] == "Unavailable":
+            warnings.append(str(facts["_integrity_tooltip"]))
+        if output.status == "unavailable" or output.is_directory:
+            warnings.append(output.error_text or "The recorded output is unavailable.")
+            if output.path.suffix:
+                facts["File Format"] = output.path.suffix.lstrip(".").upper()
+            return facts, warnings
+        if output.path.suffix.casefold() != ".json":
+            facts["File Format"] = output.path.suffix.lstrip(".").upper() or "Unknown"
+            return facts, warnings
+        if run_path is None:
+            warnings.append("The selected acquisition run is unavailable.")
+            facts["File Format"] = "JSON · metadata unavailable"
+            return facts, warnings
+        try:
+            text, truncated = self.output_discovery.preview_bounded(run_path, output.path)
+        except ServiceError as exc:
+            warnings.append(str(exc))
+            facts["File Format"] = "JSON · metadata unavailable"
+            return facts, warnings
+        if truncated:
+            warnings.append("The bounded JSON preview was truncated; record counts are unavailable.")
+            facts["File Format"] = "JSON · preview truncated"
+            return facts, warnings
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError:
+            warnings.append("The selected JSON report is malformed.")
+            facts["File Format"] = "JSON · malformed"
+            return facts, warnings
+        facts["File Format"] = "JSON"
+        if not isinstance(document, dict):
+            return facts, warnings
+
+        collection = document.get("collection")
+        if isinstance(collection, dict):
+            timestamp = collection.get("ended_at_utc") or collection.get("started_at_utc")
+            if isinstance(timestamp, str) and timestamp:
+                facts["Collection Timestamp (UTC)"] = self._local_timestamp(
+                    timestamp.replace("Z", "+00:00")
+                )[0]
+        data = document.get("data")
+        records = data if isinstance(data, list) else None
+        if isinstance(data, dict):
+            record_keys = {
+                "records", "entries", "processes", "threads", "connections",
+                "history", "events", "registry_entries", "accounts", "users", "services",
+            }
+            candidates = [
+                value for key, value in data.items()
+                if key.casefold() in record_keys and isinstance(value, list)
+            ]
+            if len(candidates) == 1:
+                records = candidates[0]
+        if records is not None:
+            facts["Recorded Data Count"] = len(records)
+            fields = {
+                name
+                for record in records
+                if isinstance(record, dict)
+                for name in record
+                if isinstance(name, str)
+            }
+            if fields:
+                facts["Recorded Field Count"] = len(fields)
+        return facts, warnings
+
     def _selected_output(self) -> OutputFile | None:
-        row = self.output_table.currentRow()
-        return self._output_files[row] if 0 <= row < len(self._output_files) else None
+        item = self.output_table.currentItem()
+        if item is None or item.data(0, _OUTPUT_ROW_KIND_ROLE) != "file":
+            return None
+        return self._output_lookup.get(item.data(0, _OUTPUT_ROW_KEY_ROLE))
 
     def open_output_folder(self) -> None:
         output = self._selected_output()
@@ -4834,10 +5989,13 @@ class MainWindow(StudioPages, QMainWindow):
             if output is not None
             else run_path
         )
-        if not target.exists() and target != run_path:
-            target = target.parent
         try:
-            resolved = self.output_discovery.resolve_output(target)
+            try:
+                resolved = self.output_discovery.resolve_output(target)
+            except ServiceError:
+                if target == run_path:
+                    raise
+                resolved = self.output_discovery.resolve_output(target.parent)
             if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(resolved))):
                 raise ServiceError(f"Windows could not open this folder: {resolved}")
         except ServiceError as exc:
@@ -4855,7 +6013,7 @@ class MainWindow(StudioPages, QMainWindow):
             output.artifact_id or "No recorded artifact ID",
             output.artifact_name or output.display_label,
             f"Type: {output.path.suffix or 'Unknown'}",
-            f"Size: {output.size:,} bytes" if not error else "Size unavailable",
+            f"Size: {format_decimal_size(output.size)}" if not error else "Size unavailable",
             f"Created: {self._local_file_timestamp(output.created_at)[0] if output.created_at else 'Unavailable'}",
             f"Modified: {self._local_file_timestamp(output.modified_at)[0] if output.modified_at else 'Unavailable'}",
             output.error_text or "Metadata only",
@@ -4879,12 +6037,103 @@ class MainWindow(StudioPages, QMainWindow):
         QApplication.clipboard().setText(str(output.path))
         self._success("Path copied.")
 
+    def _copy_recorded_hash(self, digest: str) -> None:
+        if not digest:
+            return
+        button = self.output_record_details.findChild(
+            QPushButton,
+            "btnCopyRecordedHash",
+        )
+        if button is None or button.property("recordedHash") != digest:
+            return
+        QApplication.clipboard().setText(digest)
+        copy_token = int(button.property("copyToken") or 0) + 1
+        button.setProperty("copyToken", copy_token)
+        button.setText("Copied")
+
+        def restore_label(
+            target=button,
+            copied_digest=digest,
+            expected_token=copy_token,
+        ) -> None:
+            if (
+                target.property("recordedHash") == copied_digest
+                and target.property("copyToken") == expected_token
+                and target.text() == "Copied"
+            ):
+                target.setText("Copy")
+
+        QTimer.singleShot(1500, restore_label)
+
+    def _handle_output_evidence_path_action(self, action: str, path: str) -> None:
+        run_path = self._selected_run_path()
+        if run_path is None:
+            self._error(ServiceError("The selected acquisition run is unavailable."))
+            return
+        try:
+            resolved, metadata = self.output_discovery.resolve_recorded_output(
+                run_path,
+                Path(path),
+            )
+            if action == "open-folder":
+                directory = resolved if stat.S_ISDIR(metadata.st_mode) else resolved.parent
+                directory, directory_metadata = (
+                    self.output_discovery.resolve_recorded_output(
+                        run_path,
+                        directory,
+                    )
+                )
+                if not stat.S_ISDIR(directory_metadata.st_mode):
+                    raise ServiceError(
+                        f"The selected evidence folder is unavailable: {directory}"
+                    )
+                opened = QDesktopServices.openUrl(
+                    QUrl.fromLocalFile(str(directory))
+                )
+                if not opened:
+                    raise ServiceError(
+                        f"Windows could not open this evidence folder: {directory}"
+                    )
+                return
+            if action == "copy-path":
+                QApplication.clipboard().setText(str(resolved))
+                button = self.output_record_details.findChild(
+                    QPushButton,
+                    "btnCopyEvidencePath",
+                )
+                if button is not None:
+                    button.setText("Copied")
+                    QTimer.singleShot(1200, lambda target=button: target.setText("Copy path"))
+                return
+        except ServiceError as exc:
+            self._error(exc)
+
     def refresh_history(self, case_id: str | None = None) -> None:
         self._history_loaded = True
         search = self.history_search.text().strip().casefold()
         runs = self.acquisition.query_runs(case_id, "")
         visible_runs = []
         cases = {c.case_id: c for c in self.case_service.list_cases()}
+        references = readable_run_references(
+            (
+                cases[run["case_id"]].reference,
+                str(run["profile"]),
+                run["started_at"],
+                str(run["run_id"]),
+                str(run["output_path"]),
+            )
+            for run in runs
+            if run["case_id"] in cases
+        )
+        references = {
+            run_id: (
+                "Run reference unavailable"
+                if reference == run_id
+                else reference
+            )
+            for run_id, reference in references.items()
+        }
+        self._history_run_references = references
         job_counts = {}
         with self.database.connect() as connection:
             for record in connection.execute(
@@ -4903,6 +6152,10 @@ class MainWindow(StudioPages, QMainWindow):
                     run["profile"],
                     run["status"],
                     run["run_id"],
+                    references.get(
+                        str(run["run_id"]),
+                        "Run reference unavailable",
+                    ),
                     run["started_at"] or run["created_at"],
                     outcomes,
                 )
@@ -4924,7 +6177,7 @@ class MainWindow(StudioPages, QMainWindow):
             self._set_table_item(self.history_table, row, 1, run["profile"], run["run_id"])
             badge_text, badge_tone = self._run_job_status(run["status"])
             if run["status"] == "partial":
-                badge_text, badge_tone = "Partial", "warning"
+                badge_text, badge_tone = "Partial", "ready"
             status = self._set_table_item(self.history_table, row, 2, badge_text, run["run_id"], run["error_summary"] or "")
             status.setData(Qt.UserRole + 1, badge_tone)
             started = run["started_at"] or run["created_at"]
@@ -4941,9 +6194,13 @@ class MainWindow(StudioPages, QMainWindow):
                 self.history_table,
                 row,
                 4,
-                str(run["run_id"])[:10],
+                references.get(
+                    str(run["run_id"]),
+                    "Run reference unavailable",
+                ),
                 str(run["run_id"]),
-                f"Full run ID: {run['run_id']}\nOutput: {run['output_path']}",
+                f"Run reference (UTC): {references.get(str(run['run_id']), 'Run reference unavailable')}\n"
+                f"Full internal run ID: {run['run_id']}\nOutput: {run['output_path']}",
             )
             self._set_table_item(
                 self.history_table,
@@ -4955,11 +6212,10 @@ class MainWindow(StudioPages, QMainWindow):
         has_runs = bool(visible_runs)
         self.history_table.setVisible(has_runs)
         self.history_empty.setVisible(not has_runs)
-        self.history_record_details.set_record([])
         if has_runs:
             self.history_table.selectRow(0)
-            self._show_history_details()
         self.history_table.fit()
+        self.history_table.refresh_expanded_rows()
 
     def _selected_history_run_id(self) -> str | None:
         row = self.history_table.currentRow()
@@ -4994,36 +6250,45 @@ class MainWindow(StudioPages, QMainWindow):
         summary = [f"{count} {label}" for label, count in values if count]
         return " · ".join(summary) if summary else "No collector outcomes recorded"
 
-    def _show_history_details(self) -> None:
-        run_id = self._selected_history_run_id()
-        entry = getattr(self, "_visible_history_runs", {}).get(run_id or "")
-        if entry is None:
-            self.history_record_details.set_record([])
-            return
-        run, case, outcomes = entry
-        started = run["started_at"] or run["created_at"]
-        status, tone = self._run_job_status(str(run["status"]))
-        self.history_record_details.set_record(
-            [
-                ("Case", case.reference or case.name, "folder", "", 1),
-                ("Profile", str(run["profile"]), "download", "", 1),
-                ("Status", status, "activity", tone, 1),
-                ("Started (UTC)", self._local_timestamp(started)[0], "history", "", 1),
-                ("Run ID", str(run["run_id"]), "layers", "", 1),
-                ("Outcomes", outcomes, "dashboard", "", 1),
-            ]
-        )
-        self.history_record_details.setToolTip(
-            f"Case: {case.name}\nOutput path: {run['output_path']}\n"
-            f"Original timestamp: {started}"
-        )
-
     def _history_run(self) -> sqlite3.Row | None:
         run_id = self._selected_history_run_id()
         if run_id is None:
             return None
         with self.database.connect() as connection:
             return connection.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
+
+    def show_history_outcomes(self) -> None:
+        run = self._history_run()
+        if run is None:
+            return
+        with self.database.connect() as connection:
+            jobs = list(
+                connection.execute(
+                    "SELECT artifact_id, artifact_name, status, error_text "
+                    "FROM run_jobs WHERE run_id=? ORDER BY sequence",
+                    (run["run_id"],),
+                )
+            )
+        reference = self._history_run_references.get(
+            str(run["run_id"]),
+            "Run reference unavailable",
+        )
+        details = []
+        for job in jobs:
+            status, _tone = self._run_job_status(str(job["status"]))
+            details.append(
+                f"{job['artifact_id']} · {job['artifact_name']}\n"
+                f"Outcome: {status}"
+                + (f"\nDetails: {job['error_text']}" if job["error_text"] else "")
+            )
+        text = "\n\n".join(details) or "No artifact outcomes were recorded for this run."
+        dialog = self._dialog(f"Outcomes · {reference}")
+        viewer = QPlainTextEdit(text)
+        viewer.setReadOnly(True)
+        viewer.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        dialog.layout().addWidget(viewer)
+        dialog.exec()
+        dialog.deleteLater()
 
     def open_history_run(self) -> None:
         run = self._history_run()
@@ -5086,74 +6351,226 @@ class MainWindow(StudioPages, QMainWindow):
         query = self.audit_search.text().strip().casefold()
         events = []
         with self.database.connect() as connection:
-            run_cases = {r["run_id"]: r["case_id"] for r in connection.execute("SELECT run_id,case_id FROM runs")}
+            runs = {r["run_id"]: r for r in connection.execute("SELECT run_id,case_id,profile FROM runs")}
+            cancelled_at = {}
+            for job in connection.execute(
+                "SELECT run_id,artifact_id FROM run_jobs WHERE status='cancelled' "
+                "AND started_at IS NOT NULL ORDER BY started_at"
+            ):
+                cancelled_at[job["run_id"]] = job["artifact_id"]
         for event in self.audit.query("", self.audit_severity.currentText()):
-            case_id = event["case_id"] or run_cases.get(event["run_id"])
+            run = runs.get(event["run_id"])
+            case_id = event["case_id"] or (run["case_id"] if run else None)
             reference = cases.get(case_id, case_id or "—")
-            title = self._activity_title(event["action"])
+            action = str(event["action"])
+            title = self._activity_title(action)
             raw = event["details_json"] or "{}"
-            try:
-                value = json.loads(raw)
-                parts = []
-                if isinstance(value, dict):
-                    for key, item in value.items():
-                        if item is None or item == "":
-                            continue
-                        title_text = key.replace("_", " ").capitalize()
-                        if isinstance(item, (list, dict)):
-                            parts.append(f"{len(item)} {title_text.lower()}")
-                        else:
-                            parts.append(f"{title_text} {item}")
-                summary = " · ".join(parts) if isinstance(value, dict) else raw
-            except (ValueError, TypeError):
-                summary = raw
+            summary = self._audit_details_summary(str(raw), action)
+            if run and action in {"acquisition.started", "acquisition.cancelled"}:
+                profile = str(run["profile"] or "").title()
+                if action == "acquisition.cancelled":
+                    target = cancelled_at.get(event["run_id"])
+                    prefix = f"{profile} acquisition cancelled"
+                    if target:
+                        prefix += f" during {target}"
+                    summary = prefix if summary == "-" else f"{prefix} · {summary}"
+                elif summary == "-":
+                    summary = f"{profile} acquisition started"
             utc = self._local_timestamp(event["timestamp"])[0]
             if query and query not in " ".join([reference, title, summary, utc, *map(str, event)]).casefold():
                 continue
-            if len(summary) > 88:
-                summary = summary[:87].rstrip() + "…"
             events.append((event, reference, title, summary or "—", utc))
         self._visible_audit_events = events
+        self._visible_audit_events_by_id = {
+            str(event["event_id"]): event
+            for event, _reference, _title, _summary, _utc in events
+        }
         self.audit_table.clearSelection()
         self.audit_table.setCurrentCell(-1, -1)
         self.audit_table.setRowCount(len(events))
         for row, (event, reference, title, summary, utc) in enumerate(events):
             severity = event["severity"].lower()
-            tone = {"error": "error", "warning": "warning"}.get(severity, "info")
-            status = self._set_table_item(self.audit_table, row, 1, severity.title(), event["event_id"])
+            completion_badges = {
+                "artifact.cancelled": ("Cancelled", "warning"),
+                "acquisition.cancelled": ("Cancelled", "warning"),
+                "artifact.succeeded": ("Successful", "success"),
+                "acquisition.succeeded": ("Successful", "success"),
+                "artifact.partial": ("Partial", "partial"),
+                "acquisition.partial": ("Partial", "partial"),
+            }
+            if severity != "error":
+                completion_badges["readiness.checked"] = ("Check", "info")
+            completion = completion_badges.get(str(event["action"]))
+            if completion is None:
+                status_text = severity.title()
+                tone = {"error": "error", "warning": "warning"}.get(severity, "info")
+            else:
+                status_text, tone = completion
+            status = self._set_table_item(
+                self.audit_table,
+                row,
+                1,
+                status_text,
+                event["event_id"],
+                f"Recorded severity: {severity.title()}\n"
+                f"Action: {event['action']}\nEvent ID: {event['event_id']}",
+            )
             status.setData(Qt.UserRole + 1, tone)
             for col, caption, key in ((0, utc, "timestamp"), (2, title, "action"),
                                       (3, reference, "case_id"), (4, summary, "details_json")):
-                self._set_table_item(self.audit_table, row, col, caption, event["event_id"], str(event[key] or caption))
+                tooltip = str(event[key] or caption)
+                if col == 0:
+                    tooltip = (
+                        f"Stored UTC timestamp: {event['timestamp']}\n"
+                        f"Pakistan Standard Time: {self._pakistan_timestamp(str(event['timestamp']))}"
+                    )
+                self._set_table_item(
+                    self.audit_table,
+                    row,
+                    col,
+                    caption,
+                    event["event_id"],
+                    tooltip,
+                )
+            self.audit_table.set_full_text(
+                row,
+                4,
+                summary
+                if action in {
+                    "artifact.started",
+                    "artifact.succeeded",
+                    "artifact.partial",
+                    "artifact.failed",
+                    "acquisition.succeeded",
+                    "acquisition.partial",
+                }
+                else str(event["details_json"] or "{}"),
+            )
         self.audit_count_label.setText(f"{len(events)} records")
         self.audit_empty.setVisible(not events)
         self.audit_table.setVisible(bool(events))
         self.audit_table.fit()
+        self.audit_table.refresh_expanded_rows()
         if events:
             self.audit_table.selectRow(0)
-        self._show_audit_details()
 
-    def _show_audit_details(self) -> None:
-        row = self.audit_table.currentRow()
-        if not 0 <= row < len(self._visible_audit_events):
-            self.audit_record_details.set_record([])
-            return
-        event, reference, title, summary, utc = self._visible_audit_events[row]
-        severity = event["severity"].lower()
-        tone = {"error": "error", "warning": "warning"}.get(severity, "info")
-        self.audit_record_details.set_record([
-            ("Time (UTC)", utc, "history", "", 1),
-            ("Time (PKT)", self._pakistan_timestamp(event["timestamp"]), "history", "", 1),
-            ("Case", reference, "folder", "", 1),
-            ("Severity", severity.title(), "activity", tone, 1),
-            ("Activity", title, "activity", "", 1),
-            ("Details", summary, "audit", "", 1),
-        ])
+    @staticmethod
+    def _audit_details_summary(raw: str, action: str = "") -> str:
+        try:
+            value = json.loads(raw)
+        except (ValueError, TypeError):
+            return raw or "—"
+
+        if isinstance(value, dict):
+            if not value:
+                return "—"
+            if action == "readiness.checked":
+                count = value.get("visible_count")
+                return f"{count} compatibility checks" if count is not None else "Compatibility check completed"
+            if action in {"acquisition.plan_reviewed", "acquisition.queued"}:
+                parts = [str(value["profile"])] if value.get("profile") else []
+                for key in ("selected", "scheduled", "blocked"):
+                    if isinstance(value.get(key), list):
+                        parts.append(f"{len(value[key])} {key}")
+                if parts and not value.get("error"):
+                    return " · ".join(parts)
+            if action.startswith("acquisition.") and isinstance(value.get("error"), str):
+                if set(value) == {"error"}:
+                    return value["error"].strip() or "-"
+            if action == "artifact.cancelled" and value.get("artifact_id"):
+                return f"Cancelled during {value['artifact_id']}"
+            if action in {
+                "artifact.started",
+                "artifact.succeeded",
+                "artifact.partial",
+                "artifact.failed",
+            }:
+                parts = []
+                artifact_id = value.get("artifact_id")
+                if artifact_id is not None and str(artifact_id).strip():
+                    parts.append(f"Artifact ID: {artifact_id}")
+                if "exit_code" in value and value["exit_code"] is not None:
+                    parts.append(f"Exit code: {value['exit_code']}")
+                error = value.get("error")
+                reason = value.get("reason")
+                if (
+                    (error is None or not str(error).strip())
+                    and reason is not None
+                    and str(reason).strip()
+                ):
+                    error = reason
+                if error is not None and str(error).strip():
+                    rendered_error = (
+                        json.dumps(error, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+                        if isinstance(error, (dict, list))
+                        else str(error)
+                    )
+                    parts.append(rendered_error)
+                remaining = {
+                    key: item
+                    for key, item in value.items()
+                    if key not in {"artifact_id", "exit_code", "error", "reason"}
+                    and item is not None
+                    and item != ""
+                }
+                if remaining:
+                    parts.extend(
+                        MainWindow._audit_key_value_summary(remaining)
+                    )
+                return " · ".join(parts) or "—"
+            return " · ".join(MainWindow._audit_key_value_summary(value))
+
+        if isinstance(value, list):
+            return json.dumps(
+                value,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ) if value else "—"
+        if value is None or value == "":
+            return "—"
+        if isinstance(value, bool):
+            return "Yes" if value else "No"
+        return str(value)
+
+    @staticmethod
+    def _audit_key_value_summary(value: dict[str, Any]) -> list[str]:
+        acronyms = {
+            "id": "ID",
+            "utc": "UTC",
+            "sha256": "SHA-256",
+            "json": "JSON",
+        }
+        parts = []
+        for key, item in value.items():
+            label_parts = [
+                acronyms.get(word.casefold(), word.capitalize())
+                for word in str(key).replace("_", " ").split()
+            ]
+            label_text = " ".join(label_parts)
+            if item is None or item == "":
+                continue
+            elif isinstance(item, (dict, list)):
+                rendered = json.dumps(
+                    item,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                    sort_keys=True,
+                )
+            elif isinstance(item, bool):
+                rendered = "Yes" if item else "No"
+            else:
+                rendered = str(item)
+            parts.append(rendered if key == "error" else f"{label_text}: {rendered}")
+        return parts
 
     def _audit_text(self):
         row = self.audit_table.currentRow()
-        if 0 <= row < len(self._visible_audit_events):
-            return json.dumps(dict(self._visible_audit_events[row][0]), ensure_ascii=False, indent=2)
+        if row >= 0:
+            item = self.audit_table.item(row, 0)
+            event_id = str(item.data(Qt.ItemDataRole.UserRole) or "") if item else ""
+            event = getattr(self, "_visible_audit_events_by_id", {}).get(event_id)
+            if event is not None:
+                return json.dumps(dict(event), ensure_ascii=False, indent=2)
         return ""
 
     def _inspect_event(self):
@@ -5198,8 +6615,6 @@ class MainWindow(StudioPages, QMainWindow):
             for control in controls:
                 control.blockSignals(False)
         self._resource_timer.start(int(values["resource_interval"]) * 1000)
-        self.storage_parent_label.setText(str(values["storage_parent"] or StorageService.default_parent()))
-        self.storage_parent_label.setToolTip(self.storage_parent_label.text())
         if hasattr(self, "collect_prerequisite_button"):
             self._update_prerequisite_controls()
 
@@ -5240,8 +6655,6 @@ class MainWindow(StudioPages, QMainWindow):
             valid = StorageService.validate_parent(Path(path))
             self.preferences.set("storage_parent", str(valid))
             self.preferences.set("storage_parent_migrated", True)
-            self.storage_parent_label.setText(str(valid))
-            self.storage_parent_label.setToolTip(str(valid))
             self.audit.record("settings.storage_parent_changed", details={"path": str(valid)})
             self._invalidate_plan_review()
             self._update_selection_summary()
@@ -5327,6 +6740,10 @@ class MainWindow(StudioPages, QMainWindow):
             chart.set_palette(palette)
         for record_panel in self.findChildren(RecordDetailsPanel):
             record_panel.set_palette(palette)
+        if hasattr(self, "output_table"):
+            for index in range(self.output_table.topLevelItemCount()):
+                item = self.output_table.topLevelItem(index)
+                self._set_output_group_icon(item, item.isExpanded())
         if hasattr(self, "dashboard_outcome_chart"):
             self.dashboard_outcome_chart.set_palette(palette)
         for empty_state in (
@@ -5413,12 +6830,12 @@ class MainWindow(StudioPages, QMainWindow):
         if item is None:
             self.catalogue_detail_name.setText("Select an artifact for details")
             self.catalogue_detail_description.clear()
-            self.catalogue_readiness_notes.setText("Readiness notes appear here.")
             self.catalogue_technical_text.clear()
+            self.catalogue_dependencies.clear()
+            self.catalogue_output_text.clear()
+            QTimer.singleShot(0, self._resize_catalogue_details)
             return
         artifact = self.registry.by_id[str(item.data(Qt.ItemDataRole.UserRole))]
-        status = self._artifact_check_status[artifact.artifact_id]
-        status_detail = self._artifact_check_details[artifact.artifact_id]
         _, _, readiness_detail = self._artifact_presentation(artifact.artifact_id)
         self.catalogue_detail_name.setText(f"{artifact.artifact_id} · {artifact.name}")
         review_status, review_tone = self._catalogue_review_status(artifact.artifact_id)
@@ -5432,8 +6849,6 @@ class MainWindow(StudioPages, QMainWindow):
         requirement_items = [requirements] if requirements else []
         if artifact.requires_elevation and "admin" not in requirements.lower():
             requirement_items.append("Windows administrator approval")
-        if artifact.prerequisites:
-            requirement_items.append(f"Prerequisite artifacts: {', '.join(artifact.prerequisites)}")
         self.catalogue_detail_name.setToolTip(self._artifact_category(artifact.artifact_id))
         overview_sections = (
             ("What it collects", details.get("what") or "Description unavailable."),
@@ -5446,16 +6861,12 @@ class MainWindow(StudioPages, QMainWindow):
                 else "None documented.",
             ),
         )
-        self.catalogue_detail_description.setPlainText(
-            "\n".join(f"{heading}\n{content}" for heading, content in overview_sections)
+        self.catalogue_detail_description.set_formatted_text(
+            "\n\n".join(
+                f"{heading}\n{content}" for heading, content in overview_sections
+            ),
+            ("What it collects", "Source", "Output", "Requirements"),
         )
-        preflight_status = "completed" if status == "Checked" else status
-        readiness_notes = [f"Technical preflight: {preflight_status}. {status_detail}"]
-        if readiness_detail:
-            readiness_notes.append(f"Execution readiness: {readiness_detail}")
-        if artifact.blockers:
-            readiness_notes.append(f"Known blockers: {', '.join(artifact.blockers)}")
-        self.catalogue_readiness_notes.setText("\n".join(readiness_notes) or "No readiness warnings.")
         self.catalogue_technical_text.set_formatted_text(
             self._catalogue_technical_details(artifact),
             (
@@ -5466,8 +6877,8 @@ class MainWindow(StudioPages, QMainWindow):
                 "Limitations",
             ),
         )
-        self._populate_catalogue_dependencies(artifact)
-        self.output_info.set_formatted_text(
+        self._populate_catalogue_dependencies(artifact, readiness_detail)
+        self.catalogue_output_text.set_formatted_text(
             self._catalogue_output_details(artifact),
             (
                 "Information collected",
@@ -5478,18 +6889,16 @@ class MainWindow(StudioPages, QMainWindow):
                 "Limitations",
             ),
         )
+        QTimer.singleShot(0, self._resize_catalogue_details)
 
-    def _catalogue_technical_details(self, artifact: Artifact) -> str:
+    @staticmethod
+    def _catalogue_technical_details(artifact: Artifact) -> str:
         details = artifact.details
         requirements = details.get("requirements") or "Not specified in registered metadata."
         if artifact.requires_elevation:
             requirements += "\n- The registered artifact requires administrator approval."
-        if artifact.prerequisites:
-            requirements += "\n- Prerequisite artifact IDs: " + ", ".join(artifact.prerequisites)
         limitations = list(filter(None, (
             details.get("limitations"),
-            artifact.readiness_reason,
-            *artifact.blockers,
         )))
         if not limitations:
             limitations = ["No additional artifact-specific limitation is recorded in the registry."]
@@ -5502,63 +6911,71 @@ class MainWindow(StudioPages, QMainWindow):
                 else "No collection method or mechanism is documented in registered metadata."
             )
         )
-        return "\n\n".join((
+        sections = [
             f"Collection source\n{details.get('source') or 'Not specified in registered metadata.'}",
             f"Collection method\n{method}",
             f"Technical characteristics\n"
             f"{details.get('characteristics') or details.get('what') or 'Not specified in registered metadata.'}",
             f"Access requirements\n{requirements}",
             f"Limitations\n" + "\n".join(f"- {item}" for item in limitations),
-        ))
+        ]
+        return "\n\n".join(sections)
 
-    def _populate_catalogue_dependencies(self, artifact: Artifact) -> None:
-        layout = self.dependencies.layout()
-        while layout.count():
-            item = layout.takeAt(0)
-            widget = item.widget()
-            if widget is not None:
-                widget.deleteLater()
+    def _populate_catalogue_dependencies(
+        self,
+        artifact: Artifact,
+        readiness_detail: str = "",
+    ) -> None:
         details = artifact.details
-
-        heading = QLabel("Prerequisite artifacts")
-        heading.setObjectName("sectionTitle")
-        layout.addWidget(heading)
         if artifact.prerequisites:
+            prerequisites = []
             for prerequisite_id in artifact.prerequisites:
                 prerequisite = self.registry.by_id.get(prerequisite_id)
-                name = prerequisite.name if prerequisite is not None else "Unregistered prerequisite"
-                item = QLabel(f"{prerequisite_id} — {name}")
-                item.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-                item.setWordWrap(True)
-                layout.addWidget(item)
+                name = (
+                    prerequisite.name
+                    if prerequisite is not None
+                    else "Unregistered prerequisite"
+                )
+                prerequisites.append(f"- {prerequisite_id} — {name}")
         else:
-            item = QLabel("No prerequisite artifact is required.")
-            item.setWordWrap(True)
-            item.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-            layout.addWidget(item)
-
-        software_heading = QLabel("Software and platform requirements")
-        software_heading.setObjectName("sectionTitle")
-        layout.addWidget(software_heading)
+            prerequisites = ["No prerequisite artifact is required."]
         requirements = details.get("requirements") or "Not specified in registered metadata."
-        requirement_label = QLabel(requirements)
-        requirement_label.setWordWrap(True)
-        requirement_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(requirement_label)
-
-        permission_heading = QLabel("Permission requirements")
-        permission_heading.setObjectName("sectionTitle")
-        layout.addWidget(permission_heading)
-        permission_label = QLabel(
+        permission = (
             "Windows administrator approval is required."
             if artifact.requires_elevation
             else "No elevation requirement is registered for this artifact."
         )
-        permission_label.setWordWrap(True)
-        permission_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(permission_label)
-
-        layout.addStretch(1)
+        readiness_items: list[str] = []
+        for value in (readiness_detail, artifact.readiness_reason):
+            clean_value = value.strip()
+            if clean_value and clean_value.casefold() not in {
+                existing.casefold() for existing in readiness_items
+            }:
+                readiness_items.append(clean_value)
+        sections = [
+            "Prerequisite artifacts\n" + "\n".join(prerequisites),
+            f"Software and platform requirements\n{requirements}",
+            f"Permission requirements\n{permission}",
+        ]
+        if readiness_items:
+            sections.append(
+                "Execution readiness\n" + "\n".join(readiness_items)
+            )
+        if artifact.blockers:
+            sections.append(
+                "Known blockers\n"
+                + "\n".join(f"- {blocker}" for blocker in artifact.blockers)
+            )
+        self.catalogue_dependencies.set_formatted_text(
+            "\n\n".join(sections),
+            (
+                "Prerequisite artifacts",
+                "Software and platform requirements",
+                "Permission requirements",
+                "Execution readiness",
+                "Known blockers",
+            ),
+        )
 
     def _catalogue_output_details(self, artifact: Artifact) -> str:
         details = artifact.details
@@ -5602,13 +7019,30 @@ class MainWindow(StudioPages, QMainWindow):
         if needle:
             lines = [line for line in lines if needle in line.casefold()]
         text = "\n".join(lines)[-200_000:]
+        scroll = self.diagnostics.verticalScrollBar()
+        position = scroll.value()
         self.diagnostics.setPlainText(text)
-        if self.diagnostics_autoscroll.isChecked():
-            self.diagnostics.verticalScrollBar().setValue(self.diagnostics.verticalScrollBar().maximum())
+        scroll.setValue(position)
 
     def show_readiness(self) -> None:
-        self.navigate("settings")
-        self._refresh_settings_readiness(record=True)
+        if getattr(self, "_readiness_check_dialog", None) is not None:
+            dialog = self._readiness_check_dialog
+            if dialog.isVisible():
+                dialog.raise_()
+                dialog.activateWindow()
+                return
+        findings = self._refresh_settings_readiness(record=True)
+        dialog = ReadinessCheckDialog(
+            self,
+            findings,
+            lambda: self._refresh_settings_readiness(record=True),
+        )
+        self._readiness_check_dialog = dialog
+        dialog.finished.connect(
+            lambda *_: setattr(self, "_readiness_check_dialog", None)
+        )
+        dialog.finished.connect(dialog.deleteLater)
+        dialog.open()
 
     def _refresh_settings_readiness(self, *, record: bool = False) -> list[Any]:
         findings = self.readiness.probe(self._storage_parent())
@@ -5621,14 +7055,18 @@ class MainWindow(StudioPages, QMainWindow):
             self._readiness_status = "Review"
         else:
             self._readiness_status = "No issues found"
-        self.readiness_button.setText(self._readiness_status)
+        self.readiness_button.setText("Readiness Check")
         self.readiness_button.setToolTip("Open readiness checks")
         self._fit_header()
         if record:
             self.audit.record(
                 "readiness.checked",
                 severity="error" if has_errors else ("warning" if has_warnings else "info"),
-                details={"finding_count": len(findings)},
+                details={
+                    "finding_count": len(findings),
+                    "visible_count": len({f.title for f in findings}.intersection(
+                        ReadinessCheckDialog._VISIBLE_CHECK_TITLES)),
+                },
             )
             self.refresh_activity_timeline()
         return findings
@@ -5639,6 +7077,11 @@ class MainWindow(StudioPages, QMainWindow):
         query = QLineEdit()
         query.setPlaceholderText("Type an action or page name")
         results = QListWidget()
+        go_button = QPushButton("Go to")
+        go_button.setObjectName("btnCommandPaletteGo")
+        go_button.setProperty("buttonRole", "primary")
+        go_button.setEnabled(False)
+        go_button.setAutoDefault(False)
         actions = [
             ("Dashboard", lambda: self.navigate("dashboard")),
             ("Cases", lambda: self.navigate("cases")),
@@ -5667,6 +7110,7 @@ class MainWindow(StudioPages, QMainWindow):
                 item = results.item(index)
                 item.setHidden(text.casefold() not in item.text().casefold())
             results.setCurrentRow(next((i for i in range(results.count()) if not results.item(i).isHidden()), -1))
+            go_button.setEnabled(results.currentItem() is not None)
         def run_selected() -> None:
             item = results.currentItem()
             if item is None:
@@ -5676,11 +7120,25 @@ class MainWindow(StudioPages, QMainWindow):
                     dialog.accept()
                     callback()
                     return
+        def go_selected() -> None:
+            if go_button.isEnabled():
+                run_selected()
         filter_actions("")
         query.textChanged.connect(filter_actions)
         results.itemActivated.connect(lambda _item: run_selected())
+        results.itemSelectionChanged.connect(
+            lambda: go_button.setEnabled(results.currentItem() is not None)
+        )
+        results.itemClicked.connect(
+            lambda _item: go_button.setEnabled(results.currentItem() is not None)
+        )
         query.returnPressed.connect(run_selected)
-        dialog.resize(500, 420)
+        go_button.clicked.connect(go_selected)
+        footer = QHBoxLayout()
+        footer.addStretch(1)
+        footer.addWidget(go_button)
+        layout.addLayout(footer)
+        dialog.resize(500, 470)
         query.setFocus()
         dialog.exec()
         dialog.deleteLater()
