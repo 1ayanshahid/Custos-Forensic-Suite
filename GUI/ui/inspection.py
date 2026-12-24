@@ -6,7 +6,7 @@ import io
 import json
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal, Slot
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal, Slot
 from PySide6.QtGui import QKeySequence, QShortcut, QTextCursor
 from PySide6.QtWidgets import (
     QAbstractItemView, QDialog, QLineEdit, QPlainTextEdit, QSplitter,
@@ -62,11 +62,19 @@ class OutputReader(QObject):
             self.ready.emit(entries, error)
 
 
+def _resize_json_columns(tree: QTreeWidget) -> None:
+    for column in range(tree.columnCount()):
+        tree.resizeColumnToContents(column)
+
+
 def _structured(text, suffix):
     if suffix == ".json":
         data = json.loads(text)
         tree = QTreeWidget()
         tree.setHeaderLabels(["Field", "Value"])
+        tree.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        tree.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        tree.setTextElideMode(Qt.TextElideMode.ElideNone)
         stack = [(tree.invisibleRootItem(), "Document", data, 0)]
         count = 0
         while stack and count < 1000:
@@ -84,27 +92,17 @@ def _structured(text, suffix):
         tree.expandToDepth(1)
         header = tree.header()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        field_width = 220
-        metrics = tree.fontMetrics()
-        for index in range(tree.topLevelItemCount()):
-            node = tree.topLevelItem(index)
-            pending = [(node, 0)]
-            while pending:
-                item, depth = pending.pop()
-                field_width = max(
-                    field_width,
-                    44 + depth * 18 + metrics.horizontalAdvance(item.text(0)),
-                )
-                pending.extend(
-                    (item.child(child_index), depth + 1)
-                    for child_index in range(item.childCount())
-                )
-        tree.setColumnWidth(0, min(420, field_width))
-        tree.setColumnWidth(1, 180)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header.setStretchLastSection(False)
         tree.setToolTip("Field names can be resized. Use the divider between Field and Value.")
         if stack:
             tree.setHeaderLabels(["First 1,000 fields", "Value"])
+        resize_timer = QTimer(tree)
+        resize_timer.setSingleShot(True)
+        resize_timer.timeout.connect(lambda widget=tree: _resize_json_columns(widget))
+        tree.itemExpanded.connect(lambda _item: resize_timer.start(0))
+        tree.itemCollapsed.connect(lambda _item: resize_timer.start(0))
+        _resize_json_columns(tree)
         return tree
     if suffix == ".csv":
         grid = QTableWidget()
@@ -119,6 +117,33 @@ def _structured(text, suffix):
                 grid.setItem(row_number, column, QTableWidgetItem(text_field))
         return grid
     return None
+
+
+def _is_integrity_report(output, text):
+    if output.path.suffix.casefold() != ".json":
+        return False
+
+    compact_name = "".join(
+        character
+        for character in output.path.stem.casefold()
+        if character.isalnum()
+    )
+    if (
+        "integrityreport" in compact_name
+        or ("hash" in compact_name and "timestampreport" in compact_name)
+        or compact_name.endswith("integrity")
+    ):
+        return True
+
+    try:
+        document = json.loads(text)
+    except (ValueError, TypeError, RecursionError):
+        return False
+    return (
+        isinstance(document, dict)
+        and str(document.get("document_type", "")).casefold()
+        in {"integrity_report", "integrity"}
+    )
 
 
 class FileInspection(QDialog):
@@ -142,7 +167,8 @@ class FileInspection(QDialog):
         self.original.setPlainText(text)
         self.original.setStyleSheet("font-family:Consolas,monospace")
         self.original.setAccessibleName("Read-only file inspection")
-        split = QSplitter(Qt.Horizontal)
+        integrity_report = _is_integrity_report(output, text)
+        tree = None
         notice = "Read only"
         if error:
             notice = "Content unavailable"
@@ -150,16 +176,25 @@ class FileInspection(QDialog):
             notice = "Recorded properties"
         elif truncated:
             notice = "First 128 KiB only. Structured view is unavailable for truncated content."
+        elif integrity_report:
+            notice = "JSON · formatted text preview"
         else:
             try:
                 tree = _structured(text, output.path.suffix.casefold())
                 if tree is not None:
-                    split.addWidget(tree)
                     notice = ("CSV text · up to 200 rows and 40 columns" if isinstance(tree, QTableWidget)
                               else "JSON · up to 1,000 fields and 32 levels")
             except (ValueError, csv.Error, RecursionError):
+                tree = None
                 notice = "Cannot parse this file. Showing the loaded text."
-        split.addWidget(self.original)
+        if integrity_report:
+            preview = self.original
+        else:
+            split = QSplitter(Qt.Horizontal)
+            if tree is not None:
+                split.addWidget(tree)
+            split.addWidget(self.original)
+            preview = split
         self.find.returnPressed.connect(self.find_next)
         QShortcut(QKeySequence.Find, self, activated=self.find.setFocus)
         next_button = button("Find next", callback=self.find_next)
@@ -168,7 +203,7 @@ class FileInspection(QDialog):
         close.setAutoDefault(False)
         self.feedback = label("", "mut")
         put(self, title, path, row((self.find, 1), next_button, self.feedback),
-            (split, 1), row(label(notice, "mut", True), 1, close))
+            (preview, 1), row(label(notice, "mut", True), 1, close))
 
     def find_next(self):
         needle = self.find.text()
