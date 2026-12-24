@@ -12,7 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from GUI.services.json_v2 import build_output_filename
+from GUI.services.json_v2 import (
+    build_output_filename,
+    legacy_output_filename,
+    previous_output_filename,
+)
 
 
 class PrerequisiteInputError(RuntimeError):
@@ -178,9 +182,13 @@ def _expected_file(
 
 
 def _manifest_fields(manifest: dict[str, Any], label: str) -> dict[str, Any]:
-    if manifest.get("schema_version") != "2.0":
+    schema_version = manifest.get("schema_version")
+    document_type = manifest.get("document_type")
+    if schema_version not in (None, "2.0"):
         return manifest
-    if manifest.get("document_type") != "artifact_data":
+    if document_type != "artifact_data":
+        if schema_version is None and document_type is None:
+            return manifest
         raise PrerequisiteInputError(f"{label} has an unsupported V2 document type.")
     data = manifest.get("data")
     collection = manifest.get("collection")
@@ -199,10 +207,10 @@ def _manifest_fields(manifest: dict[str, Any], label: str) -> dict[str, Any]:
 def _resolve_report_path(
     root: Path,
     current_name: str,
-    legacy_name: str,
+    legacy_names: tuple[str, ...],
     label: str,
 ) -> Path:
-    expected_names = {current_name.casefold(), legacy_name.casefold()}
+    expected_names = {current_name.casefold(), *(name.casefold() for name in legacy_names)}
     try:
         candidates = [
             path
@@ -231,7 +239,12 @@ def _load_a08_manifest(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]
     manifest_path = _resolve_report_path(
         root,
         build_output_filename("A08", "Registry Hives", "manifest"),
-        "Registry Hive_Output.json",
+        (
+            legacy_output_filename("A08", "Registry Hives", "manifest"),
+            previous_output_filename("A08", "Registry Hives", "manifest"),
+            "Registry Hives - Manifest.json",
+            "Registry Hive_Output.json",
+        ),
         "A08 acquisition manifest",
     )
     manifest = _manifest_fields(
@@ -398,7 +411,12 @@ def validate_a09_exports(
     manifest_path = _resolve_report_path(
         root,
         build_output_filename("A09", "Windows Event Logs", "exports"),
-        "Windows Event Logs_Output.json",
+        (
+            legacy_output_filename("A09", "Windows Event Logs", "exports"),
+            previous_output_filename("A09", "Windows Event Logs", "exports"),
+            "Windows Event Logs - Exports.json",
+            "Windows Event Logs_Output.json",
+        ),
         "A09 acquisition manifest",
     )
     manifest = _manifest_fields(
