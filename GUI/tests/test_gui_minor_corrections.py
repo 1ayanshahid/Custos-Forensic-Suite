@@ -100,7 +100,7 @@ class GuiMinorCorrectionTests(unittest.TestCase):
         registry = ArtifactRegistry.load(REGISTRY_PATH)
         for artifact in registry.artifacts:
             with self.subTest(artifact_id=artifact.artifact_id):
-                technical = MainWindow._catalogue_technical_details(None, artifact)
+                technical = MainWindow._catalogue_technical_details(artifact)
                 output = MainWindow._catalogue_output_details(None, artifact)
                 self.assertNotIn("Registered output contract", technical)
                 self.assertNotIn("Destination interface:", output)
