@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -29,9 +30,11 @@ from GUI.services.gui_acquisition import (
     ArtifactDestination,
     GuiCollectorAdapter,
     GuiRunStore,
+    artifact_result_folder_name,
     build_run_layout,
     finalize_new_case_layout,
 )
+from GUI.services.json_v2 import build_output_filename
 from GUI.services.case_details import load_case_details
 from GUI.services.outputs import OutputDiscoveryService
 from GUI.services.prerequisites import PrerequisiteService
@@ -39,6 +42,8 @@ from GUI.services.prerequisite_inputs import (
     PrerequisiteInputError,
     explicit_a08_inputs_from_argv,
     explicit_a09_inputs_from_argv,
+    validate_a08_exports,
+    validate_a09_exports,
 )
 from GUI.services.elevated_collector import (
     _run_collector,
@@ -71,12 +76,48 @@ class ServiceTestCase(unittest.TestCase):
 
 
 class EmbeddedReportWriterTests(unittest.TestCase):
+    def test_large_v2_report_summary_uses_bounded_metadata_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "large-artifact-report.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "document_type": "artifact_data",
+                        "metadata": {
+                            "artifact_id": "A02",
+                            "artifact_name": "Running Processes",
+                        },
+                        "collection": {
+                            "status": None,
+                            "original_status": "error",
+                        },
+                        "data": {
+                            "records": [
+                                {"padding": "x" * 2048}
+                                for _ in range(600)
+                            ]
+                        },
+                        "diagnostics": {
+                            "errors": [],
+                            "warnings": [],
+                            "limitations": [],
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            summary = GuiCollectorAdapter._read_json_summary(path)
+
+        self.assertIsNotNone(summary)
+        self.assertEqual(summary["artifact_id"], "A02")
+        self.assertEqual(summary["collection_status"], "error")
+
     def test_long_prerequisite_paths_write_integrity_reports(self) -> None:
         collectors = (
             PROJECT_ROOT / "Artifacts Collectors" / "A08 - Registry Hives" / "collector.py",
             PROJECT_ROOT / "Artifacts Collectors" / "A09 - Windows Event Logs" / "collector.py",
         )
-        for collector_path, root_length in zip(collectors, (207, 204)):
+        for collector_path in collectors:
             tree = ast.parse(collector_path.read_text(encoding="utf-8"))
             report_writer_sources = [
                 node.args[0].value
@@ -93,11 +134,22 @@ class EmbeddedReportWriterTests(unittest.TestCase):
 
             with tempfile.TemporaryDirectory() as temporary_directory:
                 parent = Path(temporary_directory) / collector_path.parent.name
-                component_length = root_length - len(str(parent)) - 1
+                display_name = collector_path.parent.name.split(" - ", 1)[1]
+                artifact_id = collector_path.parent.name.split(" - ", 1)[0]
+                report_name = build_output_filename(
+                    artifact_id,
+                    display_name,
+                    "integrity",
+                )
+                staging_name = f".{report_name}.{os.getpid()}.tmp"
+                component_length = 261 - len(str(parent)) - 2 - len(staging_name)
                 root = parent / ("r" * component_length)
                 root.mkdir(parents=True)
-                display_name = collector_path.parent.name.split(" - ", 1)[1]
-                report_path = root / f"{display_name}_Hash & Timestamp Report.json"
+                report_path = root / build_output_filename(
+                    artifact_id,
+                    display_name,
+                    "integrity",
+                )
                 old_staging_path = root / f".{report_path.name}.{os.getpid()}.tmp"
                 self.assertLess(len(str(report_path)), 260)
                 self.assertGreater(len(str(old_staging_path)), 260)
@@ -118,8 +170,63 @@ class EmbeddedReportWriterTests(unittest.TestCase):
 
                 self.assertEqual(namespace["run_reported"](write_fixture_output, namespace), 0)
                 report = json.loads(report_path.read_text(encoding="utf-8"))
-                self.assertEqual(report["collection_status"], "completed")
-                self.assertEqual(report["verification_status"], "verified")
+                self.assertEqual(report["document_type"], "integrity_report")
+                self.assertEqual(report["collection"]["status"], "success")
+                self.assertEqual(report["collection"]["original_status"], "completed")
+                self.assertEqual(report["integrity"]["verification_status"], "verified")
+                self.assertEqual(report["integrity"]["file_count"], 1)
+
+    def test_integrity_report_summary_reader_supports_v2_and_legacy(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            v2_path = root / "integrity-v2.json"
+            v2_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "2.0",
+                        "document_type": "integrity_report",
+                        "metadata": {
+                            "artifact_id": "A02",
+                            "artifact_name": "Running Processes",
+                        },
+                        "collection": {
+                            "status": None,
+                            "original_status": "completed",
+                        },
+                        "integrity": {
+                            "verification_status": "verified",
+                            "files": [],
+                        },
+                        "diagnostics": {
+                            "errors": ["synthetic diagnostic"],
+                            "warnings": [],
+                            "limitations": [],
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            legacy_path = root / "integrity-legacy.json"
+            legacy_path.write_text(
+                json.dumps(
+                    {
+                        "collection_status": "partial",
+                        "verification_status": "failed",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            v2_summary = GuiCollectorAdapter._read_json_summary(v2_path)
+            legacy_summary = GuiCollectorAdapter._read_json_summary(legacy_path)
+
+        self.assertIsNotNone(v2_summary)
+        self.assertEqual(v2_summary["collection_status"], "completed")
+        self.assertEqual(v2_summary["verification_status"], "verified")
+        self.assertEqual(v2_summary["artifact_id"], "A02")
+        self.assertEqual(v2_summary["errors"], ["synthetic diagnostic"])
+        self.assertEqual(legacy_summary["collection_status"], "partial")
+        self.assertEqual(legacy_summary["verification_status"], "failed")
 
 
 class CaseDetailsServiceTests(ServiceTestCase):
@@ -176,6 +283,185 @@ class CaseDetailsServiceTests(ServiceTestCase):
         self.assertIn("Fixture result needs review", run.jobs[0].error)
         self.assertEqual(run.blocked_artifacts[0].artifact_id, "A10")
         self.assertIn("A08", run.blocked_artifacts[0].reason)
+
+    def test_case_snapshot_groups_discovered_outputs_once_per_run(self) -> None:
+        storage_parent = self.temporary_path / "evidence"
+        storage_parent.mkdir()
+        cases = CaseService(self.database, self.audit)
+        case = cases.create("Output fixture", "OUTPUT-001", "Examiner", "", storage_parent)
+        case = finalize_new_case_layout(
+            case,
+            storage_parent,
+            self.database,
+            self.audit,
+            cases,
+        )
+        plan = self.acquisition.build_plan("Custom", {"A02"})
+        layout = build_run_layout(storage_parent, case, plan, self.registry)
+        GuiRunStore(self.database, self.audit, self.registry).create_run(
+            case,
+            plan,
+            layout,
+            storage_confirmed=False,
+        )
+        output_path = layout.destinations["A02"].directory / "fixture-output.json"
+        output_path.write_text("{}", encoding="utf-8")
+        cache = {}
+
+        snapshot = load_case_details(
+            self.database,
+            cases,
+            case.case_id,
+            output_discovery=OutputDiscoveryService(self.database, self.registry),
+            output_cache=cache,
+        )
+
+        self.assertEqual(len(snapshot.runs), 1)
+        job = snapshot.runs[0].jobs[0]
+        self.assertEqual(job.artifact_id, "A02")
+        self.assertEqual(job.discovered_output_files, (str(output_path),))
+        self.assertEqual(
+            set(cache),
+            {(case.case_id, layout.run_id, str(layout.run_path))},
+        )
+
+    def test_new_run_folder_collision_adds_internal_id_suffix(self) -> None:
+        storage_parent = self.temporary_path / "evidence"
+        storage_parent.mkdir()
+        cases = CaseService(self.database, self.audit)
+        case = cases.create("Collision fixture", "COLLISION-01", "Examiner", "", storage_parent)
+        case = finalize_new_case_layout(
+            case,
+            storage_parent,
+            self.database,
+            self.audit,
+            cases,
+        )
+        plan = self.acquisition.build_plan("Custom", {"A02"})
+        run_store = GuiRunStore(self.database, self.audit, self.registry)
+
+        with patch(
+            "GUI.services.gui_acquisition.utc_now",
+            return_value="2026-12-22T10:00:00+00:00",
+        ):
+            first_layout = build_run_layout(storage_parent, case, plan, self.registry)
+            first_path = run_store.create_run(
+                case,
+                plan,
+                first_layout,
+                storage_confirmed=False,
+            )
+            second_layout = build_run_layout(storage_parent, case, plan, self.registry)
+            second_path = run_store.create_run(
+                case,
+                plan,
+                second_layout,
+                storage_confirmed=False,
+            )
+
+        self.assertNotEqual(first_layout.run_id, second_layout.run_id)
+        self.assertNotEqual(first_path, second_path)
+        first_log = first_layout.case_root / "logs" / f"{first_path.name}.log"
+        second_log = second_layout.case_root / "logs" / f"{second_path.name}.log"
+        self.assertTrue(first_log.is_file())
+        self.assertTrue(second_log.is_file())
+        self.assertNotEqual(first_log, second_log)
+        for layout, run_path in ((first_layout, first_path), (second_layout, second_path)):
+            manifest = json.loads((run_path / "run.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["run_reference"], run_path.name)
+        self.assertTrue(
+            second_path.name.endswith(f"-{second_layout.run_id[-6:].upper()}")
+        )
+        with self.database.connect() as connection:
+            saved_path = connection.execute(
+                "SELECT output_path FROM runs WHERE run_id=?",
+                (second_layout.run_id,),
+            ).fetchone()["output_path"]
+        self.assertEqual(Path(saved_path), second_path)
+
+    def test_log_names_match_quick_standard_and_custom_run_folders(self) -> None:
+        storage_parent = self.temporary_path / "profile-evidence"
+        storage_parent.mkdir()
+        cases = CaseService(self.database, self.audit)
+        case = cases.create("Profile fixture", "000121", "Examiner", "", storage_parent)
+        case = finalize_new_case_layout(
+            case,
+            storage_parent,
+            self.database,
+            self.audit,
+            cases,
+        )
+        run_store = GuiRunStore(self.database, self.audit, self.registry)
+
+        with patch(
+            "GUI.services.gui_acquisition.utc_now",
+            return_value="2026-12-22T13:37:49+00:00",
+        ):
+            for profile, selection in (
+                ("Quick", None),
+                ("Standard", None),
+                ("Custom", {"A02"}),
+            ):
+                plan = self.acquisition.build_plan(profile, selection)
+                layout = build_run_layout(storage_parent, case, plan, self.registry)
+                run_path = run_store.create_run(
+                    case,
+                    plan,
+                    layout,
+                    storage_confirmed=False,
+                )
+                expected_code = {"Quick": "QCK", "Standard": "STD", "Custom": "CUS"}[profile]
+                self.assertIn(f"-{expected_code}-20261222-133749", run_path.name)
+                self.assertTrue((layout.case_root / "logs" / f"{run_path.name}.log").is_file())
+
+    def test_log_collision_does_not_overwrite_existing_log(self) -> None:
+        storage_parent = self.temporary_path / "collision-evidence"
+        storage_parent.mkdir()
+        cases = CaseService(self.database, self.audit)
+        case = cases.create("Log collision fixture", "COLLISION-LOG", "Examiner", "", storage_parent)
+        case = finalize_new_case_layout(
+            case,
+            storage_parent,
+            self.database,
+            self.audit,
+            cases,
+        )
+        plan = self.acquisition.build_plan("Custom", {"A02"})
+        layout = build_run_layout(storage_parent, case, plan, self.registry)
+        logs = layout.case_root / "logs"
+        logs.mkdir(parents=True, exist_ok=True)
+        existing_log = logs / f"{layout.run_path.name}.log"
+        existing_log.write_text("historical log\n", encoding="utf-8")
+
+        with self.assertRaisesRegex(ServiceError, "will not be overwritten"):
+            GuiRunStore(self.database, self.audit, self.registry).create_run(
+                case,
+                plan,
+                layout,
+                storage_confirmed=False,
+            )
+
+        self.assertEqual(existing_log.read_text(encoding="utf-8"), "historical log\n")
+        self.assertFalse(layout.run_path.exists())
+
+    def test_historical_uuid_log_path_remains_supported(self) -> None:
+        run_path = self.temporary_path / "historical-run"
+        run_path.mkdir()
+        case_path = self.temporary_path / "historical-case"
+        logs = case_path / "logs"
+        logs.mkdir(parents=True)
+        run_id = "e2e035fc9bc84314ba6c2e9204a15e0e"
+        (run_path / "run.json").write_text(
+            json.dumps({"run_id": run_id, "case_path": str(case_path)}),
+            encoding="utf-8",
+        )
+
+        GuiRunStore.append_log(run_path, "historical append")
+
+        self.assertEqual(
+            (logs / f"RUN-{run_id}.log").read_text(encoding="utf-8"),
+            "historical append\n",
+        )
 
 
 class RegistryAndAcquisitionTests(ServiceTestCase):
@@ -325,6 +611,234 @@ class PrerequisiteInputTests(ServiceTestCase):
         else:
             record["channel"] = channel
         return record
+
+    def test_embedded_prerequisite_contracts_match_generated_names_and_directories(self) -> None:
+        expected_names = {
+            "A08": "A08_registry_hives_manifest.json",
+            "A09": "A09_windows_event_logs_exports.json",
+        }
+        self.assertEqual(len(self.registry.artifacts), 50)
+        for artifact_id in sorted(EXPECTED_BLOCKED):
+            artifact = self.registry.by_id[artifact_id]
+            source = (
+                PROJECT_ROOT / artifact.directory / "collector.py"
+            ).read_text(encoding="utf-8-sig")
+            with self.subTest(artifact_id=artifact_id):
+                self.assertTrue(artifact.prerequisites)
+                for prerequisite_id in artifact.prerequisites:
+                    filename = expected_names[prerequisite_id]
+                    prerequisite = self.registry.by_id[prerequisite_id]
+                    self.assertEqual(
+                        build_output_filename(
+                            prerequisite_id,
+                            prerequisite.name,
+                            "manifest" if prerequisite_id == "A08" else "exports",
+                        ),
+                        filename,
+                    )
+                    self.assertIn(filename, source)
+                    self.assertEqual(
+                        artifact_result_folder_name(prerequisite),
+                        f"{prerequisite_id} - {prerequisite.name}",
+                    )
+
+    def test_prerequisite_report_display_labels_keep_physical_paths(self) -> None:
+        cases = (
+            (
+                "A08",
+                "Registry Hives",
+                "A08_registry_hives_manifest.json",
+                "Registry Hives - Manifest.json",
+            ),
+            (
+                "A09",
+                "Windows Event Logs",
+                "A09_windows_event_logs_exports.json",
+                "Windows Event Logs - Exports.json",
+            ),
+        )
+        root = self.temporary_path / "synthetic-run"
+        service = OutputDiscoveryService(self.database, self.registry)
+        for artifact_id, artifact_name, physical_name, display_name in cases:
+            artifact = self.registry.by_id[artifact_id]
+            output_directory = (
+                root
+                / "Prerequisite Artifact Result"
+                / artifact_result_folder_name(artifact)
+            )
+            output_directory.mkdir(parents=True)
+            physical_path = output_directory / physical_name
+            physical_path.write_text("{}", encoding="utf-8")
+
+            output = next(
+                item
+                for item in service.list_files(root)
+                if item.path == physical_path.resolve()
+            )
+
+            self.assertEqual(output.artifact_id, artifact_id)
+            self.assertEqual(output.path.name, physical_name)
+            self.assertEqual(
+                output.display_label,
+                f"{artifact_id} · {artifact_name} — {display_name}",
+            )
+
+    def test_v2_a08_and_a09_manifests_remain_usable_as_prerequisite_inputs(self) -> None:
+        run_id = "fixture-run-v2"
+        case_id = "fixture-case-v2"
+
+        a08_root = self.temporary_path / "A08 Registry Hives_Result"
+        a08_files = a08_root / "Registry Hives_Files"
+        a08_files.mkdir(parents=True)
+        hive = a08_files / "SYSTEM"
+        hive.write_bytes(b"regf controlled fixture")
+        a08_context = a08_root / "custos_prerequisite_context.json"
+        self._context(a08_context, run_id, case_id)
+        (a08_root / "A08_registry_hives_manifest.json").write_text(
+            json.dumps(
+                {
+                    "document_type": "artifact_data",
+                    "metadata": {},
+                    "collection": {
+                        "status": None,
+                        "original_status": "collected",
+                    },
+                    "data": {
+                        "utc": datetime.now(timezone.utc).isoformat(),
+                        "records": [self._record(hive, "SYSTEM")],
+                    },
+                    "diagnostics": {"errors": [], "warnings": [], "limitations": []},
+                }
+            ),
+            encoding="utf-8",
+        )
+        a08 = validate_a08_exports(
+            a08_root,
+            a08_context,
+            required_hives=("SYSTEM",),
+            parser_factory=lambda path: Path(path).read_bytes(),
+            expected_run_id=run_id,
+            expected_case_id=case_id,
+            expected_computer="FixtureHost",
+        )
+        self.assertEqual(a08.hives["SYSTEM"], hive.resolve())
+        for filename in (
+            "A08 - Registry Hives - Manifest.json",
+            "Registry Hives - Manifest.json",
+        ):
+            alternate_root = self.temporary_path / f"a08-{filename.replace(' ', '-')}"
+            shutil.copytree(a08_root, alternate_root)
+            alternate_manifest = alternate_root / filename
+            (alternate_root / "A08_registry_hives_manifest.json").replace(alternate_manifest)
+            alternate_document = json.loads(alternate_manifest.read_text(encoding="utf-8"))
+            for record in alternate_document["data"]["records"]:
+                record["saved_as"] = str(
+                    alternate_root / "Registry Hives_Files" / "SYSTEM"
+                )
+            alternate_manifest.write_text(json.dumps(alternate_document), encoding="utf-8")
+            alternate = validate_a08_exports(
+                alternate_root,
+                alternate_root / "custos_prerequisite_context.json",
+                required_hives=("SYSTEM",),
+                parser_factory=lambda path: Path(path).read_bytes(),
+                expected_run_id=run_id,
+                expected_case_id=case_id,
+                expected_computer="FixtureHost",
+            )
+            self.assertEqual(alternate.hives["SYSTEM"], (alternate_root / "Registry Hives_Files" / "SYSTEM").resolve())
+        (a08_root / "Registry Hive_Output.json").write_text(
+            (a08_root / "A08_registry_hives_manifest.json").read_text(
+                encoding="utf-8"
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(PrerequisiteInputError, "ambiguous"):
+            validate_a08_exports(
+                a08_root,
+                a08_context,
+                required_hives=("SYSTEM",),
+                parser_factory=lambda path: Path(path).read_bytes(),
+                expected_run_id=run_id,
+                expected_case_id=case_id,
+                expected_computer="FixtureHost",
+            )
+
+        a09_root = self.temporary_path / "A09 Windows Event Logs_Result"
+        a09_files = a09_root / "Windows Event Logs_Files"
+        a09_files.mkdir(parents=True)
+        evtx = a09_files / "Security.evtx"
+        evtx.write_bytes(b"ElfFile controlled fixture")
+        a09_context = a09_root / "custos_prerequisite_context.json"
+        self._context(a09_context, run_id, case_id)
+        (a09_root / "A09_windows_event_logs_exports.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": "2.0",
+                    "document_type": "artifact_data",
+                    "metadata": {},
+                    "collection": {"status": "partial"},
+                    "data": {
+                        "utc": datetime.now(timezone.utc).isoformat(),
+                        "evtx_exports": [self._record(evtx, evtx.name, "Security")],
+                    },
+                    "diagnostics": {"errors": [], "warnings": [], "limitations": []},
+                }
+            ),
+            encoding="utf-8",
+        )
+        a09 = validate_a09_exports(
+            a09_root,
+            a09_context,
+            ("Security.evtx",),
+            expected_run_id=run_id,
+            expected_case_id=case_id,
+            expected_computer="FixtureHost",
+            check_readability=False,
+        )
+        self.assertEqual(a09["Security.evtx"], evtx.resolve())
+        for filename in (
+            "A09 - Windows Event Logs - Exports.json",
+            "Windows Event Logs - Exports.json",
+        ):
+            alternate_root = self.temporary_path / f"a09-{filename.replace(' ', '-')}"
+            shutil.copytree(a09_root, alternate_root)
+            alternate_manifest = alternate_root / filename
+            (alternate_root / "A09_windows_event_logs_exports.json").replace(alternate_manifest)
+            alternate_document = json.loads(alternate_manifest.read_text(encoding="utf-8"))
+            for record in alternate_document["data"]["evtx_exports"]:
+                record["saved_as"] = str(
+                    alternate_root / "Windows Event Logs_Files" / "Security.evtx"
+                )
+            alternate_manifest.write_text(json.dumps(alternate_document), encoding="utf-8")
+            alternate = validate_a09_exports(
+                alternate_root,
+                alternate_root / "custos_prerequisite_context.json",
+                ("Security.evtx",),
+                expected_run_id=run_id,
+                expected_case_id=case_id,
+                expected_computer="FixtureHost",
+                check_readability=False,
+            )
+            self.assertEqual(
+                alternate["Security.evtx"],
+                (alternate_root / "Windows Event Logs_Files" / "Security.evtx").resolve(),
+            )
+        (a09_root / "Windows Event Logs_Output.json").write_text(
+            (a09_root / "A09_windows_event_logs_exports.json").read_text(
+                encoding="utf-8"
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(PrerequisiteInputError, "ambiguous"):
+            validate_a09_exports(
+                a09_root,
+                a09_context,
+                ("Security.evtx",),
+                expected_run_id=run_id,
+                expected_case_id=case_id,
+                expected_computer="FixtureHost",
+                check_readability=False,
+            )
 
     def test_explicit_a08_input_requires_exact_hive_export_and_validates_fixture(self) -> None:
         root = self.temporary_path / "Evidence Ω with spaces" / "A08 Registry Hives_Result"
@@ -631,6 +1145,85 @@ class PrerequisiteInputTests(ServiceTestCase):
 
 
 class GuiAcquisitionIntegrationTests(ServiceTestCase):
+    def test_artifact_result_folder_names_are_derived_from_registered_metadata(self) -> None:
+        names = [
+            artifact_result_folder_name(artifact)
+            for artifact in self.registry.artifacts
+        ]
+
+        self.assertEqual(len(names), 50)
+        self.assertEqual(len({name.casefold() for name in names}), 50)
+        for artifact, name in zip(self.registry.artifacts, names, strict=True):
+            self.assertEqual(name, f"{artifact.artifact_id} - {artifact.name}")
+            self.assertNotIn("_Result", name)
+
+    def test_v2_summary_promotes_confirmed_status_and_reads_diagnostics(self) -> None:
+        report_path = self.temporary_path / "A04_dns_cache_inventory.json"
+        report_path.write_text(
+            json.dumps(
+                {
+                    "schema_version": "2.0",
+                    "document_type": "artifact_data",
+                    "metadata": {},
+                    "collection": {"status": None, "original_status": "collected"},
+                    "data": {"record_count": 0},
+                    "diagnostics": {
+                        "errors": [{"error_type": "fixture", "message": "fixture error"}],
+                        "warnings": [],
+                        "limitations": ["fixture limitation"],
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        destination = ArtifactDestination(report_path.parent, (report_path,))
+        summary = GuiCollectorAdapter._summary(
+            self.registry.by_id["A04"],
+            destination,
+            "",
+        )
+        self.assertEqual(summary.get("collection_status"), "succeeded")
+        self.assertEqual(
+            summary["errors"],
+            [{"error_type": "fixture", "message": "fixture error"}],
+        )
+        self.assertEqual(summary["limitations"], ["fixture limitation"])
+        self.assertEqual(
+            GuiCollectorAdapter._collection_error_details(destination),
+            (1, "fixture 1", ()),
+        )
+
+    def test_invocation_passes_folder_reference_without_replacing_internal_run_id(self) -> None:
+        run_reference = "000121-QCK-20261222-133749"
+        destination = ArtifactDestination(
+            self.temporary_path
+            / "case"
+            / "acquisitions"
+            / run_reference
+            / "A02 - Running Processes",
+            (
+                self.temporary_path / "processes.json",
+                self.temporary_path / "threads.json",
+            ),
+        )
+        adapter = GuiCollectorAdapter(PROJECT_ROOT, python_executable=sys.executable)
+
+        with patch("GUI.services.gui_acquisition.is_windows_administrator", return_value=False):
+            invocation = adapter.build_invocation(
+                self.registry.by_id["A02"],
+                destination,
+                run_id="e2e035fc9bc84314ba6c2e9204a15e0e",
+            )
+
+        self.assertEqual(
+            invocation.environment["CUSTOS_ACQUISITION_RUN_REFERENCE"],
+            run_reference,
+        )
+        self.assertEqual(
+            invocation.environment["CUSTOS_RUN_ID"],
+            "e2e035fc9bc84314ba6c2e9204a15e0e",
+        )
+
     def test_standard_prerequisite_phase_does_not_queue_selected_artifacts(self) -> None:
         storage_parent = self.temporary_path / "Standard evidence"
         storage_parent.mkdir()
@@ -752,7 +1345,7 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
             prerequisite_destination,
             layout.run_path
             / "Prerequisite Artifact Result"
-            / "A08 Registry Hives_Result",
+            / "A08 - Registry Hives",
         )
         run_store = GuiRunStore(self.database, self.audit, self.registry)
         run_path = run_store.create_run(
@@ -896,6 +1489,51 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
         self.assertNotIn("--custos-a08-input-dir", invocation.arguments)
         self.assertIsNone(invocation.stdin_payload)
 
+    def test_a28_collector_uses_explicit_run_local_a09_exports(self) -> None:
+        collector_path = PROJECT_ROOT / self.registry.by_id["A28"].directory / "collector.py"
+        spec = importlib.util.spec_from_file_location("custos_a28_fixture_collector", collector_path)
+        if spec is None or spec.loader is None:
+            self.fail(f"Could not load the A28 collector from {collector_path}")
+        collector = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(collector)
+        root = self.temporary_path / "A28 Result"
+        event_logs = {
+            "Security.evtx": self.temporary_path / "active-run" / "Security.evtx",
+            "System.evtx": self.temporary_path / "active-run" / "System.evtx",
+        }
+        for path in event_logs.values():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"fixture evtx")
+
+        with (
+            patch.object(collector, "DST", str(root)),
+            patch(
+                "GUI.services.prerequisite_inputs.explicit_a09_inputs_from_argv",
+                return_value=event_logs,
+            ) as explicit_inputs,
+            patch.object(
+                collector,
+                "require_a09_evtx",
+                side_effect=AssertionError("global prerequisite lookup ran"),
+            ),
+            patch.object(collector, "query_evtx", return_value=([], None, False)) as query_evtx,
+        ):
+            result = collector.collect()
+
+        self.assertEqual(result["status"], "partial")
+        self.assertFalse(result["enumeration_complete"])
+        self.assertEqual(result["record_count"], 0)
+        self.assertEqual(
+            [call.args[0] for call in query_evtx.call_args_list],
+            [event_logs["Security.evtx"]],
+        )
+        self.assertEqual(result["sources"][1]["status"], "excluded")
+        self.assertFalse(any(root.rglob("*.evtx")))
+        self.assertEqual(
+            explicit_inputs.call_args.args[1],
+            ("Security.evtx", "System.evtx"),
+        )
+
     def test_new_case_layout_and_a02_file_arguments(self) -> None:
         storage_parent = self.temporary_path / "Music with spaces Ω"
         storage_parent.mkdir()
@@ -917,24 +1555,26 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
         layout = build_run_layout(storage_parent, case, plan, self.registry)
         run_store = GuiRunStore(self.database, self.audit, self.registry)
         run_path = run_store.create_run(case, plan, layout, storage_confirmed=False)
+        self.assertRegex(run_path.name, r"^IR-002-CUS-\d{8}-\d{6}$")
+        self.assertNotEqual(run_path.name, layout.run_id)
         destination = layout.destinations["A02"]
-        expected_run_path = case_root / "acquisitions" / f"RUN-{layout.run_id}"
+        expected_run_path = run_path
         self.assertEqual(run_path, expected_run_path)
         self.assertEqual(
             destination.directory,
-            expected_run_path / "Running Processes_Result",
+            expected_run_path / "A02 - Running Processes",
         )
         self.assertTrue(destination.directory.is_dir())
         self.assertEqual(
             destination.files,
             (
-                destination.directory / "A02_Running Processes_Inventory.json",
-                destination.directory / "A02_Running Processes_Threads Inventory.json",
+                destination.directory / "Running Processes - Inventory.json",
+                destination.directory / "Running Processes - Threads.json",
             ),
         )
         self.assertEqual(
             [item.name for item in run_path.iterdir() if item.is_dir()],
-            ["Running Processes_Result"],
+            ["A02 - Running Processes"],
         )
         with self.database.connect() as connection:
             saved_run = connection.execute(
@@ -1029,7 +1669,7 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
             case, plan, repeated_layout, storage_confirmed=False
         )
         self.assertTrue((run_path / "run.json").is_file())
-        self.assertTrue((repeated_path / "Running Processes_Result").is_dir())
+        self.assertTrue((repeated_path / "A02 - Running Processes").is_dir())
 
     def test_collector_results_preserve_failure_partial_empty_and_cancelled_states(self) -> None:
         adapter = GuiCollectorAdapter(PROJECT_ROOT, python_executable=sys.executable)
@@ -1235,6 +1875,9 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
             "output = Path(os.environ['CUSTOS_OUTPUT_DIR'])\n"
             "output.mkdir(parents=True, exist_ok=True)\n"
             "(output / 'stdin.txt').write_text(sys.stdin.read(), encoding='utf-8')\n"
+            "(output / 'started.txt').write_text(\n"
+            "    os.environ['CUSTOS_COLLECTOR_STARTED_AT_UTC'], encoding='utf-8'\n"
+            ")\n"
             "print('fixture stdout')\n"
             "print('fixture stderr', file=sys.stderr)\n",
             encoding="utf-8",
@@ -1253,6 +1896,10 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
                 exit_code = _run_collector(request, control_directory)
             self.assertEqual(exit_code, 0)
             self.assertEqual((output_directory / "stdin.txt").read_text(encoding="utf-8"), "Y\n")
+            self.assertRegex(
+                (output_directory / "started.txt").read_text(encoding="utf-8"),
+                r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$",
+            )
             self.assertIn(b"fixture stdout", (control_directory / "stdout.bin").read_bytes())
             self.assertIn(b"fixture stderr", (control_directory / "stderr.bin").read_bytes())
         finally:
@@ -1346,7 +1993,7 @@ class GuiAcquisitionIntegrationTests(ServiceTestCase):
             run_store.create_run(case, plan, layout, storage_confirmed=False)
         run_store.create_run(case, plan, layout, storage_confirmed=True)
         self.assertTrue(previous_path.is_dir())
-        self.assertTrue((layout.run_path / "Running Processes_Result").is_dir())
+        self.assertTrue((layout.run_path / "A02 - Running Processes").is_dir())
 
 
 class StorageAndAuditTests(ServiceTestCase):
@@ -1399,6 +2046,47 @@ class StorageAndAuditTests(ServiceTestCase):
 
 
 class OutputDiscoveryTests(ServiceTestCase):
+    def test_selected_prerequisite_mirror_is_listed_once_and_unverified_copy_is_not_hidden(self) -> None:
+        from GUI.services.prerequisite_publication import (
+            publish_verified_prerequisite_copy,
+        )
+
+        run_path = self.temporary_path / "RUN-prerequisite-mirror"
+        source = run_path / "Prerequisite Artifact Result" / "A08 - Registry Hives"
+        destination = run_path / f"A08 - {self.registry.by_id['A08'].name}"
+        hive = source / "Registry Hives_Files" / "SYSTEM"
+        hive.parent.mkdir(parents=True)
+        hive.write_bytes(b"verified hive bytes")
+        (source / "A08_registry_hives_manifest.json").write_text(
+            '{"records":[]}', encoding="utf-8"
+        )
+        run_path.mkdir(exist_ok=True)
+        (run_path / "run.json").write_text(
+            json.dumps({
+                "selected_artifacts": [
+                    {"artifact_id": "A08", "artifact_name": "Registry Hives"}
+                ]
+            }),
+            encoding="utf-8",
+        )
+        publish_verified_prerequisite_copy(source, destination, "A08")
+
+        service = OutputDiscoveryService(self.database, self.registry)
+        files = service.list_files(run_path)
+        self.assertEqual(
+            {item.path for item in files},
+            {
+                (destination / "Registry Hives_Files" / "SYSTEM").resolve(),
+                (destination / "A08_registry_hives_manifest.json").resolve(),
+            },
+        )
+
+        copied_hive = destination / "Registry Hives_Files" / "SYSTEM"
+        copied_hive.write_bytes(b"tampered hive bytes")
+        files_after_change = service.list_files(run_path)
+        self.assertIn(hive.resolve(), {item.path for item in files_after_change})
+        self.assertIn(copied_hive.resolve(), {item.path for item in files_after_change})
+
     def test_lists_direct_run_outputs_without_treating_manifest_as_evidence(self) -> None:
         run_path = self.temporary_path / "Collected Artifacts" / "CASE-1" / "acquisitions" / "RUN-1"
         result_directory = run_path / "Running Processes_Result"
@@ -1409,6 +2097,29 @@ class OutputDiscoveryTests(ServiceTestCase):
 
         files = OutputDiscoveryService(self.database, self.registry).list_files(run_path)
         self.assertEqual([item.path for item in files], [evidence.resolve()])
+
+    def test_maps_new_artifact_folders_and_keeps_legacy_result_folder_support(self) -> None:
+        run_path = self.temporary_path / "RUN-output-folder-compatibility"
+        new_folder = run_path / "A02 - Running Processes"
+        legacy_folder = run_path / "Running Processes_Result"
+        new_folder.mkdir(parents=True)
+        legacy_folder.mkdir()
+        new_file = new_folder / "Running Processes - Inventory.json"
+        legacy_file = legacy_folder / "A02_running_processes_inventory.json"
+        new_file.write_text("{}", encoding="utf-8")
+        legacy_file.write_text("{}", encoding="utf-8")
+
+        files = OutputDiscoveryService(self.database, self.registry).list_files(run_path)
+
+        self.assertEqual(
+            {item.path for item in files},
+            {new_file.resolve(), legacy_file.resolve()},
+        )
+        self.assertEqual({item.artifact_id for item in files}, {"A02"})
+        self.assertEqual(
+            {item.artifact_name for item in files},
+            {"Running Processes"},
+        )
 
     def test_missing_and_inaccessible_output_entries_do_not_hide_available_files(self) -> None:
         service = OutputDiscoveryService(self.database, self.registry)
@@ -1438,6 +2149,43 @@ class OutputDiscoveryTests(ServiceTestCase):
         self.assertTrue(unavailable.is_directory)
         self.assertIn("Access is denied", unavailable.error_text)
         self.assertEqual(next(item for item in files if item.path == available.resolve()).status, None)
+
+    def test_long_output_paths_are_discovered_sized_and_previewed(self) -> None:
+        run_path = self.temporary_path / "RUN-long-output-path"
+        run_path.mkdir()
+        nested_directory = (
+            run_path
+            / "A02 - Running Processes"
+            / f"nested-{'x' * 110}"
+            / f"segment-{'y' * 110}"
+        )
+        evidence = nested_directory / "process_inventory.json"
+        payload = '{"result":"available"}'
+        io_path = os.path.abspath(str(evidence))
+        if os.name == "nt":
+            io_path = "\\\\?\\" + io_path
+        try:
+            os.makedirs(os.path.dirname(io_path), exist_ok=True)
+            with open(io_path, "w", encoding="utf-8") as handle:
+                handle.write(payload)
+
+            self.assertGreater(len(str(evidence)), 260)
+            service = OutputDiscoveryService(self.database, self.registry)
+            files = service.list_files(run_path)
+
+            self.assertEqual(len(files), 1)
+            self.assertEqual(files[0].artifact_id, "A02")
+            self.assertEqual(files[0].size, len(payload.encode("utf-8")))
+            self.assertIsNone(files[0].status)
+            self.assertFalse(str(files[0].path).startswith("\\\\?\\"))
+            preview, truncated = service.preview_bounded(run_path, files[0].path)
+            self.assertEqual(preview, payload)
+            self.assertFalse(truncated)
+        finally:
+            cleanup_path = os.path.abspath(str(run_path))
+            if os.name == "nt":
+                cleanup_path = "\\\\?\\" + cleanup_path
+            shutil.rmtree(cleanup_path)
 
     def test_raw_ram_evidence_is_listed_by_metadata_and_correlated_to_job_status(self) -> None:
         storage_parent = self.temporary_path / "Evidence Ω"
