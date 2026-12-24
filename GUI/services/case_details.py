@@ -4,9 +4,10 @@ import json
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, MutableMapping
 
-from GUI.services.core import CaseRecord, CaseService, Database
+from GUI.services.core import CaseRecord, CaseService, Database, ServiceError
+from GUI.services.outputs import OutputDiscoveryService
 
 
 @dataclass(frozen=True)
@@ -17,6 +18,8 @@ class CaseJobDetail:
     destination: str | None
     output_files: tuple[str, ...]
     error: str
+    discovered_output_files: tuple[str, ...] = ()
+    output_discovery_error: str = ""
 
 
 @dataclass(frozen=True)
@@ -175,6 +178,12 @@ def load_case_details(
     database: Database,
     case_service: CaseService,
     case_id: str,
+    *,
+    output_discovery: OutputDiscoveryService | None = None,
+    output_cache: MutableMapping[
+        tuple[str, str, str],
+        tuple[dict[str, tuple[str, ...]], dict[str, str], str],
+    ] | None = None,
 ) -> CaseDetailsSnapshot:
     case = case_service.get(case_id)
     with database.connect() as connection:
@@ -204,6 +213,58 @@ def load_case_details(
                 "FROM run_jobs WHERE run_id=? ORDER BY sequence",
                 (run_id,),
             ).fetchall()
+            discovered_by_artifact: dict[str, tuple[str, ...]] = {}
+            discovery_errors: dict[str, str] = {}
+            run_discovery_error = ""
+            if output_discovery is not None:
+                cache_key = (case_id, run_id, str(output_path))
+                cached_outputs = output_cache.get(cache_key) if output_cache is not None else None
+                if cached_outputs is None:
+                    discovered: dict[str, list[str]] = {}
+                    scan_errors: dict[str, str] = {}
+                    try:
+                        for output in output_discovery.list_files(
+                            output_path,
+                            run_id=run_id,
+                        ):
+                            if output.is_directory:
+                                if output.status == "unavailable" and output.error_text:
+                                    if output.artifact_id:
+                                        scan_errors[output.artifact_id] = output.error_text
+                                    else:
+                                        run_discovery_error = output.error_text
+                                continue
+                            if output.artifact_id is None:
+                                continue
+                            if output.status == "unavailable":
+                                scan_errors[output.artifact_id] = (
+                                    output.error_text or "A recorded output is unavailable."
+                                )
+                                continue
+                            discovered.setdefault(output.artifact_id, []).append(
+                                str(output.path)
+                            )
+                    except (OSError, sqlite3.Error, ServiceError) as exc:
+                        run_discovery_error = (
+                            f"Could not discover outputs for run {run_id}: {exc}"
+                        )
+                    discovered_by_artifact = {
+                        artifact_id: tuple(paths)
+                        for artifact_id, paths in discovered.items()
+                    }
+                    discovery_errors = scan_errors
+                    if output_cache is not None:
+                        output_cache[cache_key] = (
+                            discovered_by_artifact,
+                            discovery_errors,
+                            run_discovery_error,
+                        )
+                else:
+                    (
+                        discovered_by_artifact,
+                        discovery_errors,
+                        run_discovery_error,
+                    ) = cached_outputs
             manifest_jobs = _manifest_jobs(manifest)
             jobs_list: list[CaseJobDetail] = []
             for job in job_rows:
@@ -217,6 +278,14 @@ def load_case_details(
                     destination=str(destination) if isinstance(destination, str) else None,
                     output_files=_job_output_files(manifest_job, artifact_id, warnings),
                     error=str(job["error_text"] or ""),
+                    discovered_output_files=discovered_by_artifact.get(
+                        artifact_id,
+                        (),
+                    ),
+                    output_discovery_error=(
+                        discovery_errors.get(artifact_id, "")
+                        or run_discovery_error
+                    ),
                 ))
             jobs = tuple(jobs_list)
             blocked = _blocked_artifacts(str(row["blocked_json"] or "[]"), warnings)
