@@ -506,10 +506,6 @@ These are possible research directions rather than committed deliverables:
 
 The team shares responsibility for research, implementation, documentation, validation, and integration according to the approved work allocation.
 
-**Supervisor:** Ms. Afia Ishaq (Lecturer)  
-**Academic Program:** Bachelor of Science in Cyber Security  
-**Institution:** Riphah International University
-
 ## ⚠️ Usage
 
 Use Custos only on systems and evidence you are authorized to examine.
